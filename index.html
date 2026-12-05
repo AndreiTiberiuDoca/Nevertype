@@ -118,18 +118,14 @@
       <a href="#export">Exporți</a>
     </nav>
   </header>
-  <div class="wrap dictation-step" id="dictare">
+  <div class="wrap flow-panels">
+  <div class="flow-panel dictation-step" id="dictare">
     <div>
       <h3>Dictezi notițele consultației</h3>
       <p>Pornești înregistrarea în NeverType. Alegi un șablon dacă vrei să așezi notițele în secțiuni sau dictezi liber pentru un text continuu.</p>
       <p class="dictation-note">Ai deja o înregistrare? La demo îți arătăm ce opțiuni de preluare sunt disponibile pentru fluxul tău.</p>
     </div>
-    <details class="template-details" id="functionalitati">
-      <summary>Încearcă editorul de șabloane</summary>
-      <div class="templates embedded-template"><div class="template-copy"><h4>Alege secțiunile documentului</h4><p>Un șablon stabilește secțiunile documentului. Îl creezi de la zero sau adaptezi o structură existentă, apoi îl alegi când începi dictarea.</p><a href="#demo" data-select-scenario="template" class="text-link">Încearcă scenariul „Cu șablon” <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
-</svg>
-</span></a></div><div class="template-builder"><div class="window-title"><span>Editor de șabloane</span><span class="badge">EXEMPLU INTERACTIV</span></div><div class="builder-content"><div class="builder-meta"><span>ȘABLON</span><strong>Consultație de control</strong></div><div id="template-fields"><div class="template-field"><span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="bars-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+    <div id="functionalitati"><div class="template-builder"><div class="window-title"><span>Editor de șabloane</span><span class="badge">EXEMPLU INTERACTIV</span></div><div class="builder-content"><div class="builder-meta"><span>ȘABLON</span><strong>Consultație de control</strong></div><div id="template-fields"><div class="template-field"><span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="bars-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5"/>
 </svg>
 </span><strong>Motivul prezentării</strong><small>Text</small></div><div class="template-field"><span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="bars-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
@@ -144,24 +140,18 @@
 </button></div><p id="field-status" class="field-status" role="status"></p></form><div class="builder-bottom"><span>Structura este gata pentru dictare.</span><a href="#demo" data-select-scenario="template">Folosește șablonul <svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
 </svg>
-</a></div></div><p class="illustration-note">Simulare de configurare. Modificările rămân în această pagină.</p></div></div>
-    </details>
+</a></div></div><p class="illustration-note">Simulare de configurare. Modificările rămân în această pagină.</p></div>
+    </div>
   </div>
-  <section class="confidence-section" id="revizuire"><div class="wrap confidence-grid"><div class="confidence-copy"><h3>Revizuiești documentul generat</h3><p>Unele cuvinte pot fi recunoscute cu mai multă sau mai puțină încredere. NeverType semnalează formulările care merită atenție, ca să le poți verifica în context.</p><div class="confidence-points"><div><span class="confidence-point-icon"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="magnifying-glass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
-</svg>
-</span><div><h4>Vezi ce merită verificat</h4><p>Marcajele diferențiază un cuvânt incorect de o posibilă greșeală sau o literă lipsă.</p></div></div><div><span class="confidence-point-icon"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
-</svg>
-</span><div><h4>Tu alegi formularea finală</h4><p>Editezi sau accepți varianta potrivită, fără să pierzi contextul documentului.</p></div></div></div></div><div class="confidence-demo"><div class="confidence-demo-top"><span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="document-text" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <section class="flow-panel" id="revizuire"><div class="confidence-copy"><h3>Revizuiești documentul generat</h3><p>NeverType marchează formulările care merită verificate. Tu corectezi textul în context și decizi ce rămâne în document.</p></div><div class="confidence-demo"><div class="confidence-demo-top"><span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="document-text" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
  Revizuirea unui fragment</span><span class="confidence-example">EXEMPLU ILUSTRATIV</span></div><div class="confidence-tabs" role="group" aria-label="Starea exemplului de revizuire"><button type="button" data-review-state="flagged" aria-pressed="true">Cu marcaje</button><button type="button" data-review-state="reviewed" aria-pressed="false">După revizuire</button></div><div class="confidence-paper"><span class="confidence-overline">MOTIVUL PREZENTĂRII</span><p id="confidence-fragment">Dureri cronice la nivelul <mark class="confidence-red">jenunchilor</mark>, mai accentuate dimineața. <mark class="confidence-amber">Paciența</mark> descrie redoare matinală.</p><div class="confidence-key"><span><i class="red-key"></i>Cuvânt incorect</span><span><i class="amber-key"></i>Posibilă greșeală</span></div></div><div class="confidence-demo-bottom"><p id="confidence-status" role="status">Două formulări de verificat în context.</p><button type="button" class="button primary" id="review-example">Vezi varianta revizuită <svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
 </svg>
-</button></div><p class="confidence-note">Demonstrație cu text fictiv. Marcajele ajută revizuirea și nu înlocuiesc verificarea documentului.</p></div></div></section>
+</button></div><p class="confidence-note">Demonstrație cu text fictiv. Marcajele ajută revizuirea și nu înlocuiesc verificarea documentului.</p></div></section>
 
-  <section class="export-section wrap" id="export"><div><h3>Exporți documentul final</h3><p>După redactare și editare, documentul poate fi descărcat și utilizat în afara NeverType.</p><div class="export-options"><div><span class="format-icon"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="document-text" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <section class="flow-panel export-section" id="export"><div><h3>Exporți documentul final</h3><p>După redactare și editare, documentul poate fi descărcat și utilizat în afara NeverType.</p><div class="export-options"><div><span class="format-icon"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="document-text" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
 </span><p><strong>DOCX</strong><small>Pentru continuarea editării în Word.</small></p></div><div><span class="format-icon pdf"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="document-arrow-down" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
@@ -174,7 +164,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
 </svg>
 </span></button></div><p id="export-status" role="status"></p></div></section>
-
+  </div>
 </section>
 <aside class="wrap research-note" id="problema">
   <p>Un studiu din SUA a raportat, în medie, <strong>2,3 ore de documentare în dosarul electronic</strong> la fiecare 8 ore de consultații programate.</p>

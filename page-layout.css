@@ -91,7 +91,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
-  margin-block: 1.5rem 2rem;
+  margin-block: 1.5rem 1.25rem;
 }
 
 .flow-links a {
@@ -107,21 +107,15 @@
 }
 
 .flow-links a:hover,
-.template-details summary:hover,
 .demo-record #play:hover {
   background: #e4efff;
 }
 
 .flow-links a:focus-visible,
-.template-details summary:focus-visible,
 .demo-record #play:focus-visible,
 .hero-actions .text-link:focus-visible {
   outline: .1875rem solid #0757c5;
   outline-offset: .1875rem;
-}
-
-.dictation-step {
-  padding-block: 1.5rem 3rem;
 }
 
 .dictation-step h3,
@@ -135,40 +129,6 @@
 
 .dictation-note {
   font-size: .9375rem;
-}
-
-.template-details {
-  margin-block-start: 1.5rem;
-  border: .0625rem solid #dce7f7;
-  border-radius: .75rem;
-  background: #f8fbff;
-}
-
-.template-details summary {
-  padding: .875rem 1rem;
-  border-radius: .75rem;
-  color: #0757c5;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.template-details[open] summary {
-  border-radius: .75rem .75rem 0 0;
-  border-bottom: .0625rem solid #dce7f7;
-}
-
-.template-details .embedded-template {
-  padding: clamp(1rem, 3vw, 2.5rem);
-  margin: 0;
-}
-
-.embedded-template h4 {
-  font-size: 1.375rem;
-}
-
-.confidence-points h4 {
-  margin: 0 0 .25rem;
-  font-size: 1rem;
 }
 
 .research-note {
@@ -216,10 +176,6 @@
     padding: .8rem 1rem;
   }
 
-  .confidence-section,
-  .care-flow .export-section {
-    padding-block: 2.75rem;
-  }
 }
 
 @media (max-width: 30rem) {
@@ -247,12 +203,6 @@
   animation: none;
 }
 
-#dictare,
-#revizuire,
-#export,
-#functionalitati {
-  scroll-margin-top: 7rem;
-}
 
 .hero-actions .text-link {
   color: #0757c5;
@@ -308,5 +258,64 @@
     gap: .5rem;
     padding-inline: .75rem;
     font-size: .8125rem;
+  }
+}
+
+
+.flow-links a[aria-selected="true"] {
+  border-color: #0066ff;
+  background: #0066ff;
+  color: #fff;
+}
+
+.care-flow {
+  padding-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+.care-flow .flow-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-block: 0 1rem;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  border: .0625rem solid #dce7f7;
+  border-radius: 1rem;
+  background: #f5f8fe;
+}
+
+.care-flow .flow-panel[hidden] {
+  display: none;
+}
+
+.flow-panel > div {
+  min-width: 0;
+}
+
+.flow-panel h3 {
+  margin-block-start: 0;
+}
+
+.flow-panel .template-builder {
+  transform: none;
+  max-width: none;
+}
+
+.flow-panel .export-preview {
+  background: #fff;
+  max-width: none;
+}
+
+.flow-panel .export-options {
+  margin-block-start: 1.25rem;
+}
+
+@media (max-width: 50rem) {
+  .care-flow .flow-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-panel .export-preview {
+    min-width: 0;
   }
 }
