@@ -19,28 +19,75 @@ if(showcase){
     frameRequest=requestAnimationFrame(()=>{const box=showcase.getBoundingClientRect();const x=Math.max(-1,Math.min(1,(event.clientX-box.left)/box.width*2-1));const y=Math.max(-1,Math.min(1,(event.clientY-box.top)/box.height*2-1));showcase.style.setProperty('--tilt-x',`${-y*3}deg`);showcase.style.setProperty('--tilt-y',`${x*4}deg`);showcase.style.setProperty('--float-x',`${x*.5625}rem`);showcase.style.setProperty('--float-y',`${y*.4375}rem`)});
   });
   showcase.addEventListener('pointerleave',resetTilt);
-  const text=showcase.querySelector('.dictation-text');
-  const liveLine=showcase.querySelector('.live-dictation');
-  const phrases=['Pacientul se prezintă pentru o consultație de control. Starea generală este bună, fără modificări semnificative.'];
-  const wordCount=showcase.querySelector('.preview-word-count');
-  let timer,visible=false,phrase=0,position=0;
-  let recordingTimer,recordingSeconds=0;
-  const recordingClocks=showcase.querySelectorAll('.preview-recorder time,.preview-active-recording time');
-  function renderRecordingTime(){const stamp=`00:${String(recordingSeconds).padStart(2,'0')}`;recordingClocks.forEach(clock=>{clock.textContent=stamp+(clock.closest('.preview-active-recording')?' Min':'');clock.dateTime=`PT${recordingSeconds}S`})}
-  function stopRecordingClock(){clearInterval(recordingTimer)}
-  function startRecordingClock(){stopRecordingClock();recordingSeconds=0;renderRecordingTime();if(!motionPreference.matches)recordingTimer=setInterval(()=>{if(!visible||document.hidden)return;recordingSeconds=(recordingSeconds+1)%11;renderRecordingTime()},1000)}
-  function stopTyping(){clearTimeout(timer);liveLine.classList.remove('is-typing')}
-  function typeNext(){
-    if(!visible||document.hidden||motionPreference.matches){stopTyping();return}
-    liveLine.classList.add('is-typing');
-    text.textContent=phrases[phrase].slice(0,++position);
-    wordCount.textContent=`${text.textContent.trim().split(/\s+/).filter(Boolean).length} cuvinte`;
-    if(position<phrases[phrase].length){timer=setTimeout(typeNext,48+Math.random()*35)}
-    else{liveLine.classList.remove('is-typing');timer=setTimeout(()=>{text.textContent='';wordCount.textContent='0 cuvinte';phrase=0;position=0;timer=setTimeout(typeNext,1100)},6500)}
+  const text = showcase.querySelector('.dictation-text');
+  const liveLine = showcase.querySelector('.live-dictation');
+  const sentence = text.textContent;
+  const wordCount = showcase.querySelector('.preview-word-count');
+  const recordingLabels = showcase.querySelectorAll('.preview-recording-state');
+  const clocks = showcase.querySelectorAll('.preview-recorder time, .preview-active-recording time');
+  let timer;
+  let visible = false;
+  let finished = false;
+  let position = 0;
+
+  function showText(value) {
+    text.textContent = value;
+    wordCount.textContent = value.trim().split(/\s+/).filter(Boolean).length + ' cuvinte';
   }
-  function resumeTyping(){stopTyping();stopRecordingClock();if(visible&&!document.hidden){startRecordingClock();if(!motionPreference.matches){text.textContent='';wordCount.textContent='0 cuvinte';position=0;timer=setTimeout(typeNext,1100)}else{text.textContent=phrases[0];wordCount.textContent=`${phrases[0].split(/\s+/).length} cuvinte`}}}
-  const visibilityObserver=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)resumeTyping();else{stopTyping();stopRecordingClock()}},{threshold:.15});
+
+  function showTime(seconds) {
+    const stamp = '00:' + String(seconds).padStart(2, '0');
+    clocks.forEach(clock => {
+      clock.textContent = stamp + (clock.closest('.preview-active-recording') ? ' Min' : '');
+      clock.dateTime = 'PT' + seconds + 'S';
+    });
+  }
+
+  function pause() {
+    clearTimeout(timer);
+    liveLine.classList.remove('is-typing');
+  }
+
+  function finish() {
+    finished = true;
+    pause();
+    showText(sentence);
+    showTime(3);
+    recordingLabels.forEach(label => { label.textContent = 'Dictare încheiată'; });
+    showcase.classList.add('is-finished');
+  }
+
+  function typeNext() {
+    showText(sentence.slice(0, ++position));
+    showTime(Math.floor(position / 17));
+    if (position === sentence.length) finish();
+    else timer = setTimeout(typeNext, 45);
+  }
+
+  function updatePlayback() {
+    pause();
+    if (finished) return;
+    if (motionPreference.matches) {
+      finish();
+      return;
+    }
+    if (visible && !document.hidden) {
+      liveLine.classList.add('is-typing');
+      timer = setTimeout(typeNext, position ? 45 : 300);
+    }
+  }
+
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !finished && position === 0 && !motionPreference.matches) showText('');
+    updatePlayback();
+    if (finished) visibilityObserver.disconnect();
+  }, {threshold: .15});
+
   visibilityObserver.observe(showcase);
-  document.addEventListener('visibilitychange',resumeTyping);
-  motionPreference.addEventListener('change',()=>{resetTilt();resumeTyping()});
+  document.addEventListener('visibilitychange', updatePlayback);
+  motionPreference.addEventListener('change', () => {
+    resetTilt();
+    updatePlayback();
+  });
 }

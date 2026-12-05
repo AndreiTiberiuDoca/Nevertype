@@ -1,7 +1,6 @@
 const sectionMenu=document.querySelector('#navigation');
 const sectionLinks=[...sectionMenu.querySelectorAll('a[href^="#"]')];
 const header=document.querySelector('.site-header');
-const sectionGroups={cum:'cum',functionalitati:'functionalitati',demo:'functionalitati',revizuire:'functionalitati',export:'functionalitati',enterprise:'enterprise',contact:'contact'};
 const pageSections=[...document.querySelectorAll('main>section')];
 let sectionFrame=0,activeMenuId;
 function markActiveSection(id){
@@ -22,12 +21,23 @@ function updateActiveSection(){
     const contactInView=rect.top<window.innerHeight&&rect.bottom>header.getBoundingClientRect().bottom;
     if(contactInView&&(nearPageEnd||rect.top<=Math.max(anchorLine,window.innerHeight*.45)))current=contact;
   }
-  markActiveSection(current?sectionGroups[current.id]||null:null);
+  markActiveSection(current?.id||null);
 }
 function scheduleSectionUpdate(){if(!sectionFrame)sectionFrame=requestAnimationFrame(updateActiveSection)}
 window.addEventListener('scroll',scheduleSectionUpdate,{passive:true});
 window.addEventListener('resize',scheduleSectionUpdate);
-window.addEventListener('hashchange',scheduleSectionUpdate);
+function openTemplateFromHash() {
+  if (location.hash === '#functionalitati') {
+    const template = document.getElementById('functionalitati');
+    template.open = true;
+    requestAnimationFrame(() => template.scrollIntoView());
+  }
+}
+window.addEventListener('hashchange', () => {
+  openTemplateFromHash();
+  scheduleSectionUpdate();
+});
+openTemplateFromHash();
 window.addEventListener('pageshow',scheduleSectionUpdate);
 window.addEventListener('load',scheduleSectionUpdate);
 new ResizeObserver(scheduleSectionUpdate).observe(document.querySelector('main'));

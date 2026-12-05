@@ -1,25 +1,220 @@
-const $=s=>document.querySelector(s);
-const baseText='Pacientul se prezintă pentru un consult de control. Documentele anterioare sunt disponibile pentru consultare. Nota va fi completată după evaluare.';
-const scenarios={template:{label:'ȘABLON / CONSULTAȚIE DE CONTROL',title:'Notă de consultație',spoken:'„'+baseText+'”',help:'Selectezi șablonul. Dictarea se distribuie în secțiunile documentului.',sections:[['Motivul prezentării','Pacientul se prezintă pentru un consult de control.'],['Observații','Documentele anterioare sunt disponibile pentru consultare.'],['Concluzii','Nota va fi completată după evaluare.']]},external:{label:'SIMULARE / CÂMP DINTR-O APLICAȚIE EXTERNĂ',title:'Câmp activ — exemplu generic',spoken:'„Vă transmitem documentele aferente consultației de control. Vă rugăm să confirmați primirea acestora.”',help:'Ilustrare a introducerii textului într-un câmp activ. Compatibilitatea se confirmă la demo; nu este o integrare cu un sistem clinic. Preluarea audio externă este un flux distinct.',sections:[['Text în câmpul activ','Vă transmitem documentele aferente consultației de control. Vă rugăm să confirmați primirea acestora.']]},free:{label:'DICTARE / FĂRĂ ȘABLON',title:'Document fără șablon',spoken:'„'+baseText+'”',help:'Dictezi liber. Rezultatul este text continuu, pe care îl poți edita ulterior.',sections:[['',baseText]]}};
-let selected='template',running=false,ready=false,timers=[];
-function renderSections(target,sections){target.replaceChildren();sections.forEach(([heading,body])=>{const block=document.createElement('div');block.className='result-block';if(heading){const h=document.createElement('h4');h.textContent=heading;block.append(h)}const p=document.createElement('p');p.textContent=body;block.append(p);target.append(block)})}
-function renderExport(){const data=scenarios[selected];$('#export-title').textContent=data.title;renderSections($('#export-content'),data.sections)}
-function resetDemo(){timers.forEach(clearTimeout);timers=[];running=false;ready=false;$('#play').textContent='▶';$('#play').setAttribute('aria-label','Pornește demonstrația');$('#copy').disabled=true;$('#copy').textContent='Copiază textul ↗';$('#demo-state').textContent='Exemplul este pregătit.';$('#result').innerHTML='<div class="empty-state"><span>↳</span><h3>Din voce, în document.</h3><p>Apasă play pentru a urmări exemplul selectat.</p></div>'}
-function chooseScenario(key){if(!scenarios[key])return;selected=key;resetDemo();document.querySelectorAll('[data-scenario]').forEach(b=>{const active=b.dataset.scenario===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});$('#scenario-label').textContent=scenarios[key].label;$('#spoken').textContent=scenarios[key].spoken;$('#scenario-help').textContent=scenarios[key].help;$('#document-title').textContent=scenarios[key].title;renderExport()}
-document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>chooseScenario(b.dataset.scenario)));document.querySelectorAll('[data-select-scenario]').forEach(a=>a.addEventListener('click',()=>chooseScenario(a.dataset.selectScenario)));
-document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<24;i++){const bar=document.createElement('i');bar.style.setProperty('--h',(5+(i*17+7)%18)+'px');bar.style.setProperty('--d',(-i*.09)+'s');w.append(bar)}});
-$('#play').addEventListener('click',()=>{if(running){resetDemo();return}resetDemo();running=true;$('#play').textContent='■';$('#play').setAttribute('aria-label','Oprește demonstrația');$('#demo-state').textContent='Textul se așază în document…';$('#result').replaceChildren();scenarios[selected].sections.forEach((section,i,array)=>timers.push(setTimeout(()=>{const holder=document.createElement('div');renderSections(holder,[section]);$('#result').append(...holder.childNodes);if(i===array.length-1){running=false;ready=true;$('#play').textContent='↻';$('#play').setAttribute('aria-label','Reia demonstrația');$('#demo-state').textContent='Exemplul este complet.';$('#copy').disabled=false}},450+i*650)))});
+const $ = selector => document.querySelector(selector);
+const consultation = [
+  ['Motivul prezentării', 'Pacientul se prezintă pentru o consultație de control.'],
+  ['Observații', 'Spune că simptomele s-au redus de la ultima consultație.'],
+  ['Plan', 'Stabilim următorul control după ce revizuim rezultatele.'],
+];
+const dictatedConsultation = consultation.map(([, body]) => body).join(' ');
+const externalText = 'Vă transmitem documentele aferente consultației de control. Vă rugăm să confirmați primirea acestora.';
+const scenarios = {
+  template: {
+    label: 'NOTIȚE DICTATE',
+    title: 'Notă de consultație',
+    spoken: dictatedConsultation,
+    help: 'Șablonul distribuie notițele în secțiunile documentului.',
+    sections: consultation,
+  },
+  free: {
+    label: 'NOTIȚE DICTATE',
+    title: 'Notă fără șablon',
+    spoken: dictatedConsultation,
+    help: 'Dictarea rămâne un text continuu, pe care medicul îl poate ajusta în editor.',
+    sections: [['', dictatedConsultation]],
+  },
+  external: {
+    label: 'DICTARE ÎNTR-UN CÂMP EXTERN',
+    title: 'Câmp de text într-o altă aplicație',
+    spoken: externalText,
+    help: 'Exemplul ilustrează dictarea într-un câmp activ. La demo verificăm compatibilitatea cu aplicația ta.',
+    sections: [['', externalText]],
+  },
+};
+const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
+const play = $('#play');
+const copy = $('#copy');
+const result = $('#result');
+const demoState = $('#demo-state');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let selected = 'template';
+let replayTimer = null;
+
+function addSection(target, [heading, body]) {
+  const block = document.createElement('div');
+  block.className = 'result-block';
+  if (heading) {
+    const title = document.createElement('h4');
+    title.textContent = heading;
+    block.append(title);
+  }
+  const text = document.createElement('p');
+  text.textContent = body;
+  block.append(text);
+  target.append(block);
+}
+
+function renderSections(target, sections) {
+  target.replaceChildren();
+  sections.forEach(section => addSection(target, section));
+}
+
+function exportData() {
+  const key = selected === 'external' ? 'template' : selected;
+  return { ...scenarios[key], key };
+}
+
+function finishDemo() {
+  clearTimeout(replayTimer);
+  replayTimer = null;
+  renderSections(result, scenarios[selected].sections);
+  play.textContent = 'Redă simularea';
+  copy.disabled = false;
+  demoState.textContent = '';
+}
+
+function chooseScenario(key) {
+  if (!Object.hasOwn(scenarios, key)) return;
+  selected = key;
+  finishDemo();
+  const data = scenarios[key];
+  scenarioButtons.forEach(button => {
+    const active = button.dataset.scenario === key;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  $('#scenario-label').textContent = data.label;
+  $('#spoken').textContent = '„' + data.spoken + '”';
+  $('#scenario-help').textContent = data.help;
+  $('#document-title').textContent = data.title;
+  $('#demo-output-label').textContent = key === 'external' ? 'CÂMP COMPLETAT' : 'DOCUMENT REZULTAT';
+  $('#demo-output-note').textContent = key === 'external'
+    ? 'Exemplu de text afișat în câmpul activ.'
+    : 'Poți ajusta textul în editor înainte de export.';
+  copy.textContent = 'Copiază textul';
+  const exported = exportData();
+  $('#export-title').textContent = exported.title;
+  renderSections($('#export-content'), exported.sections);
+}
+
+scenarioButtons.forEach(button => button.addEventListener('click', () => chooseScenario(button.dataset.scenario)));
+document.querySelectorAll('[data-select-scenario]').forEach(link => {
+  link.addEventListener('click', () => chooseScenario(link.dataset.selectScenario));
+});
+
+play.addEventListener('click', () => {
+  if (replayTimer !== null || reduceMotion.matches) {
+    finishDemo();
+    return;
+  }
+  const sections = scenarios[selected].sections;
+  result.replaceChildren();
+  copy.disabled = true;
+  play.textContent = 'Oprește simularea';
+  demoState.textContent = 'Textul se așază în document…';
+  let index = 0;
+  function showNext() {
+    addSection(result, sections[index++]);
+    if (index === sections.length) {
+      finishDemo();
+      demoState.textContent = 'Exemplul este complet.';
+      return;
+    }
+    replayTimer = setTimeout(showNext, 500);
+  }
+  replayTimer = setTimeout(showNext, 350);
+});
+
+reduceMotion.addEventListener('change', () => {
+  if (reduceMotion.matches && replayTimer !== null) finishDemo();
+});
+
 async function copyText(text,button,label){try{await navigator.clipboard.writeText(text);button.textContent=label}catch{button.textContent='Copiere indisponibilă'}}
-$('#copy').addEventListener('click',()=>{if(ready)copyText(scenarios[selected].sections.map(([h,b])=>(h?h+'\n':'')+b).join('\n\n'),$('#copy'),'Copiat ✓')});
+
+copy.addEventListener('click', () => {
+  const text = scenarios[selected].sections.map(([heading, body]) => [heading, body].filter(Boolean).join('\n')).join('\n\n');
+  copyText(text, copy, 'Text copiat');
+});
 $('#field-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#field-name'),name=input.value.trim();if(!name){input.setCustomValidity('Scrie denumirea secțiunii.');input.reportValidity();return}if($('#template-fields').children.length>=6){$('#field-status').textContent='Exemplul permite cel mult șase secțiuni.';return}if([...document.querySelectorAll('.template-field strong')].some(n=>n.textContent.toLocaleLowerCase('ro')===name.toLocaleLowerCase('ro'))){$('#field-status').textContent='Această secțiune există deja.';return}const field=document.createElement('div');field.className='template-field';const handle=document.createElement('span');handle.textContent='⠿';const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent='Text lung';field.append(handle,strong,small);$('#template-fields').append(field);input.value='';$('#field-status').textContent='Secțiunea a fost adăugată în exemplu.'});$('#field-name').addEventListener('input',e=>e.target.setCustomValidity(''));
-const menu=$('.menu-toggle');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Închide meniul':'Deschide meniul');$('#navigation').classList.toggle('open',open)});document.querySelectorAll('#navigation a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Deschide meniul');$('#navigation').classList.remove('open')}));
-const legal={terms:{title:'Termeni și condiții',body:'<p>Documentul complet de termeni și condiții este în pregătire.</p><h3>Despre această prezentare</h3><p>Website-ul prezintă NeverType, un proiect Bookworm Development SRL. Demonstrațiile folosesc exemple fictive și ilustrează fluxuri de lucru; nu reprezintă un serviciu de consultație medicală.</p><p>Solicitarea unui demo nu creează un cont și nu constituie o comandă sau un angajament de plată. Configurația, disponibilitatea și condițiile comerciale se stabilesc direct cu echipa.</p><p>Pentru condițiile aplicabile produsului, contactează-ne înainte de implementare.</p>'},privacy:{title:'Politica de confidențialitate',body:'<p>Politica completă este în pregătire. Informațiile de mai jos descriu funcționarea acestei pagini.</p><h3>Cererea de demo</h3><p>Formularul pregătește local o cerere cu numele, prenumele, compania, dimensiunea echipei, emailul și telefonul opțional. Pagina nu o trimite automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către contact@bookworms.tech din aplicația ta de email.</p><p>Datele trimise sunt destinate discutării cererii de demonstrație. Nu transmite date de pacient sau documente medicale. Pentru detalii despre păstrarea corespondenței și prelucrarea datelor, contactează Bookworm Development SRL.</p><h3>Demonstrații și găzduire</h3><p>Demo-ul nu activează microfonul și folosește texte fictive. Exportul se pregătește în browser. Fonturile și logo-urile sunt găzduite împreună cu pagina. Serviciul de găzduire poate procesa date tehnice de acces potrivit propriilor condiții.</p>'},gdpr:{title:'GDPR / Protecția datelor',body:'<p>Această secțiune completează informațiile despre formular. Documentația completă a produsului se stabilește înainte de implementare.</p><h3>Date de contact</h3><p>Pentru întrebări despre datele transmise prin email sau o cerere de acces, rectificare ori ștergere, contactează Bookworm Development SRL la adresa de mai jos. Cererile se analizează în funcție de situație și de obligațiile aplicabile.</p><h3>Implementarea în clinică</h3><p>Locul stocării și procesării, persoanele autorizate, politica de retenție și responsabilitățile părților trebuie clarificate în documentația soluției Enterprise. Vizualul de server nu confirmă o anumită arhitectură sau certificare.</p><p>Nu introduce date de sănătate în cererea de demo. Protecția datelor medicale se discută separat, cu echipa organizației.</p>'}};
+const menu = $('.menu-toggle');
+const navigation = $('#navigation');
+
+function setMenuOpen(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
+  navigation.classList.toggle('open', open);
+}
+
+menu.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') !== 'true'));
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+document.querySelector('.site-header').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menu.focus();
+  }
+});
+const legal={terms:{title:'Termeni și condiții',body:'<p>Documentul complet de termeni și condiții este în pregătire.</p><h3>Despre această prezentare</h3><p>Website-ul prezintă NeverType, un proiect Bookworm Development SRL. Demonstrațiile folosesc exemple fictive și ilustrează fluxuri de lucru; nu reprezintă un serviciu de consultație medicală.</p><p>Solicitarea unui demo nu creează un cont și nu constituie o comandă sau un angajament de plată. Configurația, disponibilitatea și condițiile comerciale se stabilesc direct cu echipa.</p><p>Pentru condițiile aplicabile produsului, contactează-ne înainte de implementare.</p>'},privacy:{title:'Politica de confidențialitate',body:'<p>Politica completă este în pregătire. Informațiile de mai jos descriu funcționarea acestei pagini.</p><h3>Cererea de demo</h3><p>Formularul pregătește local o cerere cu numele, emailul și organizația. Pagina nu o trimite automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către contact@bookworms.tech din aplicația ta de email.</p><p>Datele trimise sunt destinate discutării cererii de demonstrație. Nu transmite date de pacient sau documente medicale. Pentru detalii despre păstrarea corespondenței și prelucrarea datelor, contactează Bookworm Development SRL.</p><h3>Demonstrații și găzduire</h3><p>Demo-ul nu activează microfonul și folosește texte fictive. Exportul se pregătește în browser. Fonturile și logo-urile sunt găzduite împreună cu pagina. Serviciul de găzduire poate procesa date tehnice de acces potrivit propriilor condiții.</p>'},gdpr:{title:'GDPR / Protecția datelor',body:'<p>Această secțiune completează informațiile despre formular. Documentația completă a produsului se stabilește înainte de implementare.</p><h3>Date de contact</h3><p>Pentru întrebări despre datele transmise prin email sau o cerere de acces, rectificare ori ștergere, contactează Bookworm Development SRL la adresa de mai jos. Cererile se analizează în funcție de situație și de obligațiile aplicabile.</p><h3>Implementarea în clinică</h3><p>Locul stocării și procesării, persoanele autorizate, politica de retenție și responsabilitățile părților trebuie clarificate în documentația soluției Enterprise. Vizualul de server nu confirmă o anumită arhitectură sau certificare.</p><p>Nu introduce date de sănătate în cererea de demo. Protecția datelor medicale se discută separat, cu echipa organizației.</p>'}};
 const dialog=$('#legal-dialog');document.querySelectorAll('[data-legal]').forEach(button=>button.addEventListener('click',()=>{const c=legal[button.dataset.legal];$('#legal-title').textContent=c.title;$('#legal-body').innerHTML=c.body;dialog.showModal()}));$('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-let requestText='',requestUrl=null;const form=$('#demo-form');form.addEventListener('input',e=>{e.target.classList.remove('invalid');e.target.removeAttribute('aria-invalid');e.target.setCustomValidity?.('')});form.addEventListener('submit',e=>{e.preventDefault();const fields=[...form.querySelectorAll('input,select')];fields.forEach(f=>{f.setCustomValidity('');if(f.required&&!f.value.trim())f.setCustomValidity('Completează acest câmp.');if(f.name==='phone'&&f.value.trim()&&!/^\+?[\d\s().-]{7,30}$/.test(f.value))f.setCustomValidity('Verifică numărul de telefon.');f.classList.toggle('invalid',!f.validity.valid);if(!f.validity.valid)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')});const invalid=fields.find(f=>!f.validity.valid),status=$('#form-status');if(invalid){status.className='error';status.textContent='Verifică datele introduse în câmpurile evidențiate.';invalid.reportValidity();invalid.focus();return}const data=Object.fromEntries(new FormData(form));requestText='Bună ziua,\n\nDoresc o demonstrație NeverType pentru organizația mea.\n\nNume: '+data.lastName+'\nPrenume: '+data.firstName+'\nCompanie: '+data.company+'\nDimensiune: '+data.size+'\nTelefon: '+(data.phone||'Nespecificat')+'\nEmail: '+data.email+'\n\nVă mulțumesc.';const subject='Solicitare demo NeverType — '+data.company,href='mailto:contact@bookworms.tech?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(requestText);if(requestUrl)URL.revokeObjectURL(requestUrl);requestUrl=URL.createObjectURL(new Blob(['To: contact@bookworms.tech\r\nSubject: =?UTF-8?B?'+btoa(String.fromCharCode(...new TextEncoder().encode(subject)))+'?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n'+requestText],{type:'message/rfc822'}));$('#download-request').href=requestUrl;$('#email-fallback').hidden=false;status.className='';status.textContent='Cererea este pregătită. Confirmă trimiterea în aplicația de email. Dacă nu se deschide, copiază cererea sau descarcă emailul de mai jos. Site-ul nu poate confirma livrarea.';status.focus();try{window.location.href=href}catch{status.className='error';status.textContent='Aplicația de email nu a putut fi deschisă. Copiază cererea sau descarcă fișierul pentru a o trimite la contact@bookworms.tech.'}});$('#copy-request').addEventListener('click',()=>copyText(requestText,$('#copy-request'),'Cerere copiată ✓'));
+let requestText = '';
+let requestUrl = null;
+const form = $('#demo-form');
+const formStatus = $('#form-status');
+form.querySelector('[type=submit]').disabled = false;
+
+form.addEventListener('input', event => {
+  const field = event.target;
+  field.classList.remove('invalid');
+  field.removeAttribute('aria-invalid');
+  field.setCustomValidity('');
+  formStatus.textContent = '';
+  $('#email-fallback').hidden = true;
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = [...form.querySelectorAll('input')];
+  for (const field of fields) {
+    field.value = field.value.trim();
+    const invalid = !field.validity.valid;
+    field.classList.toggle('invalid', invalid);
+    if (invalid) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+  if (!form.reportValidity()) {
+    formStatus.className = 'error';
+    formStatus.textContent = 'Verifică datele din câmpurile evidențiate.';
+    return;
+  }
+
+  const data = new FormData(form);
+  requestText = [
+    'Bună ziua,', '', 'Aș dori o demonstrație NeverType.',
+    '', 'Nume: ' + data.get('name'), 'Clinică sau organizație: ' + data.get('company'),
+    'Email: ' + data.get('email'), '', 'Vă mulțumesc.',
+  ].join('\n');
+  const recipient = 'contact@bookworms.tech';
+  const subject = 'Solicitare demo NeverType';
+  const headers = [
+    'To: ' + recipient,
+    'Subject: ' + subject,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: 8bit',
+  ].join('\r\n');
+  if (requestUrl) URL.revokeObjectURL(requestUrl);
+  requestUrl = URL.createObjectURL(new Blob([headers, '\r\n\r\n', requestText.replaceAll('\n', '\r\n')], {type:'message/rfc822'}));
+  $('#download-request').href = requestUrl;
+  $('#email-fallback').hidden = false;
+  $('#copy-request').textContent = 'Copiază cererea';
+  formStatus.className = '';
+  formStatus.textContent = 'Cererea este pregătită. Trimite-o din aplicația ta de email sau copiaz-o de mai jos.';
+  formStatus.focus();
+  window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(requestText);
+});
+
+$('#copy-request').addEventListener('click', () => copyText(requestText, $('#copy-request'), 'Cerere copiată'));
 function xmlEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
 function crc32(bytes){let crc=0xffffffff;for(const byte of bytes){crc^=byte;for(let b=0;b<8;b++)crc=(crc>>>1)^(crc&1?0xedb88320:0)}return(crc^0xffffffff)>>>0}
 function zipStored(files){const chunks=[],central=[];let offset=0,centralSize=0;const enc=new TextEncoder();for(const[name,content]of Object.entries(files)){const n=enc.encode(name),data=enc.encode(content),crc=crc32(data),header=new Uint8Array(30+n.length),v=new DataView(header.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);header.set(n,30);chunks.push(header,data);const c=new Uint8Array(46+n.length),d=new DataView(c.buffer);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint32(16,crc,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,n.length,true);d.setUint32(42,offset,true);c.set(n,46);central.push(c);centralSize+=c.length;offset+=header.length+data.length}const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 function createDocx(data){const para=(s,bold=false)=>'<w:p><w:r><w:rPr>'+(bold?'<w:b/>':'')+'<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'+xmlEscape(s)+'</w:t></w:r></w:p>',body=para(data.title,true)+para('Exemplu fictiv NeverType — fără date de pacient')+data.sections.map(([h,b])=>(h?para(h,true):'')+para(b)).join('');return zipStored({'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>'})}
-$('#export-docx').addEventListener('click',()=>{try{const url=URL.createObjectURL(createDocx(scenarios[selected])),a=document.createElement('a');a.href=url;a.download='nevertype-'+selected+'-exemplu.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('#export-status').textContent='Documentul DOCX a fost pregătit pentru descărcare.'}catch{$('#export-status').textContent='Exportul nu a reușit. Încearcă din nou.'}});
-$('#export-pdf').addEventListener('click',()=>{const data=scenarios[selected],win=window.open('','_blank');if(!win){$('#export-status').textContent='Permite deschiderea ferestrei pentru a pregăti PDF-ul.';return}const content='<h1>'+xmlEscape(data.title)+'</h1><p class="note">Exemplu fictiv NeverType · Fără date de pacient</p>'+data.sections.map(([h,b])=>(h?'<h2>'+xmlEscape(h)+'</h2>':'')+'<p>'+xmlEscape(b)+'</p>').join('');win.document.write('<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>NeverType — document exemplu</title><style>body{font:0.9375rem Arial,sans-serif;line-height:1.8;max-width:43.75rem;margin:4.0625rem auto;color:#00081c;padding:0 1.875rem}h1{font-size:1.75rem}h2{font-size:1rem;margin:1.5625rem 0 0.5rem}.note{font-size:0.6875rem;color:#778398}.print-button{background:#0066ff;color:white;border:0;border-radius:0.3125rem;padding:0.75rem 1.125rem;cursor:pointer}aside{border-bottom:0.0625rem solid #dfe2e7;padding-bottom:1.25rem;margin-bottom:2.1875rem;font-size:0.75rem;color:#657087}@media print{aside{display:none}body{margin:0;max-width:none;padding:0}@page{size:A4;margin:25mm}}</style></head><body><aside>Alege „Salvează ca PDF” în fereastra de tipărire.<br><button class="print-button" onclick="window.print()">Tipărește / Salvează PDF</button></aside>'+content+'</body></html>');win.document.close();$('#export-status').textContent='Documentul s-a deschis într-o fereastră nouă. Folosește „Salvează ca PDF” din opțiunile de tipărire.'});
+$('#export-docx').addEventListener('click',()=>{try{const data=exportData(),url=URL.createObjectURL(createDocx(data)),a=document.createElement('a');a.href=url;a.download='nevertype-'+data.key+'-exemplu.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('#export-status').textContent='Documentul DOCX a fost pregătit pentru descărcare.'}catch{$('#export-status').textContent='Exportul nu a reușit. Încearcă din nou.'}});
+$('#export-pdf').addEventListener('click',()=>{const data=exportData(),win=window.open('','_blank');if(!win){$('#export-status').textContent='Permite deschiderea ferestrei pentru a pregăti PDF-ul.';return}const content='<h1>'+xmlEscape(data.title)+'</h1><p class="note">Exemplu fictiv NeverType · Fără date de pacient</p>'+data.sections.map(([h,b])=>(h?'<h2>'+xmlEscape(h)+'</h2>':'')+'<p>'+xmlEscape(b)+'</p>').join('');win.document.write('<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>NeverType — document exemplu</title><style>body{font:0.9375rem Arial,sans-serif;line-height:1.8;max-width:43.75rem;margin:4.0625rem auto;color:#00081c;padding:0 1.875rem}h1{font-size:1.75rem}h2{font-size:1rem;margin:1.5625rem 0 0.5rem}.note{font-size:0.6875rem;color:#778398}.print-button{background:#0066ff;color:white;border:0;border-radius:0.3125rem;padding:0.75rem 1.125rem;cursor:pointer}aside{border-bottom:0.0625rem solid #dfe2e7;padding-bottom:1.25rem;margin-bottom:2.1875rem;font-size:0.75rem;color:#657087}@media print{aside{display:none}body{margin:0;max-width:none;padding:0}@page{size:A4;margin:25mm}}</style></head><body><aside>Alege „Salvează ca PDF” în fereastra de tipărire.<br><button class="print-button" onclick="window.print()">Tipărește / Salvează PDF</button></aside>'+content+'</body></html>');win.document.close();$('#export-status').textContent='Documentul s-a deschis într-o fereastră nouă. Folosește „Salvează ca PDF” din opțiunile de tipărire.'});
 chooseScenario('template');
