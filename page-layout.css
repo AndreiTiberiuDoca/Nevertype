@@ -307,8 +307,8 @@
 #export > .export-paper,
 #export > .export-buttons,
 #export > #export-status {
-  width: min(100%, 55rem);
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 #export > .export-paper {
