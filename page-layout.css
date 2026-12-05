@@ -264,21 +264,12 @@
 }
 
 .flow-showcase {
-  box-sizing: border-box;
-  width: min(calc(100% - 2rem), 72.5rem);
-  margin-inline: auto;
   margin-block-start: 1.75rem;
-  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
-  border: .0625rem solid #dce7f7;
-  border-radius: 1.25rem;
-  background: #f1f5fb;
 }
 
 .care-flow .flow-panel {
   display: grid;
   gap: 1.25rem;
-  max-width: 53.75rem;
-  margin-inline: auto;
 }
 
 .care-flow .flow-panel[hidden] {
@@ -332,10 +323,6 @@
 }
 
 @media (max-width: 36rem) {
-  .flow-showcase {
-    padding-inline: .75rem;
-  }
-
   .flow-links {
     gap: 0 clamp(.375rem, 3vw, 1rem);
   }
@@ -347,10 +334,6 @@
   .flow-panel .export-preview {
     padding: .75rem;
   }
-}
-
-#dictare {
-  max-width: 60rem;
 }
 
 .care-flow .flow-dictation-demo {
@@ -386,4 +369,41 @@
   border-bottom: 0;
   border-radius: 0 0 .75rem .75rem;
   box-shadow: none;
+}
+
+.flow-template .template-field-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .625rem;
+}
+
+.template-field-custom strong {
+  overflow-wrap: anywhere;
+}
+
+.template-field-custom textarea {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  padding: .625rem .75rem;
+  resize: vertical;
+  border: .0625rem solid #d5e0f0;
+  border-radius: .375rem;
+  color: #00081c;
+  background: #fff;
+  font: inherit;
+}
+
+.template-field-custom .inline-link {
+  min-height: 2rem;
+  color: #0757c5;
+}
+
+#test-template {
+  min-height: 2.75rem;
+  font-size: .875rem;
+}
+
+.flow-dictation-demo .result-block {
+  overflow-wrap: anywhere;
 }
