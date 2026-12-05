@@ -79,7 +79,8 @@ tabs.forEach((tab, index) => {
 });
 
 function flowTabFromHash() {
-  const hash = location.hash === '#functionalitati' ? '#dictare' : location.hash;
+  const aliases = { '#demo': '#dictare', '#functionalitati': '#dictare' };
+  const hash = aliases[location.hash] ?? location.hash;
   return tabs.findIndex(tab => tab.hash === hash);
 }
 
@@ -87,7 +88,10 @@ function showFlowFromHash() {
   const index = flowTabFromHash();
   if (index < 0) return;
   selectFlowTab(index);
-  requestAnimationFrame(() => flow.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  const template = document.getElementById('functionalitati');
+  if (location.hash === '#functionalitati') template.open = true;
+  const target = location.hash === '#functionalitati' ? template : flow;
+  requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 
 window.addEventListener('hashchange', () => {

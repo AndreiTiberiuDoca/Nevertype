@@ -321,7 +321,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flow-panel:not([hidden]) > div:last-child {
+  .flow-panel:not([hidden]) > div:not(.flow-copy) {
     animation: flow-preview-in 180ms ease-out both;
   }
 }
@@ -347,4 +347,43 @@
   .flow-panel .export-preview {
     padding: .75rem;
   }
+}
+
+#dictare {
+  max-width: 60rem;
+}
+
+.care-flow .flow-dictation-demo {
+  padding: 0;
+  background: none;
+}
+
+.flow-dictation-demo .demo-shell {
+  margin: 0;
+}
+
+.flow-template {
+  min-width: 0;
+  border: .0625rem solid #d5e0f0;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.flow-template summary {
+  padding: .875rem 1rem;
+  color: #0757c5;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.flow-template summary:focus-visible {
+  outline: .1875rem solid #0757c5;
+  outline-offset: .125rem;
+}
+
+.flow-template .template-builder {
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0 0 .75rem .75rem;
+  box-shadow: none;
 }
