@@ -88,10 +88,7 @@ function showFlowFromHash() {
   const index = flowTabFromHash();
   if (index < 0) return;
   selectFlowTab(index);
-  const template = document.getElementById('functionalitati');
-  if (location.hash === '#functionalitati') template.open = true;
-  const target = location.hash === '#functionalitati' ? template : flow;
-  requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  requestAnimationFrame(() => flow.scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 
 window.addEventListener('hashchange', () => {

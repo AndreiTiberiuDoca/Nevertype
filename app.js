@@ -37,16 +37,6 @@ const demoState = $('#demo-state');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let selected = 'template';
 let replayTimer = null;
-const templateFields = [];
-
-function scenarioData(key) {
-  const scenario = scenarios[key];
-  if (key !== 'template') return scenario;
-  const customSections = templateFields.map(field => [field.name, field.body.trim()]);
-  const spoken = [scenario.spoken, ...customSections.map(([, body]) => body)].filter(Boolean).join(' ');
-  return { ...scenario, spoken, sections: [...consultation, ...customSections] };
-}
-
 function addSection(target, [heading, body]) {
   const block = document.createElement('div');
   block.className = 'result-block';
@@ -56,7 +46,7 @@ function addSection(target, [heading, body]) {
     block.append(title);
   }
   const text = document.createElement('p');
-  text.textContent = body || 'Secțiune necompletată';
+  text.textContent = body;
   block.append(text);
   target.append(block);
 }
@@ -68,13 +58,13 @@ function renderSections(target, sections) {
 
 function exportData() {
   const key = selected === 'external' ? 'template' : selected;
-  return { ...scenarioData(key), key };
+  return { ...scenarios[key], key };
 }
 
 function finishDemo() {
   clearTimeout(replayTimer);
   replayTimer = null;
-  renderSections(result, scenarioData(selected).sections);
+  renderSections(result, scenarios[selected].sections);
   play.textContent = 'Redă simularea';
   copy.disabled = false;
   demoState.textContent = '';
@@ -84,7 +74,7 @@ function chooseScenario(key) {
   if (!Object.hasOwn(scenarios, key)) return;
   selected = key;
   finishDemo();
-  const data = scenarioData(key);
+  const data = scenarios[key];
   scenarioButtons.forEach(button => {
     const active = button.dataset.scenario === key;
     button.classList.toggle('active', active);
@@ -97,7 +87,7 @@ function chooseScenario(key) {
   $('#demo-output-label').textContent = key === 'external' ? 'CÂMP COMPLETAT' : 'DOCUMENT REZULTAT';
   $('#demo-output-note').textContent = key === 'external'
     ? 'Exemplu de text afișat în câmpul activ.'
-    : 'Documentul se actualizează când testezi șablonul.';
+    : 'Poți copia nota și o poți testa în tabul Exporți.';
   copy.textContent = 'Copiază textul';
   const exported = exportData();
   $('#export-title').textContent = exported.title;
@@ -105,22 +95,13 @@ function chooseScenario(key) {
 }
 
 scenarioButtons.forEach(button => button.addEventListener('click', () => chooseScenario(button.dataset.scenario)));
-$('#test-template').addEventListener('click', () => {
-  chooseScenario('template');
-  demoState.textContent = 'Șablon aplicat. Poți copia sau exporta documentul.';
-  const target = templateFields.length ? result.lastElementChild : $('#document-title');
-  target.tabIndex = -1;
-  target.focus({ preventScroll: true });
-  target.scrollIntoView({ block: 'center' });
-});
-
 play.addEventListener('click', () => {
   if (replayTimer !== null || reduceMotion.matches) {
     finishDemo();
     demoState.textContent = 'Exemplul este complet.';
     return;
   }
-  const sections = scenarioData(selected).sections;
+  const sections = scenarios[selected].sections;
   result.replaceChildren();
   copy.disabled = true;
   play.textContent = 'Oprește simularea';
@@ -145,71 +126,9 @@ reduceMotion.addEventListener('change', () => {
 async function copyText(text,button,label){try{await navigator.clipboard.writeText(text);button.textContent=label}catch{button.textContent='Copiere indisponibilă'}}
 
 copy.addEventListener('click', () => {
-  const text = scenarioData(selected).sections.map(([heading, body]) => [heading, body].filter(Boolean).join('\n')).join('\n\n');
+  const text = scenarios[selected].sections.map(([heading, body]) => [heading, body].filter(Boolean).join('\n')).join('\n\n');
   copyText(text, copy, 'Text copiat');
 });
-const fieldForm = $('#field-form');
-const fieldInput = $('#field-name');
-const fieldStatus = $('#field-status');
-
-fieldInput.addEventListener('input', () => fieldInput.setCustomValidity(''));
-
-fieldForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const name = fieldInput.value.trim();
-  if (!name) {
-    fieldInput.setCustomValidity('Scrie denumirea secțiunii.');
-    fieldInput.reportValidity();
-    return;
-  }
-  if (consultation.length + templateFields.length >= 6) {
-    fieldStatus.textContent = 'Exemplul permite cel mult șase secțiuni.';
-    return;
-  }
-  const isDuplicate = scenarioData('template').sections.some(([heading]) =>
-    heading.localeCompare(name, 'ro', { sensitivity: 'accent' }) === 0);
-  if (isDuplicate) {
-    fieldStatus.textContent = 'Această secțiune există deja.';
-    return;
-  }
-
-  const field = { name, body: '' };
-  templateFields.push(field);
-  const row = document.createElement('div');
-  row.className = 'template-field template-field-custom';
-  const heading = document.createElement('strong');
-  heading.textContent = name;
-  const bodyInput = document.createElement('textarea');
-  bodyInput.rows = 2;
-  bodyInput.maxLength = 400;
-  bodyInput.placeholder = 'Scrie un text fictiv pentru această secțiune';
-  bodyInput.setAttribute('aria-label', 'Conținut pentru ' + name);
-  bodyInput.addEventListener('input', () => {
-    field.body = bodyInput.value;
-    chooseScenario(selected);
-  });
-
-  const remove = document.createElement('button');
-  remove.className = 'inline-link';
-  remove.type = 'button';
-  remove.textContent = 'Elimină';
-  remove.setAttribute('aria-label', 'Elimină secțiunea ' + name);
-  remove.addEventListener('click', () => {
-    templateFields.splice(templateFields.indexOf(field), 1);
-    row.remove();
-    chooseScenario(selected);
-    fieldStatus.textContent = 'Secțiunea a fost eliminată.';
-    fieldInput.focus();
-  });
-
-  row.append(heading, remove, bodyInput);
-  $('#template-fields').append(row);
-  fieldInput.value = '';
-  chooseScenario(selected);
-  fieldStatus.textContent = 'Secțiune adăugată. Poți completa textul și testa șablonul.';
-  bodyInput.focus();
-});
-
 const menu = $('.menu-toggle');
 const navigation = $('#navigation');
 
@@ -227,7 +146,7 @@ document.querySelector('.site-header').addEventListener('keydown', event => {
     menu.focus();
   }
 });
-const legal={terms:{title:'Termeni și condiții',body:'<p>Documentul complet de termeni și condiții este în pregătire.</p><h3>Despre această prezentare</h3><p>Website-ul prezintă NeverType, un proiect Bookworm Development SRL. Demonstrațiile folosesc exemple fictive și ilustrează fluxuri de lucru; nu reprezintă un serviciu de consultație medicală.</p><p>Solicitarea unui demo nu creează un cont și nu constituie o comandă sau un angajament de plată. Configurația, disponibilitatea și condițiile comerciale se stabilesc direct cu echipa.</p><p>Pentru condițiile aplicabile produsului, contactează-ne înainte de implementare.</p>'},privacy:{title:'Politica de confidențialitate',body:'<p>Politica completă este în pregătire. Informațiile de mai jos descriu funcționarea acestei pagini.</p><h3>Cererea de demo</h3><p>Formularul pregătește local o cerere cu numele, emailul și organizația. Pagina nu o trimite automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către contact@bookworms.tech din aplicația ta de email.</p><p>Datele trimise sunt destinate discutării cererii de demonstrație. Nu transmite date de pacient sau documente medicale. Pentru detalii despre păstrarea corespondenței și prelucrarea datelor, contactează Bookworm Development SRL.</p><h3>Demonstrații și găzduire</h3><p>Demo-ul nu activează microfonul. Textele introduse se prelucrează local în pagină. Exportul se pregătește în browser. Fonturile și logo-urile sunt găzduite împreună cu pagina. Serviciul de găzduire poate procesa date tehnice de acces potrivit propriilor condiții.</p>'},gdpr:{title:'GDPR / Protecția datelor',body:'<p>Această secțiune completează informațiile despre formular. Documentația completă a produsului se stabilește înainte de implementare.</p><h3>Date de contact</h3><p>Pentru întrebări despre datele transmise prin email sau o cerere de acces, rectificare ori ștergere, contactează Bookworm Development SRL la adresa de mai jos. Cererile se analizează în funcție de situație și de obligațiile aplicabile.</p><h3>Implementarea în clinică</h3><p>Locul stocării și procesării, persoanele autorizate, politica de retenție și responsabilitățile părților trebuie clarificate în documentația soluției Enterprise. Vizualul de server nu confirmă o anumită arhitectură sau certificare.</p><p>Nu introduce date de sănătate în cererea de demo. Protecția datelor medicale se discută separat, cu echipa organizației.</p>'}};
+const legal={terms:{title:'Termeni și condiții',body:'<p>Documentul complet de termeni și condiții este în pregătire.</p><h3>Despre această prezentare</h3><p>Website-ul prezintă NeverType, un proiect Bookworm Development SRL. Demonstrațiile folosesc exemple fictive și ilustrează fluxuri de lucru; nu reprezintă un serviciu de consultație medicală.</p><p>Solicitarea unui demo nu creează un cont și nu constituie o comandă sau un angajament de plată. Configurația, disponibilitatea și condițiile comerciale se stabilesc direct cu echipa.</p><p>Pentru condițiile aplicabile produsului, contactează-ne înainte de implementare.</p>'},privacy:{title:'Politica de confidențialitate',body:'<p>Politica completă este în pregătire. Informațiile de mai jos descriu funcționarea acestei pagini.</p><h3>Cererea de demo</h3><p>Formularul pregătește local o cerere cu numele, emailul și organizația. Pagina nu o trimite automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către contact@bookworms.tech din aplicația ta de email.</p><p>Datele trimise sunt destinate discutării cererii de demonstrație. Nu transmite date de pacient sau documente medicale. Pentru detalii despre păstrarea corespondenței și prelucrarea datelor, contactează Bookworm Development SRL.</p><h3>Demonstrații și găzduire</h3><p>Demo-ul nu activează microfonul și folosește texte fictive. Exportul se pregătește în browser. Fonturile și logo-urile sunt găzduite împreună cu pagina. Serviciul de găzduire poate procesa date tehnice de acces potrivit propriilor condiții.</p>'},gdpr:{title:'GDPR / Protecția datelor',body:'<p>Această secțiune completează informațiile despre formular. Documentația completă a produsului se stabilește înainte de implementare.</p><h3>Date de contact</h3><p>Pentru întrebări despre datele transmise prin email sau o cerere de acces, rectificare ori ștergere, contactează Bookworm Development SRL la adresa de mai jos. Cererile se analizează în funcție de situație și de obligațiile aplicabile.</p><h3>Implementarea în clinică</h3><p>Locul stocării și procesării, persoanele autorizate, politica de retenție și responsabilitățile părților trebuie clarificate în documentația soluției Enterprise. Vizualul de server nu confirmă o anumită arhitectură sau certificare.</p><p>Nu introduce date de sănătate în cererea de demo. Protecția datelor medicale se discută separat, cu echipa organizației.</p>'}};
 const dialog=$('#legal-dialog');document.querySelectorAll('[data-legal]').forEach(button=>button.addEventListener('click',()=>{const c=legal[button.dataset.legal];$('#legal-title').textContent=c.title;$('#legal-body').innerHTML=c.body;dialog.showModal()}));$('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 let requestText = '';
 let requestUrl = null;

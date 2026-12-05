@@ -263,7 +263,14 @@
   padding-block-end: clamp(2.5rem, 5vw, 4rem);
 }
 
-.flow-showcase {
+.care-flow > .flow-heading,
+.care-flow > .flow-links,
+.care-flow > .flow-panel {
+  width: min(calc(100% - clamp(2rem, 6vw, 5rem)), 82.5rem);
+  margin-inline: auto;
+}
+
+.care-flow > .flow-links {
   margin-block-start: 1.75rem;
 }
 
@@ -297,7 +304,6 @@
   color: #536681;
 }
 
-.flow-panel .template-builder,
 .flow-panel .export-preview {
   width: 100%;
   max-width: none;
@@ -306,7 +312,7 @@
 }
 
 .flow-panel .export-paper {
-  max-width: 43.75rem;
+  max-width: 55rem;
   margin-inline: auto;
   transform: none;
 }
@@ -343,65 +349,6 @@
 
 .flow-dictation-demo .demo-shell {
   margin: 0;
-}
-
-.flow-template {
-  min-width: 0;
-  border: .0625rem solid #d5e0f0;
-  border-radius: .75rem;
-  background: #fff;
-}
-
-.flow-template summary {
-  padding: .875rem 1rem;
-  color: #0757c5;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.flow-template summary:focus-visible {
-  outline: .1875rem solid #0757c5;
-  outline-offset: .125rem;
-}
-
-.flow-template .template-builder {
-  border-inline: 0;
-  border-bottom: 0;
-  border-radius: 0 0 .75rem .75rem;
-  box-shadow: none;
-}
-
-.flow-template .template-field-custom {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  gap: .625rem;
-}
-
-.template-field-custom strong {
-  overflow-wrap: anywhere;
-}
-
-.template-field-custom textarea {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  padding: .625rem .75rem;
-  resize: vertical;
-  border: .0625rem solid #d5e0f0;
-  border-radius: .375rem;
-  color: #00081c;
-  background: #fff;
-  font: inherit;
-}
-
-.template-field-custom .inline-link {
-  min-height: 2rem;
-  color: #0757c5;
-}
-
-#test-template {
-  min-height: 2.75rem;
-  font-size: .875rem;
 }
 
 .flow-dictation-demo .result-block {
