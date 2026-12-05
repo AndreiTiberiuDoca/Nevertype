@@ -304,17 +304,20 @@
   color: #536681;
 }
 
-.flow-panel .export-preview {
-  width: 100%;
-  max-width: none;
-  background: #fff;
+#export > .export-paper,
+#export > .export-buttons,
+#export > #export-status {
+  width: min(100%, 55rem);
+  margin: 0 auto;
+}
+
+#export > .export-paper {
   transform: none;
 }
 
-.flow-panel .export-paper {
-  max-width: 55rem;
-  margin-inline: auto;
-  transform: none;
+#export > #export-status {
+  font-size: .8125rem;
+  line-height: 1.7;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -337,9 +340,6 @@
     font-size: .9375rem;
   }
 
-  .flow-panel .export-preview {
-    padding: .75rem;
-  }
 }
 
 .care-flow .flow-dictation-demo {
@@ -353,4 +353,16 @@
 
 .flow-dictation-demo .result-block {
   overflow-wrap: anywhere;
+}
+
+#export > .export-buttons .button {
+  min-width: 0;
+}
+
+@media (max-width: 50rem) {
+  #export > .export-buttons .button {
+    width: 100%;
+    flex: 0 0 auto;
+    white-space: normal;
+  }
 }
