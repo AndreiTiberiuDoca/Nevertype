@@ -21,7 +21,8 @@ if(showcase){
   showcase.addEventListener('pointerleave',resetTilt);
   const text = showcase.querySelector('.dictation-text');
   const liveLine = showcase.querySelector('.live-dictation');
-  const sentence = text.textContent;
+  const sourceSentence = text.textContent;
+  let sentence = siteText(sourceSentence);
   const wordCount = showcase.querySelector('.preview-word-count');
   const recordingLabels = showcase.querySelectorAll('.preview-recording-state');
   const clocks = showcase.querySelectorAll('.preview-recorder time, .preview-active-recording time');
@@ -32,7 +33,7 @@ if(showcase){
 
   function showText(value) {
     text.textContent = value;
-    wordCount.textContent = value.trim().split(/\s+/).filter(Boolean).length + ' cuvinte';
+    wordCount.textContent = value.trim().split(/\s+/).filter(Boolean).length + ' ' + siteText('cuvinte');
   }
 
   function showTime(seconds) {
@@ -53,7 +54,7 @@ if(showcase){
     pause();
     showText(sentence);
     showTime(3);
-    recordingLabels.forEach(label => { label.textContent = 'Dictare încheiată'; });
+    recordingLabels.forEach(label => { label.textContent = siteText('Dictare încheiată'); });
     showcase.classList.add('is-finished');
   }
 
@@ -86,6 +87,12 @@ if(showcase){
 
   visibilityObserver.observe(showcase);
   document.addEventListener('visibilitychange', updatePlayback);
+  document.addEventListener('site:language', () => {
+    const translated = siteText(sourceSentence);
+    if (translated === sentence) return;
+    sentence = translated;
+    finish();
+  });
   motionPreference.addEventListener('change', () => {
     resetTilt();
     updatePlayback();

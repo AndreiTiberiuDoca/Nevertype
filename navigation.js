@@ -1,31 +1,80 @@
-const sectionMenu=document.querySelector('#navigation');
-const sectionLinks=[...sectionMenu.querySelectorAll('a[href^="#"]')];
-const header=document.querySelector('.site-header');
-const pageSections=[...document.querySelectorAll('main>section')];
-let sectionFrame=0,activeMenuId;
-function markActiveSection(id){
-  if(id===activeMenuId)return;
-  activeMenuId=id;
-  for(const link of sectionLinks){const active=link.hash===`#${id}`;link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}
-}
-function updateActiveSection(){
-  sectionFrame=0;
-  const anchorLine=header.getBoundingClientRect().bottom+parseFloat(getComputedStyle(document.documentElement).fontSize)*1.5;
-  let current;
-  for(const section of pageSections){const rect=section.getBoundingClientRect();if(rect.top<=anchorLine&&rect.bottom>anchorLine){current=section;break}}
-  // The last section can be too short to reach the header at maximum scroll.
-  const contact=pageSections.find(section=>section.id==='contact');
-  if(contact){
-    const rect=contact.getBoundingClientRect();
-    const nearPageEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-parseFloat(getComputedStyle(document.documentElement).fontSize)*2;
-    const contactInView=rect.top<window.innerHeight&&rect.bottom>header.getBoundingClientRect().bottom;
-    if(contactInView&&(nearPageEnd||rect.top<=Math.max(anchorLine,window.innerHeight*.45)))current=contact;
+const header = document.querySelector('.site-header');
+const sectionLinks = [...header.querySelectorAll('#navigation a[href^="#"], .nav-cta[href^="#"]')];
+const pageSections = [...document.querySelectorAll('main > section')];
+const navigationSections = new Map(
+  pageSections.filter(section => sectionLinks.some(link => link.hash === '#' + section.id))
+    .map(section => ['#' + section.id, section])
+);
+const contactSection = navigationSections.get('#contact');
+let sectionFrame = 0;
+let activeMenuId;
+let navigationTarget = null;
+
+function markActiveSection(id) {
+  if (id === activeMenuId) return;
+  activeMenuId = id;
+  for (const link of sectionLinks) {
+    const active = Boolean(id) && link.hash === '#' + id;
+    link.classList.toggle('is-current', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
-  markActiveSection(current?.id||null);
 }
-function scheduleSectionUpdate(){if(!sectionFrame)sectionFrame=requestAnimationFrame(updateActiveSection)}
-window.addEventListener('scroll',scheduleSectionUpdate,{passive:true});
-window.addEventListener('resize',scheduleSectionUpdate);
+
+function trackNavigation(hash) {
+  const section = navigationSections.get(hash);
+  navigationTarget = section ? { section, reached: false } : null;
+  if (section) markActiveSection(section.id);
+}
+
+function updateActiveSection() {
+  sectionFrame = 0;
+  const root = document.documentElement;
+  const headerBottom = header.getBoundingClientRect().bottom;
+  const pageBottom = Math.max(0, root.scrollHeight - window.innerHeight);
+  const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+
+  if (navigationTarget) {
+    const { section, reached } = navigationTarget;
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+    const position = window.scrollY + section.getBoundingClientRect().top;
+    const destination = Math.max(0, Math.min(pageBottom, position - scrollPadding - margin));
+    if (Math.abs(window.scrollY - destination) < 4) {
+      navigationTarget.reached = true;
+      markActiveSection(section.id);
+      return;
+    }
+    if (reached) navigationTarget = null;
+  }
+
+  const anchorLine = Math.max(headerBottom, scrollPadding) + 2;
+  const current = pageSections.find(section => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= anchorLine && rect.bottom > anchorLine;
+  });
+  const contactRect = contactSection.getBoundingClientRect();
+  const contactAtEnd = window.scrollY >= pageBottom - 4
+    && contactRect.top < window.innerHeight
+    && contactRect.bottom > headerBottom;
+  markActiveSection(contactAtEnd ? contactSection.id : current?.id ?? null);
+}
+
+function scheduleSectionUpdate() {
+  if (!sectionFrame) sectionFrame = requestAnimationFrame(updateActiveSection);
+}
+
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (navigationSections.has(link.hash)) {
+    trackNavigation(link.hash);
+    scheduleSectionUpdate();
+  }
+});
+
 const flow = document.getElementById('cum');
 const tablist = flow.querySelector('.flow-links');
 const tabs = [...tablist.querySelectorAll('a')];
@@ -92,6 +141,7 @@ function showFlowFromHash() {
 }
 
 window.addEventListener('hashchange', () => {
+  trackNavigation(location.hash);
   showFlowFromHash();
   scheduleSectionUpdate();
 });
@@ -100,7 +150,7 @@ selectFlowTab(Math.max(0, flowTabFromHash()));
 showFlowFromHash();
 window.addEventListener('pageshow',scheduleSectionUpdate);
 window.addEventListener('load',scheduleSectionUpdate);
-new ResizeObserver(scheduleSectionUpdate).observe(document.querySelector('main'));
+new ResizeObserver(scheduleSectionUpdate).observe(document.body);
 document.fonts.ready.then(scheduleSectionUpdate);
-for(const link of sectionLinks)link.addEventListener('click',()=>markActiveSection(link.hash.slice(1)));
-updateActiveSection();
+trackNavigation(location.hash);
+scheduleSectionUpdate();
