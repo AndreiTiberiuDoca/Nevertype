@@ -226,11 +226,9 @@ Nu introduce date de sănătate în cererea de demo. Protecția datelor medicale
 Preferințe de afișare|Display preferences
 Alege limba|Select language
 Temă|Theme
-După oră|By time
-Tema sistemului|System theme
+Sistem|System
 Luminoasă|Light
 Întunecată|Dark
-Tema întunecată se activează între 20:00 și 07:00, după ora locală.|Dark theme runs from 20:00 to 07:00 in your local time.
 cuvinte|words
 `.trim().split('\n').map(line => {
     const separator = line.lastIndexOf('|');
@@ -247,17 +245,15 @@ cuvinte|words
   }
 
   let language = getPreference('language') === 'en' ? 'en' : 'ro';
-  const themeModes = ['time', 'system', 'light', 'dark'];
+  const themeModes = ['system', 'light', 'dark'];
   const savedTheme = getPreference('theme');
-  let theme = themeModes.includes(savedTheme) ? savedTheme : 'time';
+  let theme = themeModes.includes(savedTheme) ? savedTheme : 'system';
   const colorPreference = matchMedia('(prefers-color-scheme: dark)');
 
   function applyTheme() {
-    const hour = new Date().getHours();
-    const dark = theme === 'dark'
-      || (theme === 'system' && colorPreference.matches)
-      || (theme === 'time' && (hour >= 20 || hour < 7));
+    const dark = theme === 'dark' || (theme === 'system' && colorPreference.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.themeMode = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111827' : '#ffffff');
   }
 
@@ -297,39 +293,58 @@ cuvinte|words
   applyTheme();
 
   document.addEventListener('DOMContentLoaded', () => {
-    const languageSelect = document.querySelector('#site-language');
-    const themeSelect = document.querySelector('#site-theme');
+    const languageControl = document.querySelector('.language-control');
     const themeControl = document.querySelector('.theme-control');
-    const updateLanguage = () => {
+    const controls = [languageControl, themeControl];
+    const languageButtons = [...languageControl.querySelectorAll('[data-language]')];
+    const themeChoices = [...themeControl.querySelectorAll('input[name="site-theme"]')];
+
+    function updateLanguage() {
       root.lang = language;
+      for (const button of languageButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      }
       translate(document);
       document.dispatchEvent(new Event('site:language'));
-    };
-    languageSelect.value = language;
-    themeSelect.value = theme;
-    languageSelect.addEventListener('change', () => {
-      language = languageSelect.value;
-      storePreference('language', language);
-      updateLanguage();
-    });
-    themeSelect.addEventListener('change', () => {
-      theme = themeSelect.value;
-      storePreference('theme', theme);
-      applyTheme();
-    });
+    }
+
+    for (const button of languageButtons) {
+      button.addEventListener('click', () => {
+        language = button.dataset.language;
+        storePreference('language', language);
+        updateLanguage();
+        languageControl.open = false;
+        languageControl.querySelector('summary').focus();
+      });
+    }
+
+    for (const choice of themeChoices) {
+      choice.checked = choice.value === theme;
+      choice.addEventListener('change', () => {
+        if (!choice.checked) return;
+        theme = choice.value;
+        storePreference('theme', theme);
+        applyTheme();
+      });
+    }
+
+    for (const control of controls) {
+      control.addEventListener('toggle', () => {
+        if (control.open) controls.forEach(other => { if (other !== control) other.open = false; });
+      });
+      control.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && control.open) {
+          control.open = false;
+          control.querySelector('summary').focus();
+        }
+      });
+    }
     document.addEventListener('click', event => {
-      if (!themeControl.contains(event.target)) themeControl.open = false;
+      controls.forEach(control => { if (!control.contains(event.target)) control.open = false; });
     });
-    themeControl.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && themeControl.open) {
-        themeControl.open = false;
-        themeControl.querySelector('summary').focus();
-      }
-    });
+
     colorPreference.addEventListener('change', applyTheme);
     window.addEventListener('pageshow', applyTheme);
-    document.addEventListener('visibilitychange', applyTheme);
-    setInterval(applyTheme, 30000);
     updateLanguage();
     applyTheme();
   });

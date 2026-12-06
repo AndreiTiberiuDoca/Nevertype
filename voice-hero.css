@@ -88,135 +88,112 @@
   gap: .625rem;
 }
 
-.voice-recorder {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(.375rem, 1.6vw, .75rem);
-  min-height: 3.375rem;
-  padding: .5rem .625rem;
-  border: .0625rem solid var(--site-line);
-  border-radius: .75rem;
-  background: var(--site-surface);
-  color: var(--site-ink);
+.hero-app-preview {
+  --preview-unit: clamp(.39rem, 1cqi, .58rem);
+  --preview-scale: .68;
+  container-type: inline-size;
+  color: #00081c;
+  color-scheme: light;
 }
 
-.voice-recorder-mark,
-.voice-note-mark {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: .5rem;
-  background: var(--voice-icon);
+.hero-app-preview .preview-recorder {
+  width: min(100%, 25.875rem);
+  height: 2.5625rem;
+  margin: 0 auto;
+  gap: .625rem;
+  padding-inline: .75rem;
+  border-radius: .375rem;
 }
 
-.voice-recorder-label,
-.voice-recorder time {
-  font-size: .75rem;
-  font-weight: 600;
+.hero-app-preview .preview-recorder time {
+  font-size: .6875rem;
 }
 
-.voice-recorder time {
-  color: var(--site-text);
-  font-variant-numeric: tabular-nums;
-}
-
-.voice-waveform {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .125rem;
+.hero-app-preview .preview-recorder .preview-wave {
   min-width: 0;
-  height: 2rem;
   overflow: hidden;
-  color: var(--voice-accent);
 }
 
-.voice-waveform i {
-  flex: 1 0 .0875rem;
-  max-width: .1875rem;
-  height: calc(var(--level) * .0625rem);
-  border-radius: 1rem;
-  background: currentColor;
-  opacity: .7;
-}
-
-.voice-note {
-  padding: clamp(1rem, 3vw, 1.75rem);
-  border: .0625rem solid var(--site-line);
-  border-radius: .875rem;
-  background: var(--site-surface);
+.hero-app-preview .editor-window {
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: .5rem;
   box-shadow: 0 .875rem 2rem var(--voice-shadow);
 }
 
-.voice-note-header {
-  display: flex;
-  align-items: center;
-  gap: .625rem;
-  padding-block-end: .75rem;
-  border-bottom: .0625rem solid var(--site-line);
+.hero-app-preview .preview-sidebar {
+  display: none;
 }
 
-.voice-note-header p {
-  margin: 0;
-  color: var(--site-text);
-  font-size: .75rem;
-  line-height: 1.35;
+.hero-app-preview .preview-editor-header {
+  min-height: 2rem;
 }
 
-.voice-note-header h2 {
-  margin: .125rem 0 0;
-  color: var(--site-ink);
-  font-size: clamp(1.125rem, 3.6vw, 1.625rem);
+.hero-app-preview .preview-toolbar {
+  min-height: 1.75rem;
+  overflow: hidden;
+}
+
+.hero-app-preview .preview-legend {
+  min-height: 2rem;
+  height: auto;
+  padding-block: .375rem;
+  flex-wrap: wrap;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.hero-app-preview .preview-legend > .legend-dismiss {
+  display: none;
+}
+
+.hero-app-preview .hero-app-note {
+  padding: clamp(.875rem, 2.5vw, 1.375rem);
+}
+
+.hero-app-note h2 {
+  margin: 0 0 .75rem;
+  color: #10182b;
+  font-size: clamp(1.0625rem, 2.4vw, 1.375rem);
   line-height: 1.25;
   letter-spacing: -.03em;
 }
 
 .voice-note-content {
   display: grid;
-  gap: .625rem;
-  margin: .75rem 0;
+  gap: .5rem;
+  margin: 0 0 .75rem;
 }
 
 .voice-note-content dt {
-  color: var(--site-ink);
-  font-size: .75rem;
+  color: #10182b;
+  font-size: .6875rem;
   font-weight: 600;
 }
 
 .voice-note-content dd {
   margin: .125rem 0 0;
-  color: var(--site-text);
+  color: #414e61;
   font-size: .8125rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
-.voice-note-review {
+.hero-app-preview .voice-note-review {
   display: flex;
   align-items: flex-start;
-  gap: .5rem;
+  gap: .375rem;
   margin: 0;
-  padding-block-start: .75rem;
-  border-top: .0625rem solid var(--site-line);
-  color: var(--site-link);
+  padding-block-start: .625rem;
+  border-top: .0625rem solid #dfe2e7;
+  color: #0757c5;
   font-size: .75rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .voice-note-review img {
   flex: none;
-  margin-block-start: .0625rem;
-}
-
-.voice-hero img {
-  filter: invert(30%) sepia(89%) saturate(2755%) hue-rotate(208deg) brightness(88%) contrast(100%);
-}
-
-[data-theme="dark"] .voice-hero img {
-  filter: invert(77%) sepia(30%) saturate(1140%) hue-rotate(186deg) brightness(105%) contrast(102%);
 }
 
 .voice-hero + .clinic-band .clinic-inner {
@@ -289,20 +266,16 @@
     gap: .875rem;
   }
 
-  .voice-recorder {
-    min-height: 3.75rem;
-    padding-inline: .875rem;
+  .hero-app-preview .editor-window {
+    grid-template-columns: minmax(0, 28.57%) minmax(0, 1fr);
   }
 
-  .voice-recorder-label,
-  .voice-recorder time,
-  .voice-note-content dt,
-  .voice-note-review {
-    font-size: .875rem;
+  .hero-app-preview .preview-sidebar {
+    display: flex;
   }
 
-  .voice-note-content dd {
-    font-size: .9375rem;
+  .hero-app-preview .preview-document-list {
+    overflow: visible;
   }
 
   .voice-hero + .clinic-band .clinic-inner {
