@@ -1,0 +1,324 @@
+.voice-hero {
+  --voice-accent: #0066ff;
+  --voice-icon: #e8f1ff;
+  --voice-shadow: #0a326a16;
+  --voice-wash: #f0f6ff;
+  color: var(--site-ink);
+  background: linear-gradient(160deg, var(--site-bg) 56%, var(--voice-wash));
+}
+
+[data-theme="dark"] .voice-hero {
+  --voice-accent: #91beff;
+  --voice-icon: #203a5d;
+  --voice-shadow: #0004;
+  --voice-wash: #101f36;
+}
+
+.voice-hero-inner {
+  display: grid;
+  align-items: center;
+  gap: 1.75rem;
+  width: min(100% - 2rem, 82.5rem);
+  margin-inline: auto;
+  padding-block: 2rem 2.25rem;
+}
+
+.voice-hero-copy,
+.voice-hero-preview {
+  min-width: 0;
+}
+
+.voice-hero h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.125rem, 8.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+
+.voice-hero h1 span {
+  display: block;
+  margin-block-start: .125em;
+  color: var(--voice-accent);
+}
+
+.voice-hero-copy p {
+  max-width: 40ch;
+  margin-block: 1rem 0;
+  color: var(--site-text);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.voice-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-block-start: 1.25rem;
+}
+
+.voice-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.voice-hero-actions .primary {
+  padding: .75rem 1rem;
+  border-radius: .625rem;
+}
+
+.voice-hero-actions .text-link {
+  color: var(--site-link);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.voice-hero-actions a:focus-visible {
+  outline: .1875rem solid var(--site-focus);
+  outline-offset: .1875rem;
+}
+
+.voice-hero-preview {
+  display: grid;
+  gap: .625rem;
+}
+
+.voice-recorder {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.375rem, 1.6vw, .75rem);
+  min-height: 3.375rem;
+  padding: .5rem .625rem;
+  border: .0625rem solid var(--site-line);
+  border-radius: .75rem;
+  background: var(--site-surface);
+  color: var(--site-ink);
+}
+
+.voice-recorder-mark,
+.voice-note-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .5rem;
+  background: var(--voice-icon);
+}
+
+.voice-recorder-label,
+.voice-recorder time {
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.voice-recorder time {
+  color: var(--site-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .125rem;
+  min-width: 0;
+  height: 2rem;
+  overflow: hidden;
+  color: var(--voice-accent);
+}
+
+.voice-waveform i {
+  flex: 1 0 .0875rem;
+  max-width: .1875rem;
+  height: calc(var(--level) * .0625rem);
+  border-radius: 1rem;
+  background: currentColor;
+  opacity: .7;
+}
+
+.voice-note {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: .0625rem solid var(--site-line);
+  border-radius: .875rem;
+  background: var(--site-surface);
+  box-shadow: 0 .875rem 2rem var(--voice-shadow);
+}
+
+.voice-note-header {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding-block-end: .75rem;
+  border-bottom: .0625rem solid var(--site-line);
+}
+
+.voice-note-header p {
+  margin: 0;
+  color: var(--site-text);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.voice-note-header h2 {
+  margin: .125rem 0 0;
+  color: var(--site-ink);
+  font-size: clamp(1.125rem, 3.6vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.voice-note-content {
+  display: grid;
+  gap: .625rem;
+  margin: .75rem 0;
+}
+
+.voice-note-content dt {
+  color: var(--site-ink);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.voice-note-content dd {
+  margin: .125rem 0 0;
+  color: var(--site-text);
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+
+.voice-note-review {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin: 0;
+  padding-block-start: .75rem;
+  border-top: .0625rem solid var(--site-line);
+  color: var(--site-link);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.voice-note-review img {
+  flex: none;
+  margin-block-start: .0625rem;
+}
+
+.voice-hero img {
+  filter: invert(30%) sepia(89%) saturate(2755%) hue-rotate(208deg) brightness(88%) contrast(100%);
+}
+
+[data-theme="dark"] .voice-hero img {
+  filter: invert(77%) sepia(30%) saturate(1140%) hue-rotate(186deg) brightness(105%) contrast(102%);
+}
+
+.voice-hero + .clinic-band .clinic-inner {
+  max-width: 82.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .375rem 1rem;
+  padding: .875rem 1rem;
+}
+
+.voice-hero + .clinic-band .clinic-inner > p {
+  grid-column: 1 / -1;
+  font-size: .875rem;
+}
+
+.voice-hero + .clinic-band .clinic-inner > p br {
+  display: none;
+}
+
+.voice-hero + .clinic-band .clinic-inner strong {
+  margin-inline-start: .25em;
+  font-size: inherit;
+}
+
+.voice-hero + .clinic-band .clinic-inner > a {
+  min-height: 2.875rem;
+  padding: .125rem .375rem;
+}
+
+.voice-hero + .clinic-band .clinic-inner img {
+  width: 8.5rem;
+  height: 2.125rem;
+}
+
+.voice-hero + .clinic-band .clinic-location {
+  min-width: auto;
+  padding-inline: .5rem;
+}
+
+@media (min-width: 48rem) {
+  .voice-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5.5rem);
+    width: min(100% - clamp(3rem, 6vw, 5rem), 82.5rem);
+    padding-block: clamp(3.75rem, 7vw, 7rem);
+  }
+
+  .voice-hero h1 {
+    font-size: clamp(2.75rem, 4.65vw, 4.75rem);
+  }
+
+  .voice-hero-copy p {
+    margin-block-start: 1.375rem;
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+  }
+
+  .voice-hero-actions {
+    margin-block-start: 1.75rem;
+  }
+
+  .voice-hero-actions a {
+    min-height: 3rem;
+    font-size: .9375rem;
+  }
+
+  .voice-hero-actions .primary {
+    padding-inline: 1.25rem;
+  }
+
+  .voice-hero-preview {
+    gap: .875rem;
+  }
+
+  .voice-recorder {
+    min-height: 3.75rem;
+    padding-inline: .875rem;
+  }
+
+  .voice-recorder-label,
+  .voice-recorder time,
+  .voice-note-content dt,
+  .voice-note-review {
+    font-size: .875rem;
+  }
+
+  .voice-note-content dd {
+    font-size: .9375rem;
+  }
+
+  .voice-hero + .clinic-band .clinic-inner {
+    grid-template-columns: 1fr auto auto;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    width: min(100% - clamp(3rem, 6vw, 5rem), 82.5rem);
+    padding: 1rem 0;
+  }
+
+  .voice-hero + .clinic-band .clinic-inner > p {
+    grid-column: auto;
+    font-size: 1rem;
+  }
+
+  .voice-hero + .clinic-band .clinic-inner img {
+    width: 10rem;
+    height: 2.75rem;
+  }
+}

@@ -10,6 +10,12 @@ Pentru clinici|For clinics
 frecvente|and answers
 Solicită un demo|Request a demo
 Mai mult timp pentru pacienți|More time for patients
+Dictezi consultația.|Dictate the consultation.
+Primești o notă medicală editabilă.|Get an editable medical note.
+NeverType îți organizează notițele în formatul ales de tine, gata de verificat și exportat.|NeverType structures your notes in the format you choose, ready to review and export.
+Notițe dictate|Dictated notes
+Document exemplu|Sample document
+Tu verifici și aprobi documentul înainte de export.|You review and approve the document before exporting.
 Tu ai grijă de pacient.|You care for the patient.
 Noi ne ocupăm de cuvinte.|We handle the words.
 Dictezi notițele consultației, iar NeverType le transformă într-un document medical pe care îl verifici și îl exporți.|Dictate your consultation notes. NeverType turns them into a medical document you can review and export.
