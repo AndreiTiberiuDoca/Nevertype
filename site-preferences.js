@@ -242,6 +242,22 @@ Sistem|System
 Luminoasă|Light
 Întunecată|Dark
 cuvinte|words
+document medical|medical document
+în 3 pași|in 3 steps
+Transformi notițele rostite în text.|Turn dictated notes into text.
+Verifici și corectezi textul în context.|Check and edit the text in context.
+Pregătești nota finală pentru Word sau PDF.|Prepare the final note for Word or PDF.
+Pentru organizații|For organizations
+Găzduire și procesare|Hosting and processing
+Acces și protecție|Access and protection
+Retenție și implementare|Retention and implementation
+Utilizare|Using NeverType
+Integrare și ofertă|Integration and pricing
+Nu găsești răspunsul?|Can't find your answer?
+Contactează-ne|Contact us
+Întrebări frecvente|Frequently asked questions
+Produs|Product
+Suport|Support
 Solicită un demo — NeverType|Request a demo — NeverType
 Solicită o demonstrație NeverType pentru clinica ta.|Request a NeverType demo for your clinic.
 Înapoi la prezentare|Back to overview

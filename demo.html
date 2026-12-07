@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <script src="site-preferences.js?v=demo-page"></script>
+  <script src="site-preferences.js?v=workflow-cards"></script>
   <title>Solicită un demo — NeverType</title>
   <meta name="description" content="Solicită o demonstrație NeverType pentru clinica ta.">
   <link rel="icon" href="assets/nevertype-mark.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="navigation.css?v=section-active">
   <link rel="stylesheet" href="mobile-first.css?v=app-hero">
   <link rel="stylesheet" href="demo-page.css">
+<link rel="stylesheet" href="site-refinements.css">
 </head>
 <body>
 <a class="skip" href="#main">Sari la conținut</a>
@@ -61,10 +62,28 @@
 </svg>
 </span></button><p class="email-explanation">Se deschide aplicația ta de email cu cererea completată. O trimiți de acolo când ești gata.</p><div id="form-status" role="status" tabindex="-1"></div><noscript><p>Poți solicita un demo direct la <a href="mailto:contact@bookworms.tech">contact@bookworms.tech</a>.</p></noscript><div id="email-fallback" hidden><button class="inline-link" type="button" id="copy-request">Copiază cererea</button><a class="inline-link" id="download-request" download="cerere-demo-nevertype.eml">Descarcă emailul</a></div></form></div></section>
 </main>
-<footer class="wrap"><div class="footer-top"><a class="logo" href="./" aria-label="NeverType, acasă"><img src="assets/nevertype-mark.svg" width="20" height="20" alt=""><span><b>ever</b>type</span></a><p>Documentare medicală prin voce.<br>Un proiect Bookworm Development SRL.</p><a href="#demo-form" class="text-link">Contact <svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-</a></div><div class="footer-bottom"><span>© 2026 NeverType</span><div><button data-legal="terms">Termeni și condiții</button><button data-legal="privacy">Politica de confidențialitate</button><button data-legal="gdpr">GDPR / Protecția datelor</button></div></div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer-grid">
+      <div class="site-footer-brand">
+        <a class="logo" href="./" aria-label="NeverType, acasă"><img src="assets/nevertype-mark.svg" width="20" height="20" alt=""><span><b>ever</b>type</span></a>
+        <p>Documentare medicală prin voce.<br>Un proiect Bookworm Development SRL.</p>
+      </div>
+      <nav class="site-footer-links" aria-label="Produs">
+        <h2>Produs</h2>
+        <a href="./#cum">Cum funcționează</a>
+        <a href="./#enterprise">Pentru clinici</a>
+      </nav>
+      <nav class="site-footer-links" aria-label="Suport">
+        <h2>Suport</h2>
+        <a href="./#intrebari">Întrebări frecvente</a>
+        <a href="mailto:contact@bookworms.tech">Contactează-ne</a>
+        <a href="#demo-form">Solicită un demo</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NeverType</span><div><button data-legal="terms">Termeni și condiții</button><button data-legal="privacy">Politica de confidențialitate</button><button data-legal="gdpr">GDPR / Protecția datelor</button></div></div>
+  </div>
+</footer>
 <dialog id="legal-dialog" aria-labelledby="legal-title"><button class="dialog-close" aria-label="Închide informațiile"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
 </svg>
