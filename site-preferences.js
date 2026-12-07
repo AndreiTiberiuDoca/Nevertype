@@ -11,6 +11,15 @@ frecvente|and answers
 Solicită un demo|Request a demo
 Mai mult timp pentru pacienți|More time for patients
 Dictezi consultația.|Dictate the consultation.
+Pentru clinici și spitale private|For private clinics and hospitals
+Mai mult timp pentru pacienți.|More time for patients.
+Mai puțin pentru documentare.|Less time on documentation.
+Medicul dictează, iar NeverType așază textul în document. Echipa ta folosește formatele pe care le cunoaște deja.|Clinicians dictate and NeverType puts the text into the document. Your team can use the formats they already know.
+Medicul păstrează controlul.|The clinician stays in control.
+Revizuiește documentul înainte de export.|Review the document before exporting.
+Vezi simularea|See the simulation
+Transcriere demonstrativă|Demo transcription
+Redă animația|Replay animation
 Primești o notă medicală editabilă.|Get an editable medical note.
 NeverType îți organizează notițele în formatul ales de tine, gata de verificat și exportat.|NeverType structures your notes in the format you choose, ready to review and export.
 Notițe dictate|Dictated notes
