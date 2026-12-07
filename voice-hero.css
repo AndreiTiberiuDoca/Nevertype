@@ -29,7 +29,7 @@
   gap: 1.75rem;
   width: min(100% - 2rem, 82.5rem);
   margin-inline: auto;
-  padding-block: 2rem 2.25rem;
+  padding-block-start: 2rem;
 }
 
 .voice-hero-copy,
@@ -118,10 +118,13 @@
 
 .voice-hero-preview {
   display: grid;
-  gap: .625rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .375rem;
+  align-self: stretch;
 }
 
 .hero-document-window {
+  min-block-size: 24rem;
   overflow: hidden;
   border: .0625rem solid #dfe7f3;
   border-radius: 1.125rem;
@@ -133,7 +136,7 @@
 
 @supports (mask-image: linear-gradient(#000, transparent)) {
   .hero-document-window {
-    --document-fade: clamp(2.5rem, 5vw, 4rem);
+    --document-fade: clamp(4rem, 9vw, 8rem);
     padding-block-end: var(--document-fade);
     border-bottom: 0;
     border-end-start-radius: 0;
@@ -356,9 +359,10 @@
   .voice-hero-inner {
     grid-template-areas: "copy preview";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: clamp(1.75rem, 4vw, 4.5rem);
+    column-gap: clamp(2.75rem, 7.5vw, 9rem);
     width: min(100% - clamp(3rem, 6vw, 5rem), 82.5rem);
-    padding-block: clamp(3.75rem, 7vw, 7rem);
+    --hero-inset: clamp(3.75rem, 7vw, 7rem);
+    padding-block-start: var(--hero-inset);
   }
 
   .voice-hero h1 {
@@ -383,8 +387,16 @@
     padding-inline: 1.25rem;
   }
 
+  .voice-hero-copy {
+    padding-block-end: var(--hero-inset);
+  }
+
   .voice-hero-preview {
-    gap: .875rem;
+    margin-block-start: clamp(.5rem, 2vw, 2rem);
+  }
+
+  .hero-document-window {
+    min-block-size: clamp(29rem, 43vw, 36rem);
   }
 
   .voice-hero + .clinic-band .clinic-inner {
@@ -402,5 +414,18 @@
   .voice-hero + .clinic-band .clinic-inner img {
     width: 10rem;
     height: 2.75rem;
+  }
+}
+
+@media (min-width: 68.8125rem) {
+  main {
+    --section-column-gap: clamp(5.5rem, 7.5vw, 9rem);
+  }
+
+  .voice-hero-inner,
+  .enterprise-grid,
+  .faq.wrap,
+  .contact .contact-grid {
+    column-gap: var(--section-column-gap);
   }
 }
