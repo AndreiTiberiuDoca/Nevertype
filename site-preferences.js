@@ -20,6 +20,7 @@ Revizuiește documentul înainte de export.|Review the document before exporting
 Vezi simularea|See the simulation
 Transcriere demonstrativă|Demo transcription
 Redă animația|Replay animation
+Îți arătăm NeverType pe un șablon folosit în clinica ta.|See NeverType in action with a template your clinic uses.
 Primești o notă medicală editabilă.|Get an editable medical note.
 NeverType îți organizează notițele în formatul ales de tine, gata de verificat și exportat.|NeverType structures your notes in the format you choose, ready to review and export.
 Notițe dictate|Dictated notes

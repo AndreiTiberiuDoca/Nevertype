@@ -16,7 +16,8 @@ const recordingLabels = heroPreview.querySelectorAll('[data-hero-recording-label
 const heroWordCount = heroPreview.querySelector('[data-hero-word-count]');
 const replay = heroPreview.querySelector('[data-hero-replay]');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-const msPerWord = 170;
+const animatedWordLimit = 18;
+const msPerWord = 250;
 let words = [];
 let timer;
 let hasPlayed = false;
@@ -38,7 +39,7 @@ function renderTranscript() {
 }
 
 function updateRecording(count, active) {
-  const seconds = Math.floor(count * msPerWord / 1000);
+  const seconds = Math.floor(Math.min(count, animatedWordLimit) * msPerWord / 1000);
   const stamp = '00:' + String(seconds).padStart(2, '0');
   for (const clock of recordingClocks) {
     clock.textContent = stamp;
@@ -62,13 +63,19 @@ function simulateDictation() {
   showCompletedTranscript();
   if (motionPreference.matches) return;
   for (const word of words) word.classList.add('is-pending');
+  const lastAnimatedWord = Math.min(animatedWordLimit, words.length);
   let count = 0;
   updateRecording(count, true);
   timer = setInterval(() => {
     words[count].classList.remove('is-pending');
     count++;
-    updateRecording(count, count < words.length);
-    if (count === words.length) clearInterval(timer);
+    if (count < lastAnimatedWord) {
+      updateRecording(count, true);
+      return;
+    }
+    clearInterval(timer);
+    for (const word of words.slice(count)) word.classList.remove('is-pending');
+    updateRecording(words.length, false);
   }, msPerWord);
 }
 

@@ -82,6 +82,14 @@
   text-underline-offset: .25em;
 }
 
+.voice-hero-actions .voice-hero-demo-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--site-text);
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+
 .voice-hero-actions a:focus-visible {
   outline: .1875rem solid var(--site-focus);
   outline-offset: .1875rem;
