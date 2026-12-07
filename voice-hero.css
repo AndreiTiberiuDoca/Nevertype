@@ -1,15 +1,25 @@
 .voice-hero {
   --voice-accent: #0066ff;
   --voice-shadow: #0a326a16;
-  --voice-wash: #f0f6ff;
+  --voice-wash: #eaf6ff;
+  --voice-glow-right: #cde9fa;
+  --voice-glow-left: #d7edfc;
+  --voice-glow-center: #e1f4fa;
   color: var(--site-ink);
-  background: linear-gradient(160deg, var(--site-bg) 56%, var(--voice-wash));
+  background:
+    radial-gradient(ellipse at 98% 4%, var(--voice-glow-right), transparent 49%),
+    radial-gradient(ellipse at 4% 65%, var(--voice-glow-left), transparent 58%),
+    radial-gradient(ellipse at 61% 48%, var(--voice-glow-center), transparent 67%),
+    linear-gradient(143deg, var(--site-bg) 5%, var(--voice-wash) 48%, var(--site-bg) 92%);
 }
 
 [data-theme="dark"] .voice-hero {
   --voice-accent: #91beff;
   --voice-shadow: #0004;
   --voice-wash: #101f36;
+  --voice-glow-right: #142f51;
+  --voice-glow-left: #122b44;
+  --voice-glow-center: #132d47;
 }
 
 .voice-hero-inner {
