@@ -13,6 +13,8 @@ Mai mult timp pentru pacienți|More time for patients
 Dictezi consultația.|Dictate the consultation.
 Pentru clinici și spitale private|For private clinics and hospitals
 Mai mult timp pentru pacienți.|More time for patients.
+Mai mult timp pentru|More time for
+pacienți.|patients.
 Mai puțin pentru documentare.|Less time on documentation.
 Medicul dictează, iar NeverType așază textul în document. Echipa ta folosește formatele pe care le cunoaște deja.|Clinicians dictate and NeverType puts the text into the document. Your team can use the formats they already know.
 Medicul păstrează controlul.|The clinician stays in control.
