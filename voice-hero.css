@@ -302,8 +302,8 @@
 
 @media (min-width: 48rem) {
   .voice-hero-inner {
-    grid-template-areas: "preview copy";
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "copy preview";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
     gap: clamp(1.75rem, 4vw, 4.5rem);
     width: min(100% - clamp(3rem, 6vw, 5rem), 82.5rem);
     padding-block: clamp(3.75rem, 7vw, 7rem);
