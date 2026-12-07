@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <script src="site-preferences.js?v=workflow-cards"></script>
+  <script src="site-preferences.js?v=demo-layout"></script>
   <title>Solicită un demo — NeverType</title>
   <meta name="description" content="Solicită o demonstrație NeverType pentru clinica ta.">
   <link rel="icon" href="assets/nevertype-mark.svg" type="image/svg+xml">
@@ -13,54 +13,80 @@
   <link rel="stylesheet" href="type-system.css">
   <link rel="stylesheet" href="navigation.css?v=section-active">
   <link rel="stylesheet" href="mobile-first.css?v=app-hero">
-  <link rel="stylesheet" href="demo-page.css">
+  <link rel="stylesheet" href="demo-page.css?v=reference">
 <link rel="stylesheet" href="site-refinements.css">
 </head>
 <body>
 <a class="skip" href="#main">Sari la conținut</a>
-<header class="site-header"><div class="nav wrap"><a class="logo" href="./" aria-label="NeverType, acasă"><img src="assets/nevertype-mark.svg" width="20" height="20" alt=""><span><b>ever</b>type</span></a><nav id="navigation" aria-label="Navigație principală"><a href="./#cum">Cum funcționează</a><a href="./#enterprise">Pentru clinici</a><a href="./#intrebari">Întrebări</a><a href="#demo-form" class="mobile-demo-link" aria-current="page">Solicită un demo</a></nav><a href="#demo-form" class="button primary nav-cta" aria-current="page">Solicită un demo <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-</span></a><div class="site-preferences">
-  <details class="language-control">
-    <summary class="preference-trigger" aria-label="Alege limba">
-      <span class="active-language language-ro" aria-hidden="true"><img src="assets/flag-ro.svg" width="20" height="14" alt=""> RO</span>
-      <span class="active-language language-en" aria-hidden="true"><img src="assets/flag-gb.svg" width="20" height="14" alt=""> EN</span>
-    </summary>
-    <div class="preference-popover language-popover">
-      <button type="button" data-language="ro" lang="ro" aria-pressed="true"><img src="assets/flag-ro.svg" width="20" height="14" alt=""> Română</button>
-      <button type="button" data-language="en" lang="en" aria-pressed="false"><img src="assets/flag-gb.svg" width="20" height="14" alt=""> English</button>
-    </div>
-  </details>
-  <details class="theme-control">
-    <summary class="preference-trigger" aria-label="Temă">
-      <span class="current-theme" data-mode="light"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></span><span class="current-theme" data-mode="dark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></span><span class="current-theme" data-mode="system"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
-    </summary>
-    <fieldset class="preference-popover theme-choices">
-      <legend>Temă</legend>
-      <label class="theme-choice"><input type="radio" name="site-theme" value="light"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Luminoasă</span></label><label class="theme-choice"><input type="radio" name="site-theme" value="dark"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>Întunecată</span></label><label class="theme-choice"><input type="radio" name="site-theme" value="system" checked><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Sistem</span></label>
-    </fieldset>
-  </details>
-</div><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Deschide meniul"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="bars-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
-</svg>
-</button></div></header>
+<header class="site-header demo-header"><div class="nav wrap"><a class="logo" href="./" aria-label="NeverType, acasă"><img src="assets/nevertype-mark.svg" width="20" height="20" alt=""><span><b>ever</b>type</span></a></div></header>
 
-<main id="main">
-<section class="contact" id="contact"><div class="wrap contact-grid"><div class="contact-copy"><a class="text-link demo-back" href="./">Înapoi la prezentare</a>
-<h1>Solicită un demo</h1><p>La demo îți arătăm o consultație de la dictare până la documentul final și discutăm ce șabloane ar folosi echipa ta.</p><a href="mailto:contact@bookworms.tech" class="contact-email">contact@bookworms.tech <svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+<main id="main" class="demo-page">
+  <section class="wrap demo-overview" id="contact" aria-labelledby="demo-title">
+    <a class="text-link demo-back" href="./"><span aria-hidden="true">←</span> <span>Înapoi la prezentare</span></a>
+    <div class="contact-grid demo-grid">
+      <div class="contact-copy demo-intro">
+        <h1 id="demo-title">Solicită un <span>demo</span></h1>
+        <p>La demo îți arătăm o consultație de la dictare până la documentul final și discutăm ce șabloane ar folosi echipa ta.</p>
+      </div>
+      <form class="contact-form" id="demo-form" method="post" novalidate aria-labelledby="demo-form-title"><h2 id="demo-form-title">Date de contact</h2>
+<p class="demo-form-intro">Spune-ne câteva lucruri despre clinica ta ca să pregătim un demo relevant.</p>
+      <div class="form-grid">
+        <div>
+          <label for="full-name">Nume și prenume <span class="demo-required" aria-hidden="true">*</span></label>
+          <input id="full-name" name="name" autocomplete="name" placeholder="Dr. Ion Popescu" required maxlength="160">
+        </div>
+        <div>
+          <label for="email">Email <span class="demo-required" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="ion@clinica.ro" required maxlength="150">
+        </div>
+        <div class="full">
+          <label for="company">Clinică sau organizație <span class="demo-required" aria-hidden="true">*</span></label>
+          <input id="company" name="company" autocomplete="organization" placeholder="Numele clinicii" required maxlength="150">
+        </div>
+        <div>
+          <label for="phone">Telefon</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+40 7XX XXX XXX" maxlength="40">
+        </div>
+        <div>
+          <label for="specialty">Specialitate</label>
+          <select id="specialty" name="specialty"><option value="">Selectează…</option><option value="general">Medicină generală / de familie</option><option value="internal">Medicină internă</option><option value="cardiology">Cardiologie</option><option value="radiology">Radiologie și imagistică</option><option value="dentistry">Stomatologie</option><option value="other">Altă specialitate</option></select>
+        </div>
+        <div class="full">
+          <label for="doctor-count">Număr de medici</label>
+          <select id="doctor-count" name="doctorCount"><option value="">Selectează…</option><option value="1">1</option><option value="2–5">2–5</option><option value="6–15">6–15</option><option value="16–50">16–50</option><option value="51+">51+</option></select>
+        </div>
+        <div class="full">
+          <label for="message">Mesaj (opțional)</label>
+          <textarea id="message" name="message" rows="3" maxlength="600" placeholder="Spune-ne ce te interesează în mod special…"></textarea>
+        </div>
+      </div>
+      <p class="form-privacy">Folosim aceste informații pentru cererea de demo. Nu include date medicale. <button type="button" class="inline-link" data-legal="privacy">Politica de confidențialitate</button></p><button class="button primary form-submit" type="submit" disabled>Pregătește cererea pe email <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
 </svg>
-</a></div><form class="contact-form" id="demo-form" method="post" novalidate aria-labelledby="demo-form-title"><h2 id="demo-form-title">Date de contact</h2>
-<div class="form-grid">
-  <div><label for="full-name">Nume și prenume</label><input id="full-name" name="name" autocomplete="name" required maxlength="160"></div>
-  <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
-  <div class="full"><label for="company">Clinică sau organizație</label><input id="company" name="company" autocomplete="organization" required maxlength="150"></div>
-</div>
-<p class="form-privacy">Folosim aceste informații pentru cererea de demo. Nu include date medicale. <button type="button" class="inline-link" data-legal="privacy">Politica de confidențialitate</button></p><button class="button primary form-submit" type="submit" disabled>Pregătește cererea pe email <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-</span></button><p class="email-explanation">Se deschide aplicația ta de email cu cererea completată. O trimiți de acolo când ești gata.</p><div id="form-status" role="status" tabindex="-1"></div><noscript><p>Poți solicita un demo direct la <a href="mailto:contact@bookworms.tech">contact@bookworms.tech</a>.</p></noscript><div id="email-fallback" hidden><button class="inline-link" type="button" id="copy-request">Copiază cererea</button><a class="inline-link" id="download-request" download="cerere-demo-nevertype.eml">Descarcă emailul</a></div></form></div></section>
+</span></button><p class="email-explanation">Se deschide aplicația ta de email cu cererea completată. O trimiți de acolo când ești gata.</p><div id="form-status" role="status" tabindex="-1"></div><noscript><p>Poți solicita un demo direct la <a href="mailto:contact@bookworms.tech">contact@bookworms.tech</a>.</p></noscript><div id="email-fallback" hidden><button class="inline-link" type="button" id="copy-request">Copiază cererea</button><a class="inline-link" id="download-request" download="cerere-demo-nevertype.eml">Descarcă emailul</a></div></form>
+      <div class="demo-benefits">
+        <ul class="demo-benefit-list">
+          <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/microphone.svg')" aria-hidden="true"></span><div><h2>Demonstrație live</h2><p>Urmărești o consultație demonstrativă de la dictare până la documentul final.</p></div></li>
+          <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/document-text.svg')" aria-hidden="true"></span><div><h2>Adaptat clinicii tale</h2><p>Discutăm șabloanele și fluxul de lucru al echipei tale.</p></div></li>
+          <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/computer-desktop.svg')" aria-hidden="true"></span><div><h2>Discuție cu echipa NeverType</h2><p>Poți pune întrebări despre integrare și implementare.</p></div></li>
+        </ul>
+        <div class="demo-email"><span class="demo-icon" style="--demo-icon: url('assets/heroicons/at-symbol.svg')" aria-hidden="true"></span><div><p>Sau scrie-ne direct</p><a class="contact-email" href="mailto:contact@bookworms.tech">contact@bookworms.tech <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap demo-after" aria-labelledby="demo-after-title">
+    <h2 id="demo-after-title">Ce se întâmplă după ce trimiți cererea</h2>
+    <ol><li><span class="demo-step-number" aria-hidden="true">1</span><div><h3>Primim cererea</h3><p>Folosim detaliile pe care ni le trimiți ca să pregătim demonstrația.</p></div></li>
+      <li><span class="demo-step-number" aria-hidden="true">2</span><div><h3>Te contactăm</h3><p>Stabilim împreună data și ora demo-ului.</p></div></li>
+      <li><span class="demo-step-number" aria-hidden="true">3</span><div><h3>Vezi NeverType în lucru</h3><p>Parcurgem dictarea, revizuirea și exportul pe un exemplu relevant pentru clinica ta.</p></div></li></ol>
+  </section>
+  <section class="wrap demo-faq" aria-labelledby="demo-faq-title">
+    <h2 id="demo-faq-title">Întrebări despre demo</h2>
+    <details><summary><span>Cât durează demo-ul?</span><span class="demo-faq-marker" aria-hidden="true">+</span></summary><p>Stabilim durata când programăm întâlnirea, în funcție de fluxurile pe care vrei să le vezi.</p></details>
+    <details><summary><span>Trebuie să pregătesc ceva înainte?</span><span class="demo-faq-marker" aria-hidden="true">+</span></summary><p>Poți veni cu întrebări sau cu un șablon gol pe care îl folosește echipa ta. Lasă datele pacienților deoparte.</p></details>
+    <details><summary><span>Solicitarea mă obligă la o achiziție?</span><span class="demo-faq-marker" aria-hidden="true">+</span></summary><p>Solicitarea unui demo nu constituie o comandă sau un angajament de plată.</p></details>
+    <details><summary><span>Pot participa împreună cu echipa IT?</span><span class="demo-faq-marker" aria-hidden="true">+</span></summary><p>Da. Menționează în mesaj că va participa echipa IT și putem discuta integrarea, accesul și opțiunile de găzduire.</p></details>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -91,7 +117,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
 </svg>
 </a></dialog>
-<script src="site-shell.js"></script>
-<script src="demo-form.js"></script>
+<script src="site-shell.js?v=demo-layout"></script>
+<script src="demo-form.js?v=demo-layout"></script>
 </body>
 </html>

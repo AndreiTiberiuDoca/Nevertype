@@ -242,6 +242,48 @@ Sistem|System
 Luminoasă|Light
 Întunecată|Dark
 cuvinte|words
+Demonstrație live|Live demonstration
+Urmărești o consultație demonstrativă de la dictare până la documentul final.|Follow a sample consultation from dictation to the finished document.
+Adaptat clinicii tale|Tailored to your clinic
+Discutăm șabloanele și fluxul de lucru al echipei tale.|We discuss your team's templates and workflow.
+Discuție cu echipa NeverType|Talk to the NeverType team
+Poți pune întrebări despre integrare și implementare.|Ask us about integration and implementation.
+Primim cererea|We receive your request
+Folosim detaliile pe care ni le trimiți ca să pregătim demonstrația.|We use the details you send to prepare the demonstration.
+Te contactăm|We get in touch
+Stabilim împreună data și ora demo-ului.|We agree on a date and time together.
+Vezi NeverType în lucru|See NeverType in action
+Parcurgem dictarea, revizuirea și exportul pe un exemplu relevant pentru clinica ta.|We walk through dictation, review and export using an example relevant to your clinic.
+Cât durează demo-ul?|How long does the demo take?
+Stabilim durata când programăm întâlnirea, în funcție de fluxurile pe care vrei să le vezi.|We agree on the length when scheduling, based on the workflows you want to see.
+Trebuie să pregătesc ceva înainte?|Do I need to prepare anything?
+Poți veni cu întrebări sau cu un șablon gol pe care îl folosește echipa ta. Lasă datele pacienților deoparte.|You can bring questions or a blank template your team uses. Please leave out patient data.
+Solicitarea mă obligă la o achiziție?|Does a request commit me to a purchase?
+Solicitarea unui demo nu constituie o comandă sau un angajament de plată.|Requesting a demo does not place an order or commit you to payment.
+Pot participa împreună cu echipa IT?|Can my IT team join?
+Da. Menționează în mesaj că va participa echipa IT și putem discuta integrarea, accesul și opțiunile de găzduire.|Yes. Mention that your IT team will join so we can discuss integration, access and hosting options.
+Medicină generală / de familie|General practice / family medicine
+Medicină internă|Internal medicine
+Cardiologie|Cardiology
+Radiologie și imagistică|Radiology and imaging
+Stomatologie|Dentistry
+Altă specialitate|Other specialty
+Telefon|Phone
+Specialitate|Specialty
+Număr de medici|Number of clinicians
+Mesaj|Message
+Dr. Ion Popescu|Dr. Alex Taylor
+ion@clinica.ro|alex@clinic.example
+Numele clinicii|Clinic name
+Selectează…|Select…
+Mesaj (opțional)|Message (optional)
+Spune-ne ce te interesează în mod special…|Tell us what you would like to explore…
+Spune-ne câteva lucruri despre clinica ta ca să pregătim un demo relevant.|Tell us a little about your clinic so we can prepare a relevant demo.
+Solicită un|Request a
+Sau scrie-ne direct|Or email us directly
+Ce se întâmplă după ce trimiți cererea|What happens after you send your request
+Întrebări despre demo|Demo questions
+Formularul pregătește o cerere cu datele de contact și detaliile opționale pe care le completezi. Pagina nu trimite cererea automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către contact@bookworms.tech din aplicația ta de email.|The form prepares a request using your contact information and any optional details you enter. The page does not send the request automatically or save field values to browser storage. You send the email to contact@bookworms.tech from your email app.
 document medical|medical document
 în 3 pași|in 3 steps
 Transformi notițele rostite în text.|Turn dictated notes into text.
@@ -326,9 +368,9 @@ Solicită o demonstrație NeverType pentru clinica ta.|Request a NeverType demo 
   document.addEventListener('DOMContentLoaded', () => {
     const languageControl = document.querySelector('.language-control');
     const themeControl = document.querySelector('.theme-control');
-    const controls = [languageControl, themeControl];
-    const languageButtons = [...languageControl.querySelectorAll('[data-language]')];
-    const themeChoices = [...themeControl.querySelectorAll('input[name="site-theme"]')];
+    const controls = [languageControl, themeControl].filter(Boolean);
+    const languageButtons = [...(languageControl?.querySelectorAll('[data-language]') ?? [])];
+    const themeChoices = [...(themeControl?.querySelectorAll('input[name="site-theme"]') ?? [])];
 
     function updateLanguage() {
       root.lang = language;

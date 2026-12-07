@@ -16,7 +16,7 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const fields = [...form.querySelectorAll('input')];
+    const fields = form.querySelectorAll('input, select, textarea');
     for (const field of fields) {
       field.value = field.value.trim();
       const invalid = !field.validity.valid;
@@ -31,10 +31,17 @@
     }
 
     const data = new FormData(form);
+    const optionalDetails = [
+      ['Telefon', data.get('phone')],
+      ['Specialitate', data.get('specialty') ? form.elements.specialty.selectedOptions[0].textContent : ''],
+      ['Număr de medici', data.get('doctorCount')],
+      ['Mesaj', data.get('message')],
+    ].filter(([, value]) => value)
+      .map(([label, value]) => siteText(label) + ': ' + value);
     requestText = [
       siteText('Bună ziua,'), '', siteText('Aș dori o demonstrație NeverType.'),
       '', siteText('Nume:') + ' ' + data.get('name'), siteText('Clinică sau organizație:') + ' ' + data.get('company'),
-      'Email: ' + data.get('email'), '', siteText('Vă mulțumesc.'),
+      'Email: ' + data.get('email'), ...optionalDetails, '', siteText('Vă mulțumesc.'),
     ].join('\n');
     const recipient = 'contact@bookworms.tech';
     const subject = siteText('Solicitare demo NeverType');
@@ -46,7 +53,7 @@
       'Content-Transfer-Encoding: 8bit',
     ].join('\r\n');
     if (requestUrl) URL.revokeObjectURL(requestUrl);
-    requestUrl = URL.createObjectURL(new Blob([headers, '\r\n\r\n', requestText.replaceAll('\n', '\r\n')], {type:'message/rfc822'}));
+    requestUrl = URL.createObjectURL(new Blob([headers, '\r\n\r\n', requestText.replace(/\r?\n/g, '\r\n')], {type:'message/rfc822'}));
     $('#download-request').href = requestUrl;
     $('#email-fallback').hidden = false;
     $('#copy-request').textContent = siteText('Copiază cererea');
