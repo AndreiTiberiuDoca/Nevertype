@@ -1,0 +1,51 @@
+.contact {
+  min-block-size: min(42rem, 75svh);
+  color: var(--site-ink);
+  background: linear-gradient(145deg, var(--site-bg), var(--site-tint));
+}
+
+.contact .contact-grid {
+  column-gap: clamp(5.5rem, 7.5vw, 9rem);
+}
+
+.contact-copy {
+  padding-block-start: 0;
+}
+
+.demo-back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--site-link);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.contact-copy h1 {
+  margin: .75rem 0 0;
+  font-size: clamp(2.375rem, 5vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+}
+
+.contact-copy > p {
+  margin-block: 1rem;
+  font-size: clamp(.9375rem, 1.4vw, 1.125rem);
+}
+
+.contact .contact-form h2 {
+  margin: 0 0 1rem;
+  color: var(--site-ink);
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
+}
+
+@media (max-width: 50rem) {
+  .contact .contact-grid {
+    row-gap: 1.5rem;
+  }
+
+  .contact .contact-form {
+    justify-self: start;
+  }
+}

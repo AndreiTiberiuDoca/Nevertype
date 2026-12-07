@@ -1,5 +1,3 @@
-const $ = selector => document.querySelector(selector);
-const { text: siteText, translate: translateSiteNode } = window.neverTypePreferences;
 const consultation = [
   ['Motivul prezentării', 'Pacientul se prezintă pentru o consultație de control.'],
   ['Observații', 'Spune că simptomele s-au redus de la ultima consultație.'],
@@ -137,89 +135,10 @@ reduceMotion.addEventListener('change', () => {
   if (reduceMotion.matches && replayTimer !== null) finishDemo();
 });
 
-async function copyText(text,button,label){try{await navigator.clipboard.writeText(text);button.textContent=siteText(label)}catch{button.textContent=siteText('Copiere indisponibilă')}}
-
 copy.addEventListener('click', () => {
   const text = localizedScenario(selected).sections.map(([heading, body]) => [heading, body].filter(Boolean).join('\n')).join('\n\n');
   copyText(text, copy, 'Text copiat');
 });
-const menu = $('.menu-toggle');
-const navigation = $('#navigation');
-
-function setMenuOpen(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', siteText(open ? 'Închide meniul' : 'Deschide meniul'));
-  navigation.classList.toggle('open', open);
-}
-
-menu.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') !== 'true'));
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
-document.querySelector('.site-header').addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    setMenuOpen(false);
-    menu.focus();
-  }
-});
-const legal={terms:{title:'Termeni și condiții',body:'<p>Documentul complet de termeni și condiții este în pregătire.</p><h3>Despre această prezentare</h3><p>Website-ul prezintă NeverType, un proiect Bookworm Development SRL. Demonstrațiile folosesc exemple fictive și ilustrează fluxuri de lucru; nu reprezintă un serviciu de consultație medicală.</p><p>Solicitarea unui demo nu creează un cont și nu constituie o comandă sau un angajament de plată. Configurația, disponibilitatea și condițiile comerciale se stabilesc direct cu echipa.</p><p>Pentru condițiile aplicabile produsului, contactează-ne înainte de implementare.</p>'},privacy:{title:'Politica de confidențialitate',body:'<p>Politica completă este în pregătire. Informațiile de mai jos descriu funcționarea acestei pagini.</p><h3>Cererea de demo</h3><p>Formularul pregătește local o cerere cu numele, emailul și organizația. Pagina nu o trimite automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către contact@bookworms.tech din aplicația ta de email.</p><p>Datele trimise sunt destinate discutării cererii de demonstrație. Nu transmite date de pacient sau documente medicale. Pentru detalii despre păstrarea corespondenței și prelucrarea datelor, contactează Bookworm Development SRL.</p><h3>Demonstrații și găzduire</h3><p>Demo-ul nu activează microfonul și folosește texte fictive. Exportul se pregătește în browser. Fonturile și logo-urile sunt găzduite împreună cu pagina. Serviciul de găzduire poate procesa date tehnice de acces potrivit propriilor condiții.</p>'},gdpr:{title:'GDPR / Protecția datelor',body:'<p>Această secțiune completează informațiile despre formular. Documentația completă a produsului se stabilește înainte de implementare.</p><h3>Date de contact</h3><p>Pentru întrebări despre datele transmise prin email sau o cerere de acces, rectificare ori ștergere, contactează Bookworm Development SRL la adresa de mai jos. Cererile se analizează în funcție de situație și de obligațiile aplicabile.</p><h3>Implementarea în clinică</h3><p>Locul stocării și procesării, persoanele autorizate, politica de retenție și responsabilitățile părților trebuie clarificate în documentația soluției Enterprise. Vizualul de server nu confirmă o anumită arhitectură sau certificare.</p><p>Nu introduce date de sănătate în cererea de demo. Protecția datelor medicale se discută separat, cu echipa organizației.</p>'}};
-const dialog=$('#legal-dialog');document.querySelectorAll('[data-legal]').forEach(button=>button.addEventListener('click',()=>{const c=legal[button.dataset.legal];$('#legal-title').textContent=siteText(c.title);$('#legal-body').innerHTML=c.body;translateSiteNode($('#legal-body'));dialog.showModal()}));$('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-let requestText = '';
-let requestUrl = null;
-const form = $('#demo-form');
-const formStatus = $('#form-status');
-form.querySelector('[type=submit]').disabled = false;
-
-form.addEventListener('input', event => {
-  const field = event.target;
-  field.classList.remove('invalid');
-  field.removeAttribute('aria-invalid');
-  field.setCustomValidity('');
-  formStatus.textContent = '';
-  $('#email-fallback').hidden = true;
-});
-
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const fields = [...form.querySelectorAll('input')];
-  for (const field of fields) {
-    field.value = field.value.trim();
-    const invalid = !field.validity.valid;
-    field.classList.toggle('invalid', invalid);
-    if (invalid) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
-  }
-  if (!form.reportValidity()) {
-    formStatus.className = 'error';
-    formStatus.textContent = siteText('Verifică datele din câmpurile evidențiate.');
-    return;
-  }
-
-  const data = new FormData(form);
-  requestText = [
-    siteText('Bună ziua,'), '', siteText('Aș dori o demonstrație NeverType.'),
-    '', siteText('Nume:') + ' ' + data.get('name'), siteText('Clinică sau organizație:') + ' ' + data.get('company'),
-    'Email: ' + data.get('email'), '', siteText('Vă mulțumesc.'),
-  ].join('\n');
-  const recipient = 'contact@bookworms.tech';
-  const subject = siteText('Solicitare demo NeverType');
-  const headers = [
-    'To: ' + recipient,
-    'Subject: ' + subject,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-  ].join('\r\n');
-  if (requestUrl) URL.revokeObjectURL(requestUrl);
-  requestUrl = URL.createObjectURL(new Blob([headers, '\r\n\r\n', requestText.replaceAll('\n', '\r\n')], {type:'message/rfc822'}));
-  $('#download-request').href = requestUrl;
-  $('#email-fallback').hidden = false;
-  $('#copy-request').textContent = siteText('Copiază cererea');
-  formStatus.className = '';
-  formStatus.textContent = siteText('Cererea este pregătită. Trimite-o din aplicația ta de email sau copiaz-o de mai jos.');
-  formStatus.focus();
-  window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(requestText);
-});
-
-$('#copy-request').addEventListener('click', () => copyText(requestText, $('#copy-request'), 'Cerere copiată'));
 function xmlEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
 function crc32(bytes){let crc=0xffffffff;for(const byte of bytes){crc^=byte;for(let b=0;b<8;b++)crc=(crc>>>1)^(crc&1?0xedb88320:0)}return(crc^0xffffffff)>>>0}
 function zipStored(files){const chunks=[],central=[];let offset=0,centralSize=0;const enc=new TextEncoder();for(const[name,content]of Object.entries(files)){const n=enc.encode(name),data=enc.encode(content),crc=crc32(data),header=new Uint8Array(30+n.length),v=new DataView(header.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);header.set(n,30);chunks.push(header,data);const c=new Uint8Array(46+n.length),d=new DataView(c.buffer);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint32(16,crc,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,n.length,true);d.setUint32(42,offset,true);c.set(n,46);central.push(c);centralSize+=c.length;offset+=header.length+data.length}const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
@@ -229,8 +148,5 @@ $('#export-pdf').addEventListener('click',()=>{const data=exportData(),win=windo
 chooseScenario('template');
 document.addEventListener('site:language', () => {
   chooseScenario(selected);
-  setMenuOpen(menu.getAttribute('aria-expanded') === 'true');
-  formStatus.textContent = '';
-  $('#email-fallback').hidden = true;
   $('#export-status').textContent = '';
 });

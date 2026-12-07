@@ -5,7 +5,7 @@ const navigationSections = new Map(
   pageSections.filter(section => sectionLinks.some(link => link.hash === '#' + section.id))
     .map(section => ['#' + section.id, section])
 );
-const contactSection = navigationSections.get('#contact');
+const lastSection = [...navigationSections.values()].at(-1);
 let sectionFrame = 0;
 let activeMenuId;
 let navigationTarget = null;
@@ -52,11 +52,11 @@ function updateActiveSection() {
     const rect = section.getBoundingClientRect();
     return rect.top <= anchorLine && rect.bottom > anchorLine;
   });
-  const contactRect = contactSection.getBoundingClientRect();
-  const contactAtEnd = window.scrollY >= pageBottom - 4
-    && contactRect.top < window.innerHeight
-    && contactRect.bottom > headerBottom;
-  markActiveSection(contactAtEnd ? contactSection.id : current?.id ?? null);
+  const lastRect = lastSection?.getBoundingClientRect();
+  const lastAtEnd = lastRect && window.scrollY >= pageBottom - 4
+    && lastRect.top < window.innerHeight
+    && lastRect.bottom > headerBottom;
+  markActiveSection(lastAtEnd ? lastSection.id : current?.id ?? null);
 }
 
 function scheduleSectionUpdate() {
@@ -154,3 +154,10 @@ new ResizeObserver(scheduleSectionUpdate).observe(document.body);
 document.fonts.ready.then(scheduleSectionUpdate);
 trackNavigation(location.hash);
 scheduleSectionUpdate();
+
+function redirectContactLink() {
+  if (location.hash === '#contact') location.replace('demo.html#demo-form');
+}
+
+window.addEventListener('hashchange', redirectContactLink);
+redirectContactLink();

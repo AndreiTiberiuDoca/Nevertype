@@ -242,6 +242,9 @@ Sistem|System
 Luminoasă|Light
 Întunecată|Dark
 cuvinte|words
+Solicită un demo — NeverType|Request a demo — NeverType
+Solicită o demonstrație NeverType pentru clinica ta.|Request a NeverType demo for your clinic.
+Înapoi la prezentare|Back to overview
 `.trim().split('\n').map(line => {
     const separator = line.lastIndexOf('|');
     return [line.slice(0, separator), line.slice(separator + 1)];
