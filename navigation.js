@@ -29,6 +29,7 @@ function trackNavigation(hash) {
 
 function updateActiveSection() {
   sectionFrame = 0;
+  header.classList.toggle('is-scrolled', window.scrollY > 0);
   const root = document.documentElement;
   const headerBottom = header.getBoundingClientRect().bottom;
   const pageBottom = Math.max(0, root.scrollHeight - window.innerHeight);
