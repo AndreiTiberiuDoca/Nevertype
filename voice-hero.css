@@ -4,7 +4,7 @@
   isolation: isolate;
   overflow: hidden;
   color: var(--site-ink);
-  background: linear-gradient(140deg, var(--site-bg), #e5f0ff);
+  background: linear-gradient(140deg, var(--site-bg), #f6f9ff);
 }
 
 [data-theme="dark"] .voice-hero {
@@ -30,7 +30,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 36%;
+  object-position: right center;
 }
 
 [data-theme="dark"] .voice-hero-art {
@@ -430,12 +430,16 @@
 
   .voice-hero-art {
     position: absolute;
-    inset: 0 0 0 35%;
+    inset: 0;
     aspect-ratio: auto;
-    mask-image: linear-gradient(to right, transparent, #000 31%);
+    mask-image: linear-gradient(to right, transparent 30%, #000 53%);
   }
 
-  .voice-hero::after {
+  .voice-hero-art img {
+    object-position: 70% top;
+  }
+
+  [data-theme="dark"] .voice-hero::after {
     content: "";
     position: absolute;
     inset: 0 0 auto;
@@ -456,6 +460,10 @@
 
 @media (min-width: 52rem) and (max-width: 67.99rem) {
   .voice-hero-art {
-    mask-image: linear-gradient(to right, transparent 8%, #000 40%);
+    mask-image: linear-gradient(to right, transparent 38%, #000 62%);
+  }
+
+  .voice-hero-art img {
+    object-position: right top;
   }
 }
