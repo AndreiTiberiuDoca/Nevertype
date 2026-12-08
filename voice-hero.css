@@ -435,6 +435,20 @@
     mask-image: linear-gradient(to right, transparent, #000 31%);
   }
 
+  .voice-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: calc(var(--home-header-offset) + 5rem);
+    background: linear-gradient(
+      to bottom,
+      var(--site-bg) 0,
+      color-mix(in srgb, var(--site-bg) 94%, transparent) var(--home-header-offset),
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
   [data-theme="dark"] .voice-hero-art {
     filter: brightness(.78);
   }
