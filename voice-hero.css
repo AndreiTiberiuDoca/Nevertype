@@ -1,44 +1,41 @@
 .voice-hero {
   --voice-accent: #0066ff;
-  --voice-shadow: #0a326a16;
-  --voice-wash: #eaf6ff;
-  --voice-glow-right: #cde9fa;
-  --voice-glow-left: #d7edfc;
-  --voice-glow-center: #e1f4fa;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   color: var(--site-ink);
-  background:
-    radial-gradient(ellipse at 98% 4%, var(--voice-glow-right), transparent 49%),
-    radial-gradient(ellipse at 4% 65%, var(--voice-glow-left), transparent 58%),
-    radial-gradient(ellipse at 61% 48%, var(--voice-glow-center), transparent 67%),
-    linear-gradient(143deg, var(--site-bg) 5%, var(--voice-wash) 48%, var(--site-bg) 92%);
+  background: linear-gradient(140deg, var(--site-bg), #e5f0ff);
 }
 
 [data-theme="dark"] .voice-hero {
   --voice-accent: #91beff;
-  --voice-shadow: #0004;
-  --voice-wash: #101f36;
-  --voice-glow-right: #142f51;
-  --voice-glow-left: #122b44;
-  --voice-glow-center: #132d47;
+  background: linear-gradient(140deg, var(--site-bg), var(--site-tint));
 }
 
 .voice-hero-inner {
-  display: grid;
-  align-items: center;
-  grid-template-areas: "copy" "preview";
-  gap: 1.75rem;
+  position: relative;
+  z-index: 1;
   width: min(100% - 2rem, 82.5rem);
   margin-inline: auto;
-  padding-block-start: 2rem;
+  padding-block: 2rem 1rem;
 }
 
-.voice-hero-copy,
-.voice-hero-preview {
-  min-width: 0;
+.voice-hero-art {
+  aspect-ratio: 1.48;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 96%, #000b);
 }
 
-.voice-hero-copy { grid-area: copy; }
-.voice-hero-preview { grid-area: preview; }
+.voice-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+[data-theme="dark"] .voice-hero-art {
+  opacity: .8;
+}
 
 .voice-hero h1 {
   margin: 0;
@@ -118,32 +115,38 @@
 
 .voice-hero-preview {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
   gap: .375rem;
-  align-self: stretch;
+  width: min(100%, 55rem);
+  margin-inline: auto;
 }
 
 .hero-document-window {
-  min-block-size: 24rem;
   overflow: hidden;
   border: .0625rem solid #dfe7f3;
   border-radius: 1.125rem;
   background: #fff;
   color: #10182b;
   color-scheme: light;
-  box-shadow: 0 1.375rem 3rem var(--voice-shadow);
+  box-shadow: 0 .75rem 2rem #0a326a16;
 }
 
-@supports (mask-image: linear-gradient(#000, transparent)) {
-  .hero-document-window {
-    --document-fade: clamp(4rem, 9vw, 8rem);
-    padding-block-end: var(--document-fade);
-    border-bottom: 0;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-    box-shadow: none;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--document-fade)), transparent);
-  }
+.dictation-scenarios {
+  width: min(100%, 55rem);
+  margin-inline: auto;
+}
+
+.dictation-scenarios summary {
+  padding: .875rem 1rem;
+  border: .0625rem solid var(--site-line);
+  border-radius: .75rem;
+  color: var(--site-link);
+  background: var(--site-surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dictation-scenarios[open] summary {
+  margin-block-end: 1rem;
 }
 
 .hero-window-bar {
@@ -357,12 +360,8 @@
 
 @media (min-width: 48rem) {
   .voice-hero-inner {
-    grid-template-areas: "copy preview";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    column-gap: clamp(2.75rem, 7.5vw, 9rem);
     width: min(100% - clamp(3rem, 6vw, 5rem), 82.5rem);
-    --hero-inset: clamp(3.75rem, 7vw, 7rem);
-    padding-block-start: var(--hero-inset);
+    padding-block: clamp(3.75rem, 7vw, 7rem);
   }
 
   .voice-hero h1 {
@@ -385,18 +384,6 @@
 
   .voice-hero-actions .primary {
     padding-inline: 1.25rem;
-  }
-
-  .voice-hero-copy {
-    padding-block-end: var(--hero-inset);
-  }
-
-  .voice-hero-preview {
-    margin-block-start: clamp(.5rem, 2vw, 2rem);
-  }
-
-  .hero-document-window {
-    min-block-size: clamp(29rem, 43vw, 36rem);
   }
 
   .voice-hero + .clinic-band .clinic-inner {
@@ -422,10 +409,24 @@
     --section-column-gap: clamp(5.5rem, 7.5vw, 9rem);
   }
 
-  .voice-hero-inner,
   .enterprise-grid,
   .faq.wrap,
   .contact .contact-grid {
     column-gap: var(--section-column-gap);
+  }
+}
+
+@media (min-width: 52rem) {
+  .voice-hero-copy {
+    width: 46%;
+    max-width: 38rem;
+  }
+
+  .voice-hero-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(73%, 112rem);
+    aspect-ratio: auto;
+    mask-image: linear-gradient(to right, transparent, #000 39%);
   }
 }

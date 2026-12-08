@@ -137,6 +137,7 @@ function showFlowFromHash() {
   const index = flowTabFromHash();
   if (index < 0) return;
   selectFlowTab(index);
+  if (location.hash === '#demo') document.querySelector('.dictation-scenarios').open = true;
   requestAnimationFrame(() => flow.scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 

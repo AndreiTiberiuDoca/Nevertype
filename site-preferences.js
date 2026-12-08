@@ -242,6 +242,7 @@ Sistem|System
 Luminoasă|Light
 Întunecată|Dark
 cuvinte|words
+Compară modurile de dictare|Compare dictation modes
 Demonstrație live|Live demonstration
 Urmărești o consultație demonstrativă de la dictare până la documentul final.|Follow a sample consultation from dictation to the finished document.
 Adaptat clinicii tale|Tailored to your clinic
