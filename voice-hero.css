@@ -417,6 +417,12 @@
 }
 
 @media (min-width: 52rem) {
+  .voice-hero-inner {
+    display: grid;
+    align-content: center;
+    min-block-size: clamp(35rem, 76svh, 54rem);
+  }
+
   .voice-hero-copy {
     width: 46%;
     max-width: 38rem;
@@ -424,9 +430,22 @@
 
   .voice-hero-art {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: min(73%, 112rem);
+    inset: 0;
     aspect-ratio: auto;
-    mask-image: linear-gradient(to right, transparent, #000 39%);
+    mask-image: linear-gradient(to right, transparent 34%, #000 55%);
+  }
+
+  .voice-hero-art img {
+    object-position: right 18%;
+  }
+
+  [data-theme="dark"] .voice-hero-art {
+    filter: brightness(.78);
+  }
+}
+
+@media (min-width: 52rem) and (max-width: 67.99rem) {
+  .voice-hero-art {
+    mask-image: linear-gradient(to right, transparent 40%, #000 62%);
   }
 }
