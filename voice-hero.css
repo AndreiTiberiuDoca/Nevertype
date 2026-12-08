@@ -34,7 +34,7 @@
   margin: 0;
   max-width: 18ch;
   font-weight: 700;
-  font-size: clamp(2.125rem, 8.2vw, 3.25rem);
+  font-size: clamp(2.375rem, 9.3vw, 3.5rem);
   line-height: 1.08;
   letter-spacing: -.055em;
 }
@@ -91,14 +91,6 @@
 .voice-hero-actions .secondary:hover {
   border-color: var(--voice-accent);
   color: var(--site-link);
-}
-
-.voice-hero-actions .voice-hero-demo-note {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--site-text);
-  font-size: .8125rem;
-  line-height: 1.55;
 }
 
 .voice-hero-actions a:focus-visible {
@@ -260,12 +252,12 @@
 .voice-hero-copy .voice-hero-kicker {
   display: inline-flex;
   margin: 0 0 .875rem;
-  padding: .375rem .75rem;
+  padding: .4375rem .875rem;
   border: .0625rem solid var(--site-line);
   border-radius: 2rem;
   background: var(--site-surface);
   color: var(--site-link);
-  font-size: .75rem;
+  font-size: .9375rem;
   font-weight: 600;
 }
 
@@ -358,7 +350,7 @@
   }
 
   .voice-hero h1 {
-    font-size: clamp(2.5rem, 4.1vw, 4.25rem);
+    font-size: clamp(2.875rem, 4.65vw, 4.875rem);
   }
 
   .voice-hero-copy p {
