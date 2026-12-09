@@ -328,3 +328,29 @@
     align-self: start;
   }
 }
+
+.demo-confirmation {
+  margin: 1rem 0;
+  padding: .875rem 1rem;
+  border: .0625rem solid #b9e8d0;
+  border-radius: .625rem;
+  background: #edf9f2;
+  color: #15583b;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .demo-confirmation {
+  border-color: #285748;
+  background: #102d26;
+  color: #a7e8ce;
+}
+
+.demo-submit-status {
+  margin: 0;
+  color: var(--site-text);
+  font-size: .875rem;
+}
+
+.demo-submit-status:not(:empty) {
+  margin-block-start: .625rem;
+}

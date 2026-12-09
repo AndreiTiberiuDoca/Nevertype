@@ -10,6 +10,8 @@ Pentru clinici|For clinics
 frecvente|and answers
 Solicită un demo|Request a demo
 Trimite cererea|Send request
+Se trimite cererea…|Sending your request…
+Cererea a fost trimisă. Îți mulțumim!|Your request was sent. Thank you!
 Cererea se trimite prin FormSubmit. Este posibil să ți se ceară o verificare anti-spam.|Your request is sent through FormSubmit. You may be asked to complete a spam check.
 Când trimiți formularul, datele introduse sunt procesate de FormSubmit pentru a livra cererea la ghepesdoru@yahoo.com. FormSubmit declară că păstrează cererile timp de 30 de zile.|When you submit the form, FormSubmit processes the information you enter to deliver your request to ghepesdoru@yahoo.com. FormSubmit states that it retains submissions for 30 days.
 Informații despre confidențialitate la FormSubmit|FormSubmit privacy information

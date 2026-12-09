@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <script src="site-preferences.js?v=direct-contact"></script>
+  <script src="site-preferences.js?v=demo-confirmation"></script>
   <title>Solicită un demo — NeverType</title>
   <meta name="description" content="Solicită o demonstrație NeverType pentru clinica ta.">
   <link rel="icon" href="assets/nevertype-mark.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="type-system.css">
   <link rel="stylesheet" href="navigation.css?v=section-active">
   <link rel="stylesheet" href="mobile-first.css?v=app-hero">
-  <link rel="stylesheet" href="demo-page.css?v=reference">
+  <link rel="stylesheet" href="demo-page.css?v=confirmation">
 <link rel="stylesheet" href="site-refinements.css">
 </head>
 <body>
@@ -32,8 +32,10 @@
   <div hidden>
     <input type="hidden" name="_subject" value="Solicitare demo NeverType">
     <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://andreitiberiudoca.github.io/Nevertype/demo.html?cerere=trimisa#demo-form">
     <input type="text" name="_honey" tabindex="-1" autocomplete="off">
   </div><h2 id="demo-form-title">Date de contact</h2>
+<p class="demo-confirmation" id="demo-confirmation" tabindex="-1" hidden>Cererea a fost trimisă. Îți mulțumim!</p>
 <p class="demo-form-intro">Spune-ne câteva lucruri despre clinica ta ca să pregătim un demo relevant.</p>
       <div class="form-grid">
         <div>
@@ -68,7 +70,7 @@
       <p class="form-privacy">Folosim aceste informații pentru cererea de demo. Nu include date medicale. <button type="button" class="inline-link" data-legal="privacy">Politica de confidențialitate</button></p><button class="button primary form-submit" type="submit">Trimite cererea <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
 </svg>
-</span></button><p class="email-explanation">Cererea se trimite prin FormSubmit. Este posibil să ți se ceară o verificare anti-spam.</p></form>
+</span></button><p class="demo-submit-status" id="demo-submit-status" role="status"></p><p class="email-explanation">Cererea se trimite prin FormSubmit. Este posibil să ți se ceară o verificare anti-spam.</p></form>
       <div class="demo-benefits">
         <ul class="demo-benefit-list">
           <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/microphone.svg')" aria-hidden="true"></span><div><h2>Demonstrație live</h2><p>Urmărești o consultație demonstrativă de la dictare până la documentul final.</p></div></li>
@@ -123,5 +125,6 @@
 </svg>
 </a></dialog>
 <script src="site-shell.js?v=direct-contact"></script>
+<script src="demo-status.js"></script>
 </body>
 </html>
