@@ -43,7 +43,7 @@
       '', siteText('Nume:') + ' ' + data.get('name'), siteText('Clinică sau organizație:') + ' ' + data.get('company'),
       'Email: ' + data.get('email'), ...optionalDetails, '', siteText('Vă mulțumesc.'),
     ].join('\n');
-    const recipient = 'contact@bookworms.tech';
+    const recipient = 'ghepesdoru@yahoo.com';
     const subject = siteText('Solicitare demo NeverType');
     const headers = [
       'To: ' + recipient,
