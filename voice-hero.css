@@ -97,11 +97,42 @@
   outline-offset: .1875rem;
 }
 
-.voice-hero-preview {
+.dictation-layout {
   display: grid;
-  gap: .375rem;
+  gap: clamp(1.25rem, 3vw, 2rem);
   width: min(100%, 55rem);
   margin-inline: auto;
+  align-items: start;
+}
+
+.dictation-layout > section {
+  display: grid;
+  gap: .375rem;
+  min-width: 0;
+}
+
+.dictation-title {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-weight: 600;
+}
+
+@media (min-width: 68rem) {
+  .dictation-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    width: 100%;
+  }
+
+  .dictation-layout .demo-input,
+  .dictation-layout .demo-output {
+    padding: clamp(1rem, 1.7vw, 1.5rem);
+    min-width: 0;
+  }
+
+  .dictation-layout .output-heading {
+    flex-wrap: wrap;
+  }
 }
 
 .hero-document-window {
@@ -112,25 +143,6 @@
   color: #10182b;
   color-scheme: light;
   box-shadow: 0 .75rem 2rem #0a326a16;
-}
-
-.dictation-scenarios {
-  width: min(100%, 55rem);
-  margin-inline: auto;
-}
-
-.dictation-scenarios summary {
-  padding: .875rem 1rem;
-  border: .0625rem solid var(--site-line);
-  border-radius: .75rem;
-  color: var(--site-link);
-  background: var(--site-surface);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.dictation-scenarios[open] summary {
-  margin-block-end: 1rem;
 }
 
 .hero-window-bar {
@@ -288,6 +300,7 @@
 
 .voice-hero-caption {
   display: flex;
+  min-block-size: 2.75rem;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
