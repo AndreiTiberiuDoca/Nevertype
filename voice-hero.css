@@ -373,9 +373,14 @@
   }
 }
 
-@media (width < 44rem) {
+@media (width < 46rem) {
+  .voice-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
   .voice-hero-inner {
-    padding-block: clamp(1.25rem, 5vw, 2rem) 1rem;
+    padding-block: 1rem 1.75rem;
   }
 
   .voice-hero h1 {
@@ -388,11 +393,50 @@
   }
 
   .voice-hero-art {
-    mask-image: linear-gradient(to bottom, transparent, #000 10%);
+    order: -1;
+    aspect-ratio: 1.65;
+    max-block-size: 19rem;
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
   }
 }
 
-@media (min-width: 44rem) {
+@media (width < 64rem) {
+  .voice-hero-art img {
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+}
+
+@media (46rem <= width < 64rem) {
+  .voice-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+    padding-block-end: 1.75rem;
+  }
+
+  .voice-hero-inner {
+    width: 100%;
+    min-width: 0;
+    padding-block-start: 1rem;
+  }
+
+  .voice-hero h1 {
+    font-size: clamp(2.375rem, 4.65vw, 3rem);
+  }
+
+  .voice-hero-art {
+    min-width: 0;
+    aspect-ratio: 1.65;
+    border-radius: .875rem;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 64rem) {
   .voice-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -459,17 +503,3 @@
   }
 }
 
-@media (44rem <= width < 64rem) {
-  .voice-hero-inner {
-    width: calc(100% - 3rem);
-    padding-block: 1.75rem;
-  }
-
-  .voice-hero-copy {
-    width: 52%;
-  }
-
-  .voice-hero-art::after {
-    background: linear-gradient(to right, #f8f5f0f2 32%, transparent 62%);
-  }
-}
