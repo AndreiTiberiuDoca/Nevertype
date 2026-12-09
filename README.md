@@ -10,7 +10,7 @@ Site-ul de prezentare NeverType, publicat pe GitHub Pages din ramura `main`.
 | Hero-ul și încadrarea acuarelei | `voice-hero.css`, `assets/nevertype-consultation-watercolor.jpg` |
 | Meniul, limba și tema | `navigation.css`, `navigation.js`, `site-shell.js`, `site-preferences.js` |
 | Simularea și exportul | `app.js`, `editor-preview.js`, `confidence.js` |
-| Pagina și formularul de demo | `demo.html`, `demo-page.css`, `demo-form.js` |
+| Pagina și formularul de demo | `demo.html`, `demo-page.css` |
 
 ## Previzualizare locală
 

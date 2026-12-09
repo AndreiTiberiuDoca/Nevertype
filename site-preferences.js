@@ -9,6 +9,10 @@ Pentru clinici|For clinics
 Întrebări|Questions
 frecvente|and answers
 Solicită un demo|Request a demo
+Trimite cererea|Send request
+Cererea se trimite prin FormSubmit. Este posibil să ți se ceară o verificare anti-spam.|Your request is sent through FormSubmit. You may be asked to complete a spam check.
+Când trimiți formularul, datele introduse sunt procesate de FormSubmit pentru a livra cererea la ghepesdoru@yahoo.com. FormSubmit declară că păstrează cererile timp de 30 de zile.|When you submit the form, FormSubmit processes the information you enter to deliver your request to ghepesdoru@yahoo.com. FormSubmit states that it retains submissions for 30 days.
+Informații despre confidențialitate la FormSubmit|FormSubmit privacy information
 Mai mult timp pentru pacienți|More time for patients
 Dictezi consultația.|Dictate the consultation.
 Pentru clinici și spitale private|For private clinics and hospitals
@@ -134,11 +138,8 @@ Nume și prenume|Full name
 Clinică sau organizație|Clinic or organization
 Folosim aceste informații pentru cererea de demo. Nu include date medicale.|We use this information for your demo request. Please leave out medical data.
 Politica de confidențialitate|Privacy policy
-Pregătește cererea pe email|Prepare email request
-Se deschide aplicația ta de email cu cererea completată. O trimiți de acolo când ești gata.|Your email app opens with the request filled in. Send it when you're ready.
 Copiază cererea|Copy request
 Descarcă emailul|Download email
-Poți solicita un demo direct la|You can request a demo directly at
 Documentare medicală prin voce.|Voice-powered medical documentation.
 Un proiect Bookworm Development SRL.|A project by Bookworm Development SRL.
 Termeni și condiții|Terms and conditions
@@ -225,7 +226,6 @@ Solicitarea unui demo nu creează un cont și nu constituie o comandă sau un an
 Pentru condițiile aplicabile produsului, contactează-ne înainte de implementare.|Contact us before implementation for applicable product terms.
 Politica completă este în pregătire. Informațiile de mai jos descriu funcționarea acestei pagini.|The full policy is being prepared. The following information describes how this page works.
 Cererea de demo|Demo request
-Formularul pregătește local o cerere cu numele, emailul și organizația. Pagina nu o trimite automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către ghepesdoru@yahoo.com din aplicația ta de email.|The form prepares a request locally with your name, email and organization. The page does not send it automatically or save field values to browser storage. You send the email to ghepesdoru@yahoo.com from your email app.
 Datele trimise sunt destinate discutării cererii de demonstrație. Nu transmite date de pacient sau documente medicale. Pentru detalii despre păstrarea corespondenței și prelucrarea datelor, contactează Bookworm Development SRL.|Submitted details are used to discuss your demo request. Please leave out patient data and medical documents. Contact Bookworm Development SRL for details about correspondence retention and data processing.
 Demonstrații și găzduire|Demos and hosting
 Demo-ul nu activează microfonul și folosește texte fictive. Exportul se pregătește în browser. Fonturile și logo-urile sunt găzduite împreună cu pagina. Serviciul de găzduire poate procesa date tehnice de acces potrivit propriilor condiții.|The demo uses fictional text and does not activate the microphone. Exports are prepared in the browser. Fonts and logos are hosted with the page. The hosting service may process technical access data under its own terms.
@@ -284,7 +284,6 @@ Solicită un|Request a
 Sau scrie-ne direct|Or email us directly
 Ce se întâmplă după ce trimiți cererea|What happens after you send your request
 Întrebări despre demo|Demo questions
-Formularul pregătește o cerere cu datele de contact și detaliile opționale pe care le completezi. Pagina nu trimite cererea automat și nu salvează câmpurile în stocarea browserului. Tu trimiți emailul către ghepesdoru@yahoo.com din aplicația ta de email.|The form prepares a request using your contact information and any optional details you enter. The page does not send the request automatically or save field values to browser storage. You send the email to ghepesdoru@yahoo.com from your email app.
 document medical|medical document
 în 3 pași|in 3 steps
 Transformi notițele rostite în text.|Turn dictated notes into text.
