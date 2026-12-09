@@ -9,3 +9,8 @@
 /* White clinic marks on the blue partner band. */
 .clinic-inner>a{background:transparent;border-radius:0}.clinic-inner img{filter:grayscale(1) invert(1) brightness(8);mix-blend-mode:screen}
 
+.nav nav{font-size:0.875rem}
+.nav-cta{font-size:0.875rem;padding:0.9375rem 1.25rem}
+@media(max-width:62.5rem) and (min-width:50.0625rem){.nav nav{font-size:0.75rem}}
+@media(max-width:50rem){.nav-cta{font-size:0.75rem}}
+@media(max-width:30rem){.nav-cta{font-size:0.6875rem;padding:0.75rem 0.8125rem}}
