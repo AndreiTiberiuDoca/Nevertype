@@ -33,7 +33,7 @@
   margin: 0;
   max-width: 18ch;
   font-weight: 700;
-  font-size: clamp(2.375rem, 9.3vw, 3.5rem);
+  font-size: clamp(2.125rem, 9vw, 3.5rem);
   line-height: 1.08;
   letter-spacing: -.055em;
 }
@@ -373,39 +373,26 @@
   }
 }
 
-@media (width < 64rem) {
-  .voice-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1rem;
-    padding-block-end: 1.75rem;
+@media (width < 44rem) {
+  .voice-hero-inner {
+    padding-block: clamp(1.25rem, 5vw, 2rem) 1rem;
   }
 
-  .voice-hero-inner,
-  .voice-hero-copy {
-    display: contents;
+  .voice-hero h1 {
+    max-width: 17ch;
   }
 
-  .voice-hero .voice-hero-copy > * {
-    margin-block: 0;
-    margin-inline: clamp(1rem, 4vw, 1.75rem);
-  }
-
-  .voice-hero .voice-hero-copy > .voice-hero-kicker {
-    justify-self: start;
-    margin-block-start: 1.5rem;
+  .voice-hero-actions {
+    margin-block-start: 1rem;
+    gap: .5rem;
   }
 
   .voice-hero-art {
-    order: 1;
-  }
-
-  .voice-hero-copy > :nth-child(n + 3) {
-    order: 2;
+    mask-image: linear-gradient(to bottom, transparent, #000 10%);
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 44rem) {
   .voice-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -429,7 +416,7 @@
   }
 
   .voice-hero h1 {
-    font-size: clamp(2.875rem, 4.65vw, 4.875rem);
+    font-size: clamp(2.375rem, 4.65vw, 4.875rem);
   }
 
   .voice-hero-copy p {
@@ -469,5 +456,20 @@
 
   [data-theme="dark"] .voice-hero-art::after {
     background: linear-gradient(to right, var(--site-bg) 31%, transparent 60%);
+  }
+}
+
+@media (44rem <= width < 64rem) {
+  .voice-hero-inner {
+    width: calc(100% - 3rem);
+    padding-block: 1.75rem;
+  }
+
+  .voice-hero-copy {
+    width: 52%;
+  }
+
+  .voice-hero-art::after {
+    background: linear-gradient(to right, #f8f5f0f2 32%, transparent 62%);
   }
 }
