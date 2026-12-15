@@ -174,3 +174,8 @@
  .home-page .hero-metric>div span{font-size:1.125rem}
  .home-page .hero-metric p{font-size:.875rem;line-height:1.5}
 }
+
+/* More readable announcement strip. */
+.home-page .pilot-banner{font-size:.875rem;line-height:1.5;min-height:2.5rem;padding:.625rem 1rem;letter-spacing:.045em}
+.home-page .pilot-banner span{font-size:.875rem}
+@media(max-width:40rem){.home-page .pilot-banner{font-size:.75rem;line-height:1.5;letter-spacing:.025em;min-height:2.5rem;padding:.5rem .875rem}}
