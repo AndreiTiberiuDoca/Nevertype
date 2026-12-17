@@ -1,0 +1,115 @@
+(() => {
+const section=document.querySelector('.feature-showcase');if(!section)return;
+const features=[["transcribe","microphone","Transcriere în timp real","Medicul vorbește natural, iar textul apare în fișă, cu terminologie medicală în limba română.","Înregistrare activă"],["confidence","chart-bar","Scor de încredere per cuvânt","Cuvintele incerte sunt evidențiate, pentru a putea fi verificate în context.","Analiză transcriere"],["correct","cursor-arrow-rays","Corecție cu un click","Apasă pe cuvântul marcat și alege sugestia potrivită pentru document.","Revizuire document"],["editor","squares-2x2","Editor și șabloane","Șabloanele clinicii tale, cu titluri, liste și formatare adaptată documentelor voastre.","Editor · Șablon"],["export","arrow-up-tray","Export și integrare","PDF pentru print, Word pentru editare și o simulare a transferului în sistemul clinicii.","Export document"]];
+const tabs=[...section.querySelectorAll('.fs-tab')],panel=section.querySelector('.fs-panel'),windowTitle=section.querySelector('#fs-window-title'),autoButton=section.querySelector('.fs-autoplay');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width: 63.9375rem)');
+let active=0,autoplay=!reduced.matches,hovered=false,visible=false,autoTimer=null,demoTimer=null,exportTimers=[];
+const dictation="Pacienta în vârstă de 58 de ani se prezintă pentru dureri articulare la nivelul genunchilor, accentuate dimineața, cu redoare matinală de aproximativ 30 de minute. Se recomandă radiografie bilaterală și reevaluare peste două săptămâni.";
+const scores=[["Pacientul",98],["acuză",91],["dispnee",72],["de",99],["efort",96],["și",99],["palpitații",64],["intermitente.",88],["TA",97],["145/90",81],["mmHg,",93],["AV",95],["92",58],["bpm.",90],["Se",99],["inițiază",77],["bisoprolol",41],["2,5",69],["mg.",94]];
+const fixes=[{wrong:"jenunchilor",options:["genunchilor","genunchiului","genunchi"]},{wrong:"redoare matinara",options:["redoare matinală","durere matinală"]},{wrong:"metotrexad",options:["metotrexat","metamizol"]}];
+const templates={
+ "Consultație reumatologie":[["h","Anamneză"],["p","Dureri articulare la nivelul genunchilor, accentuate dimineața."],["h","Examen clinic"],["li","Tumefacție genunchi drept"],["li","Mobilitate limitată, flexie 110°"],["h","Diagnostic"],["b","Gonartroză bilaterală, stadiul II"]],
+ "Control cardiologic":[["h","Motivul prezentării"],["p","Control periodic, HTA esențială grad II."],["h","Parametri"],["li","TA 135/85 mmHg"],["li","AV 72 bpm, ritm sinusal"],["h","Recomandări"],["b","Continuă bisoprolol 2,5 mg/zi"]],
+ "Scrisoare medicală":[["h","Către medicul de familie"],["p","Vă trimitem pacientul evaluat în data de 12.03.2026."],["h","Concluzii"],["li","Investigații paraclinice în limite normale"],["li","Reevaluare peste 6 luni"],["h","Semnătura"],["b","Prof. dr. Ioana Mirescu"]]
+};
+let typed=0,threshold=85,corrected={},openFix=0,selectedTemplate=Object.keys(templates)[0],format={bold:true};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stopTimers(){clearTimeout(autoTimer);autoTimer=null;clearInterval(demoTimer);demoTimer=null;exportTimers.forEach(clearTimeout);exportTimers=[];}
+function updateAuto(){
+ clearTimeout(autoTimer);autoTimer=null;
+ const running=autoplay&&!hovered&&visible&&!document.hidden&&!reduced.matches;
+ section.classList.toggle('fs-running',running);section.classList.toggle('fs-auto',autoplay);
+ autoButton.setAttribute('aria-pressed',String(!autoplay));
+ autoButton.textContent=autoplay?'Oprește schimbarea automată':'Pornește schimbarea automată';
+ autoButton.disabled=reduced.matches;
+ if(reduced.matches)autoButton.textContent='Schimbare manuală';
+ if(running)autoTimer=setTimeout(()=>select((active+1)%features.length,false),8000);
+ const transcribe=active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
+ clearInterval(demoTimer);demoTimer=null;if(transcribe)demoTimer=setInterval(()=>{typed=Math.min(typed+1,dictation.length);updateTranscript();if(typed===dictation.length){clearInterval(demoTimer);demoTimer=null;}},32);
+}
+function select(i,manual=true,focus=false){
+ if(manual)autoplay=false;stopTimers();active=i;
+ tabs.forEach((t,n)=>{t.classList.toggle('is-active',n===i);t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;});
+ panel.setAttribute('aria-labelledby',tabs[i].id);windowTitle.textContent=features[i][4];
+ typed=reduced.matches?dictation.length:0;corrected={};openFix=0;threshold=85;
+ render();if(focus)tabs[i].focus({preventScroll:true});updateAuto();
+}
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>select(i));
+ t.addEventListener('keydown',e=>{const next={ArrowDown:(i+1)%5,ArrowRight:(i+1)%5,ArrowUp:(i+4)%5,ArrowLeft:(i+4)%5,Home:0,End:4};if(e.key in next){e.preventDefault();select(next[e.key],true,true);}});
+});
+autoButton.addEventListener('click',()=>{autoplay=!autoplay;updateAuto();});
+section.addEventListener('focusin',e=>{if(e.target!==autoButton){autoplay=false;updateAuto();}});
+const windowEl=section.querySelector('.fs-window');
+windowEl.addEventListener('mouseenter',()=>{hovered=true;updateAuto();});windowEl.addEventListener('mouseleave',()=>{hovered=false;updateAuto();});
+document.addEventListener('visibilitychange',updateAuto);
+reduced.addEventListener('change',()=>{autoplay=!reduced.matches;select(active,false);});
+function orient(){section.querySelector('.fs-tabs').setAttribute('aria-orientation',mobile.matches?'horizontal':'vertical');}mobile.addEventListener('change',orient);orient();
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;updateAuto();},{threshold:.15}).observe(section);else visible=true;
+function render(){
+ panel.classList.remove('fs-fade');void panel.offsetWidth;panel.classList.add('fs-fade');
+ if(active===0)renderTranscribe();if(active===1)renderConfidence();if(active===2)renderCorrection();if(active===3)renderEditor();if(active===4)renderExport();
+}
+function renderTranscribe(){
+ panel.innerHTML='<div class="fs-demo fs-transcribe"><div class="fs-recorder"><span class="fs-record-dot" aria-hidden="true"></span><span class="fs-wave" aria-hidden="true">'+Array.from({length:44},(_,i)=>'<i style="--h:'+(28+Math.abs(Math.sin(i*.8))*60)+'%;--d:'+i*47+'ms;--speed:'+(480+i%6*110)+'ms"></i>').join('')+'</span><span class="fs-timer">00:00</span></div><div class="fs-overline">Anamneză</div><p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p><div class="fs-demo-bottom"><span class="fs-pill">Terminologie medicală RO</span><button type="button" class="fs-text-button" data-replay>Reia transcrierea</button></div></div>';
+ panel.querySelector('[data-replay]').addEventListener('click',()=>{typed=reduced.matches?dictation.length:0;updateTranscript();updateAuto();});updateTranscript();
+}
+function updateTranscript(){
+ const node=panel.querySelector('.fs-typed');if(!node)return;node.textContent=dictation.slice(0,typed);
+ panel.querySelector('.fs-timer').textContent='00:'+String(Math.floor(typed/14)).padStart(2,'0');
+ panel.querySelector('.fs-transcribe').classList.toggle('is-complete',typed>=dictation.length);
+}
+function renderConfidence(){
+ const avg=Math.round(scores.reduce((a,x)=>a+x[1],0)/scores.length);
+ panel.innerHTML='<div class="fs-demo"><div class="fs-score-summary"><div><small>Scor mediu</small><strong>'+avg+'%</strong></div><div><small>De verificat</small><strong class="fs-flag-count"></strong></div><div><small>Cuvinte</small><strong>'+scores.length+'</strong></div></div><p class="fs-scored">'+scores.map(([w,s])=>'<button type="button" class="fs-word" data-score="'+s+'" title="'+s+'% încredere" aria-label="'+esc(w)+', '+s+'% încredere">'+esc(w)+'<span class="fs-tooltip" aria-hidden="true">'+s+'% încredere</span></button>').join(' ')+'</p><div class="fs-threshold"><label for="fs-threshold">Prag de evidențiere <output id="fs-threshold-value">85%</output></label><input id="fs-threshold" type="range" min="40" max="99" value="85"><p>Modifică pragul. Apasă sau treci peste un cuvânt pentru a vedea scorul.</p></div></div>';
+ panel.querySelector('#fs-threshold').addEventListener('input',e=>{threshold=+e.target.value;applyThreshold();});
+ panel.querySelectorAll('.fs-word').forEach(w=>w.addEventListener('click',()=>{panel.querySelectorAll('.fs-word').forEach(x=>{if(x!==w)x.classList.remove('show-score');});w.classList.toggle('show-score');}));
+ applyThreshold();
+}
+function applyThreshold(){panel.querySelector('.fs-flag-count').textContent=scores.filter(x=>x[1]<threshold).length;panel.querySelector('#fs-threshold-value').textContent=threshold+'%';panel.querySelectorAll('.fs-word').forEach(w=>{const s=+w.dataset.score;w.classList.toggle('is-flagged',s<threshold);w.style.setProperty('--tone',s>=85?'#209547':s>=65?'#b66b00':'#d52929');});}
+function fixWord(i){
+ if(corrected[i])return '<span class="fs-fixed">'+esc(corrected[i])+'</span>';
+ return '<span class="fs-fix"><button type="button" class="fs-error" data-fix="'+i+'" aria-expanded="'+(openFix===i)+'">'+esc(fixes[i].wrong)+'</button>'+(openFix===i?'<span class="fs-suggestions"><span>Sugestii AI · exemplu</span>'+fixes[i].options.map((o,k)=>'<button type="button" data-option="'+i+':'+k+'">'+esc(o)+'</button>').join('')+'</span>':'')+'</span>';
+}
+function renderCorrection(){
+ const count=Object.keys(corrected).length;
+ panel.innerHTML='<div class="fs-demo"><div class="fs-overline">Motivul prezentării</div><p class="fs-correction">Dureri cronice la nivelul '+fixWord(0)+', cu '+fixWord(1)+' de aproximativ 30 de minute. Pacienta urmează tratament cu '+fixWord(2)+' 15 mg/săptămână.</p><div class="fs-correction-bottom"><span role="status">'+(count===3?'✓ Document verificat':'Corectate <strong>'+count+'</strong> din 3. Apasă pe cuvintele roșii.')+'</span><button type="button" class="fs-text-button" data-reset>Resetează</button></div></div>';
+ panel.querySelectorAll('[data-fix]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.fix;openFix=openFix===i?null:i;renderCorrection();panel.querySelector('[data-fix="'+i+'"]')?.focus();}));
+ panel.querySelectorAll('[data-option]').forEach(b=>b.addEventListener('click',()=>{const [i,k]=b.dataset.option.split(':').map(Number);corrected[i]=fixes[i].options[k];openFix=fixes.findIndex((_,j)=>!corrected[j]);renderCorrection();panel.querySelector(openFix>=0?'[data-fix="'+openFix+'"]':'[data-reset]')?.focus();}));
+ panel.querySelector('[data-reset]').addEventListener('click',()=>{corrected={};openFix=0;renderCorrection();panel.querySelector('[data-fix="0"]')?.focus();});
+}
+function renderEditor(){
+ panel.innerHTML='<div class="fs-demo"><div class="fs-template-list" aria-label="Șabloane">'+Object.keys(templates).map((t,i)=>'<button type="button" data-template="'+i+'" aria-pressed="'+(t===selectedTemplate)+'">'+esc(t)+'</button>').join('')+'</div><div class="fs-editor"><div class="fs-editor-tools" role="group" aria-label="Formatare">'+[['bold','B','Aldin'],['italic','I','Cursiv'],['h1','H1','Titluri mari'],['list','☷','Listă'],['quote','❞','Citat']].map(([k,l,a])=>'<button type="button" data-format="'+k+'" aria-label="'+a+'" aria-pressed="'+Boolean(format[k])+'">'+l+'</button>').join('')+'</div><div class="fs-editor-content"></div></div></div>';
+ panel.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>{selectedTemplate=Object.keys(templates)[+b.dataset.template];panel.querySelectorAll('[data-template]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));updateEditor();}));
+ panel.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>{format[b.dataset.format]=!format[b.dataset.format];b.setAttribute('aria-pressed',String(format[b.dataset.format]));updateEditor();}));
+ updateEditor();
+}
+function updateEditor(){
+ const box=panel.querySelector('.fs-editor-content');box.className='fs-editor-content'+(format.italic?' is-italic':'')+(format.h1?' large-headings':'');
+ box.innerHTML=templates[selectedTemplate].map(([t,s])=>t==='h'?'<h3>'+esc(s)+'</h3>':t==='li'?'<p class="fs-list-line"><span>'+(format.list?'•':'–')+'</span>'+esc(s)+'</p>':t==='b'?'<p class="'+(format.bold?'is-bold ':'')+(format.quote?'is-quote':'')+'">'+esc(s)+'</p>':'<p>'+esc(s)+'</p>').join('');
+}
+function xmlEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+function crc32(bytes){let crc=0xffffffff;for(const byte of bytes){crc^=byte;for(let b=0;b<8;b++)crc=(crc>>>1)^(crc&1?0xedb88320:0)}return(crc^0xffffffff)>>>0}
+function zipStored(files){const chunks=[],central=[];let offset=0,centralSize=0;const enc=new TextEncoder();for(const[name,content]of Object.entries(files)){const n=enc.encode(name),data=enc.encode(content),crc=crc32(data),header=new Uint8Array(30+n.length),v=new DataView(header.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);header.set(n,30);chunks.push(header,data);const c=new Uint8Array(46+n.length),d=new DataView(c.buffer);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint32(16,crc,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,n.length,true);d.setUint32(42,offset,true);c.set(n,46);central.push(c);centralSize+=c.length;offset+=header.length+data.length}const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function createDocx(data){const para=(s,bold=false)=>'<w:p><w:r><w:rPr>'+(bold?'<w:b/>':'')+'<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'+xmlEscape(s)+'</w:t></w:r></w:p>',body=para(data.title,true)+para(siteText('Exemplu fictiv NeverType — fără date de pacient'))+data.sections.map(([h,b])=>(h?para(h,true):'')+para(b)).join('');return zipStored({'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>'})}
+
+const exportData=()=>({title:'Fișă de consultație',sections:[['Anamneză',dictation],['Semnătura','Prof. dr. Ioana Mirescu · Reumatologie']]});
+function renderExport(){
+ panel.innerHTML='<div class="fs-demo"><div class="fs-export-stack"><div class="fs-export-sheet"><div class="fs-export-sheet-heading"><strong>Fișă de consultație</strong><span>Verificat</span></div>'+[92,100,76,0,60,88,70].map(w=>w?'<i style="width:'+w+'%"></i>':'<br>').join('')+'<p>Prof. dr. Ioana Mirescu · Reumatologie</p></div></div><div class="fs-export-targets">'+[['pdf','PDF','Gata de printat'],['docx','Word','DOCX editabil'],['his','Simulează HIS','Fișa pacientului']].map(([k,l,s])=>'<button type="button" data-export="'+k+'"><span class="fs-export-icon" aria-hidden="true">↗</span><strong>'+l+'</strong><small>'+s+'</small></button>').join('')+'</div><p class="fs-export-status" role="status">Exemplu fictiv. Transferul HIS este doar o simulare.</p></div>';
+ panel.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>runExport(b)));
+}
+function runExport(button){
+ const k=button.dataset.export,status=panel.querySelector('.fs-export-status'),data=exportData();
+ try{
+ if(k==='docx'){const url=URL.createObjectURL(createDocx(data)),a=document.createElement('a');a.href=url;a.download='nevertype-exemplu.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Documentul DOCX a fost pregătit pentru descărcare.';}
+ if(k==='pdf'){const win=window.open('','_blank');if(!win){status.textContent='Permite deschiderea ferestrei pentru salvare PDF.';return;}win.document.write('<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>NeverType — document exemplu</title><style>body{font:16px Arial;line-height:1.7;max-width:700px;margin:40px auto;padding:24px;color:#08152b}h1{font-size:28px}h2{font-size:20px}@media print{aside{display:none}@page{size:A4;margin:25mm}}</style></head><body><aside><button onclick="window.print()">Tipărește / Salvează PDF</button><p>Exemplu fictiv · Fără date de pacient</p></aside><h1>'+esc(data.title)+'</h1>'+data.sections.map(([h,p])=>'<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p>').join('')+'</body></html>');win.document.close();status.textContent='Documentul este deschis. Folosește „Salvează ca PDF” în fereastra de tipărire.';}
+ if(k==='his'){button.disabled=true;button.querySelector('small').textContent='Se simulează…';status.textContent='Simulare de transfer către fișa pacientului…';exportTimers.push(setTimeout(()=>{if(!button.isConnected)return;button.disabled=false;button.classList.add('is-done');button.querySelector('small').textContent='Simulare finalizată';status.textContent='Simulare finalizată. Nu au fost trimise date unui sistem extern.';},1300));return;}
+ button.classList.add('is-done');button.querySelector('small').textContent=k==='pdf'?'Document deschis':'Fișier pregătit';
+ }catch{status.textContent='Operațiunea nu a reușit. Încearcă din nou.';}
+}
+function followHash(){
+ const aliases={'#dictare':0,'#demo':0,'#functionalitati':0,'#features':0,'#revizuire':2,'#export':4};
+ if(Object.hasOwn(aliases,location.hash)){select(aliases[location.hash],true);requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));}
+}
+window.addEventListener('hashchange',followHash);select(0,false);followHash();
+})();
