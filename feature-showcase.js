@@ -139,15 +139,98 @@ function renderCorrection(){
  panel.querySelectorAll('[data-option]').forEach(b=>b.addEventListener('click',()=>{const [i,k]=b.dataset.option.split(':').map(Number);corrected[i]=fixes[i].options[k];openFix=fixes.findIndex((_,j)=>!corrected[j]);renderCorrection();panel.querySelector(openFix>=0?'[data-fix="'+openFix+'"]':'[data-reset]')?.focus();}));
  panel.querySelector('[data-reset]').addEventListener('click',()=>{corrected={};openFix=0;renderCorrection();panel.querySelector('[data-fix="0"]')?.focus();});
 }
+const toolGroups=[
+ [
+  ['h1','Titlu 1','M3 5v14M12 5v14M3 12h9M16 12h3v7m-3 0h6'],
+  ['h2','Titlu 2','M2 5v14M11 5v14M2 12h9M15 11h4a2 2 0 0 1 0 4h-2a2 2 0 0 0-2 2v2h6']
+ ],
+ [
+  ['bold','Aldin','M6 4h8a4 4 0 0 1 0 8H6zm0 8h9a4 4 0 0 1 0 8H6z'],
+  ['italic','Cursiv','M10 4h10M4 20h10M15 4 9 20'],
+  ['underline','Subliniere','M6 3v6a6 6 0 0 0 12 0V3M4 21h16'],
+  ['strike','Tăiere cu o linie','M19 5C16 2 6 2 6 7q0 3 6 5M3 12h18M18 16c0 6-10 6-14 3'],
+  ['code','Cod','M8 8l-4 4 4 4m8-8 4 4-4 4']
+ ],
+ [
+  ['list','Listă cu marcatori','M4 5h.8M4 12h.8M4 19h.8M9 5h12M9 12h12M9 19h12'],
+  ['number','Listă numerotată','M3 2h1v4M2 10q4-2 3 0l-3 3h4M2 17h3l-2 2q5 1-1 3M10 4h11M10 12h11M10 20h11'],
+  ['mention','Menționează medicul','M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8']
+ ],
+ [
+  ['link','Link către începutul fișei','M10 13a5 5 0 0 1 0-7l2-2a5 5 0 0 1 8 6M14 11a5 5 0 0 1 0 7l-2 2a5 5 0 0 1-8-6'],
+  ['rule','Linie de separare','M5 12h14']
+ ],
+ [
+  ['check','Confirmă modificarea','M5 12l5 5L19 5'],
+  ['edit','Editează ultimul paragraf','M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-5M9 15l1-4 8-8a2 2 0 0 1 3 3l-8 8z'],
+  ['share','Copiază textul fișei','M12 15V3m-6 6 6-6 6 6M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5']
+ ]
+];
+const edits=new Map();
 function renderEditor(){
- panel.innerHTML='<div class="fs-demo"><div class="fs-template-list" aria-label="Șabloane">'+Object.keys(templates).map((t,i)=>'<button type="button" data-template="'+i+'" aria-pressed="'+(t===selectedTemplate)+'">'+esc(t)+'</button>').join('')+'</div><div class="fs-editor"><div class="fs-editor-tools" role="group" aria-label="Formatare">'+[['bold','B','Aldin'],['italic','I','Cursiv'],['h1','H1','Titluri mari'],['list','☷','Listă'],['quote','❞','Citat']].map(([k,l,a])=>'<button type="button" data-format="'+k+'" aria-label="'+a+'" aria-pressed="'+Boolean(format[k])+'">'+l+'</button>').join('')+'</div><div class="fs-editor-content"></div></div></div>';
- panel.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>{selectedTemplate=Object.keys(templates)[+b.dataset.template];panel.querySelectorAll('[data-template]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));updateEditor();}));
- panel.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>{format[b.dataset.format]=!format[b.dataset.format];b.setAttribute('aria-pressed',String(format[b.dataset.format]));updateEditor();}));
+ format.edit=false;
+ const toolbar=toolGroups.map(group=>'<div class="fs-tool-group">'+group.map(([key,label,path])=>
+  '<button type="button" data-format="'+key+'" title="'+label+'" aria-label="'+label+'" '+(key==='check'?'disabled':key==='share'?'':'aria-pressed="'+Boolean(format[key])+'"')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(key==='bold'?3.4:2.25)+'"><path d="'+path+'"/></svg></button>'
+ ).join('')+'</div>').join('');
+ panel.innerHTML='<div class="fs-demo"><div class="fs-template-list" aria-label="Șabloane">'+Object.keys(templates).map((t,i)=>'<button type="button" data-template="'+i+'" aria-pressed="'+(t===selectedTemplate)+'">'+esc(t)+'</button>').join('')+'</div><div class="fs-editor"><div class="fs-editor-tools" role="group" aria-label="Formatare">'+toolbar+'</div><div class="fs-editor-content"></div></div></div>';
+ panel.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>{saveEdit();selectedTemplate=Object.keys(templates)[+b.dataset.template];panel.querySelectorAll('[data-template]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));updateEditor();}));
+
+ const box=panel.querySelector('.fs-editor-content');
+ const buttons=[...panel.querySelectorAll('[data-format]')];
+ const check=buttons.find(b=>b.dataset.format==='check');
+ const status=document.createElement('span');
+ status.setAttribute('role','status');status.className='fs-copy-status';
+ panel.querySelector('.fs-template-list').append(status);
+ function saveEdit(){
+  const field=box.querySelector('input');
+  if(field)edits.set(selectedTemplate,field.value);
+  format.edit=false;
+ }
+ function updateEditor(){
+  for(const b of buttons)if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',String(!!format[b.dataset.format]));
+  check.disabled=!format.edit;
+  status.textContent='';
+  const field=box.querySelector('input');
+  if(field)edits.set(selectedTemplate,field.value);
+  let num=0;
+  box.className='fs-editor-content'+(format.italic?' is-italic':'')+(format.h1?' large-headings':format.h2?' medium-headings':'');
+  box.innerHTML=templates[selectedTemplate].map(([t,s],i)=>{
+   if(t==='h')return '<h3'+(i===0?' id="fs-note-start" tabindex="-1"':'')+'>'+esc(s)+'</h3>';
+   if(t==='li')return '<p class="fs-list-line"><span>'+(format.list?'•':format.number?++num+'.':'–')+'</span>'+esc(s)+'</p>';
+   if(t!=='b')return '<p>'+esc(s)+'</p>';
+   let line=esc(edits.get(selectedTemplate)??s);
+   if(format.edit)line='<input aria-label="Ultimul paragraf" maxlength="120" value="'+line+'">';
+   else {
+    if(format.underline)line='<u>'+line+'</u>';
+    if(format.strike)line='<s>'+line+'</s>';
+    if(format.code)line='<code>'+line+'</code>';
+    if(format.link)line='<a href="#fs-note-start">'+line+'</a>';
+   }
+   return (format.rule?'<hr>':'')+'<p class="'+(format.bold?'is-bold':'')+'">'+line+(format.mention?' <span class="fs-mention">@medic</span>':'')+'</p>';
+  }).join('');
+ }
+ buttons.forEach(b=>b.onclick=async()=>{
+  const key=b.dataset.format;
+  if(key==='share'){
+   if(format.edit){saveEdit();updateEditor();}
+   try{await navigator.clipboard.writeText(box.innerText);status.textContent='Text copiat';}
+   catch{status.textContent='Copiere indisponibilă';}
+   return;
+  }
+  if(key==='check'||(key==='edit'&&format.edit))saveEdit();
+  else{
+   const other={h1:'h2',h2:'h1',list:'number',number:'list'}[key];
+   if(other)format[other]=false;
+   format[key]=!format[key];
+  }
+  updateEditor();
+  if(key==='edit'&&format.edit)box.querySelector('input').focus();
+  if(key==='check')buttons.find(x=>x.dataset.format==='edit').focus();
+ });
+ box.onkeydown=e=>{
+  if(e.target.tagName==='INPUT'&&e.key==='Enter'){e.preventDefault();check.click();}
+ };
  updateEditor();
-}
-function updateEditor(){
- const box=panel.querySelector('.fs-editor-content');box.className='fs-editor-content'+(format.italic?' is-italic':'')+(format.h1?' large-headings':'');
- box.innerHTML=templates[selectedTemplate].map(([t,s])=>t==='h'?'<h3>'+esc(s)+'</h3>':t==='li'?'<p class="fs-list-line"><span>'+(format.list?'•':'–')+'</span>'+esc(s)+'</p>':t==='b'?'<p class="'+(format.bold?'is-bold ':'')+(format.quote?'is-quote':'')+'">'+esc(s)+'</p>':'<p>'+esc(s)+'</p>').join('');
 }
 function xmlEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
 function crc32(bytes){let crc=0xffffffff;for(const byte of bytes){crc^=byte;for(let b=0;b<8;b++)crc=(crc>>>1)^(crc&1?0xedb88320:0)}return(crc^0xffffffff)>>>0}
