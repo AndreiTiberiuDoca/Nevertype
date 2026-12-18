@@ -12,7 +12,7 @@ const templates={
  "Control cardiologic":[["h","Motivul prezentării"],["p","Control periodic, HTA esențială grad II."],["h","Parametri"],["li","TA 135/85 mmHg"],["li","AV 72 bpm, ritm sinusal"],["h","Recomandări"],["b","Continuă bisoprolol 2,5 mg/zi"]],
  "Scrisoare medicală":[["h","Către medicul de familie"],["p","Vă trimitem pacientul evaluat în data de 12.03.2026."],["h","Concluzii"],["li","Investigații paraclinice în limite normale"],["li","Reevaluare peste 6 luni"],["h","Semnătura"],["b","Prof. dr. Ioana Mirescu"]]
 };
-let typed=0,threshold=95,corrected={},openFix=0,selectedTemplate=Object.keys(templates)[0],format={bold:true};
+let stopped=false,typed=0,threshold=95,corrected={},openFix=0,selectedTemplate=Object.keys(templates)[0],format={bold:true};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function stopTimers(){clearTimeout(autoTimer);autoTimer=null;clearInterval(demoTimer);demoTimer=null;exportTimers.forEach(clearTimeout);exportTimers=[];}
 function updateAuto(){
@@ -21,7 +21,7 @@ function updateAuto(){
  section.classList.toggle('fs-running',running);section.classList.toggle('fs-auto',autoplay);
  if(running){const progress=tabs[active].querySelector('.fs-progress span');progress.getAnimations().forEach(a=>a.currentTime=0);}
  if(running)autoTimer=setTimeout(()=>select((active+1)%features.length,false),8000);
- const transcribe=active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
+ const transcribe=!stopped&&active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
  clearInterval(demoTimer);demoTimer=null;if(transcribe)demoTimer=setInterval(()=>{typed=Math.min(typed+1,dictation.length);updateTranscript();if(typed===dictation.length){clearInterval(demoTimer);demoTimer=null;}},32);
 }
 // Measure the natural text even when its surrounding slot is collapsed.
@@ -78,15 +78,27 @@ function render(){
  if(active===0)renderTranscribe();if(active===1)renderConfidence();if(active===2)renderCorrection();if(active===3)renderEditor();if(active===4)renderExport();
 }
 function renderTranscribe(){
+ stopped=false;
  const levels=[54,36,76,76,42,42,94,58,100,42,65,100,53,88,30,100,42,65,100,42,59,94,58,100,35,71,94,88,30,88,47,65,47,100,65,100,100,42,94,59,59,100];
  const bars=levels.map((h,i)=>'<i style="--h:'+h+'%;--d:-'+i*97+'ms;--speed:'+(420+i%6*95)+'ms"></i>').join('');
- panel.innerHTML='<div class="fs-demo fs-transcribe"><div class="fs-recorder"><span class="fs-record-dot" aria-hidden="true"></span><span class="fs-wave" aria-hidden="true">'+bars+'</span><span class="fs-timer">00:00</span></div><div class="fs-overline">Anamneză</div><p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p><div class="fs-demo-bottom"><span class="fs-pill">Terminologie medicală RO</span><button type="button" class="fs-text-button" data-replay>Reia transcrierea</button></div></div>';
- panel.querySelector('[data-replay]').addEventListener('click',()=>{typed=reduced.matches?dictation.length:0;updateTranscript();updateAuto();});updateTranscript();
+ panel.innerHTML='<div class="fs-demo fs-transcribe"><div class="fs-recorder"><button type="button" class="fs-record-toggle" aria-label="Oprește transcrierea"></button><span class="fs-wave" aria-hidden="true">'+bars+'</span><span class="fs-timer">00:00</span></div><div class="fs-overline">Anamneză</div><p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p><div class="fs-demo-bottom"><span class="fs-pill">Terminologie medicală RO</span><button type="button" class="fs-text-button" data-replay>Reia transcrierea</button></div></div>';
+ function restart(){stopped=false;typed=reduced.matches?dictation.length:0;updateTranscript();updateAuto();}
+ panel.querySelector('[data-replay]').onclick=restart;
+ panel.querySelector('.fs-record-toggle').onclick=()=>{
+  if(typed===dictation.length)return restart();
+  stopped=!stopped;updateTranscript();updateAuto();
+ };
+ updateTranscript();
 }
 function updateTranscript(){
  const node=panel.querySelector('.fs-typed');if(!node)return;node.textContent=dictation.slice(0,typed);
  panel.querySelector('.fs-timer').textContent='00:'+String(Math.floor(typed*.032)).padStart(2,'0');
- panel.querySelector('.fs-transcribe').classList.toggle('is-complete',typed>=dictation.length);
+ const demo=panel.querySelector('.fs-transcribe'),done=typed>=dictation.length;
+ if(typed===0||done||stopped||demo.classList.contains('is-complete')){
+  demo.classList.toggle('is-complete',stopped||done);
+  demo.querySelector('.fs-record-toggle').setAttribute('aria-label',done?'Pornește din nou transcrierea':stopped?'Continuă transcrierea':'Oprește transcrierea');
+  windowTitle.textContent=done?'Transcriere finalizată':stopped?'Transcriere oprită':features[0][4];
+ }
 }
 function renderConfidence(){
  const avg=Math.round(scores.reduce((a,x)=>a+x[1],0)/scores.length);
