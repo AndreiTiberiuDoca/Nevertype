@@ -1,0 +1,13 @@
+/* The transparent wordmark canvas has more space above the lettering. */
+.logo img.brand-wordmark {
+  display:block;
+  width:147px;
+  height:auto;
+  transform:translateY(-9.52%);
+}
+@media (max-width: 800px) {
+  .home-header .logo img.brand-wordmark,
+  .site-header:not(.demo-header) .logo img.brand-wordmark {
+    width:clamp(104px,33vw,138px);
+  }
+}
