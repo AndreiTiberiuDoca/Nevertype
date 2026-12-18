@@ -3,7 +3,7 @@ const section=document.querySelector('.feature-showcase');if(!section)return;
 const features=[["transcribe","microphone","Transcriere în timp real","Medicul vorbește natural, iar textul apare în fișă, cu terminologie medicală în limba română.","Înregistrare activă"],["confidence","chart-bar","Scor de încredere per cuvânt","Cuvintele incerte sunt evidențiate, pentru a putea fi verificate în context.","Analiză transcriere"],["correct","cursor-arrow-rays","Corecție cu un click","Apasă pe cuvântul marcat și alege sugestia potrivită pentru document.","Revizuire document"],["editor","squares-2x2","Editor și șabloane","Șabloanele clinicii tale, cu titluri, liste și formatare adaptată documentelor voastre.","Editor · Șablon"],["export","arrow-up-tray","Export și integrare","PDF pentru print, Word pentru editare și o simulare a transferului în sistemul clinicii.","Export document"]];
 const tabs=[...section.querySelectorAll('.fs-tab')],panel=section.querySelector('.fs-panel'),windowTitle=section.querySelector('#fs-window-title');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width: 64rem), (hover: none) and (pointer: coarse)');
-let stopped=false,active=0,autoplay=!reduced.matches,hovered=false,visible=false,autoTimer=null,demoTimer=null,exportTimers=[];
+let active=0,autoplay=!reduced.matches,hovered=false,visible=false,autoTimer=null,demoTimer=null,exportTimers=[];
 const dictation="Pacienta în vârstă de 58 de ani se prezintă pentru dureri articulare la nivelul genunchilor, accentuate dimineața, cu redoare matinală de aproximativ 30 de minute. Se recomandă radiografie bilaterală și reevaluare peste două săptămâni.";
 const scores=[["Pacientul",98],["acuză",91],["dispnee",72],["de",99],["efort",96],["și",99],["palpitații",64],["intermitente.",88],["TA",97],["145/90",81],["mmHg,",93],["AV",95],["92",58],["bpm.",90],["Se",99],["inițiază",77],["bisoprolol",41],["2,5",69],["mg.",94]];
 const fixes=[{wrong:"jenunchilor",options:["genunchilor","genunchiului","genunchi"]},{wrong:"redoare matinara",options:["redoare matinală","durere matinală"]},{wrong:"metotrexad",options:["metotrexat","metamizol"]}];
@@ -21,7 +21,7 @@ function updateAuto(){
  section.classList.toggle('fs-running',running);section.classList.toggle('fs-auto',autoplay);
  if(running){const progress=tabs[active].querySelector('.fs-progress span');progress.getAnimations().forEach(a=>a.currentTime=0);}
  if(running)autoTimer=setTimeout(()=>select((active+1)%features.length,false),8000);
- const transcribe=!stopped&&active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
+ const transcribe=active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
  clearInterval(demoTimer);demoTimer=null;if(transcribe)demoTimer=setInterval(()=>{typed=Math.min(typed+1,dictation.length);updateTranscript();if(typed===dictation.length){clearInterval(demoTimer);demoTimer=null;}},32);
 }
 // Measure the natural text even when its surrounding slot is collapsed.
@@ -78,50 +78,15 @@ function render(){
  if(active===0)renderTranscribe();if(active===1)renderConfidence();if(active===2)renderCorrection();if(active===3)renderEditor();if(active===4)renderExport();
 }
 function renderTranscribe(){
- stopped=false;
  const levels=[54,36,76,76,42,42,94,58,100,42,65,100,53,88,30,100,42,65,100,42,59,94,58,100,35,71,94,88,30,88,47,65,47,100,65,100,100,42,94,59,59,100];
  const bars=levels.map((h,i)=>'<i style="--h:'+h+'%;--d:-'+i*97+'ms;--speed:'+(420+i%6*95)+'ms"></i>').join('');
- panel.innerHTML=`<div class="fs-demo fs-transcribe">
-  <div class="fs-recorder">
-   <img width="24" height="24" alt="" src="assets/nevertype-mark.svg">
-   <span class="fs-wave" aria-hidden="true">${bars}</span>
-   <span class="fs-timer">00:00</span>
-   <button type="button" class="fs-fold" aria-label="Restrânge bara" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 12l5-5 5 5"/></svg></button>
-   <button type="button" class="fs-stop" aria-label="Oprește transcrierea"></button>
-   <button type="button" class="fs-close" aria-label="Închide bara de transcriere"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M4 16L16 4"/></svg></button>
-  </div>
-  <div class="fs-overline">Anamneză</div>
-  <p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p>
-  <div class="fs-demo-bottom"><span class="fs-pill">Terminologie medicală RO</span><button type="button" class="fs-text-button" data-replay>Reia transcrierea</button></div>
- </div>`;
- const bar=panel.querySelector('.fs-recorder'), fold=bar.querySelector('.fs-fold'), replay=panel.querySelector('[data-replay]');
- function reset(){
-  stopped=false;typed=reduced.matches?dictation.length:0;bar.hidden=false;
-  updateTranscript();updateAuto();
- }
- fold.onclick=()=>{
-  const mini=bar.classList.toggle('is-mini');
-  fold.setAttribute('aria-expanded',String(!mini));
-  fold.setAttribute('aria-label',mini?'Extinde bara':'Restrânge bara');
- };
- bar.querySelector('.fs-stop').onclick=()=>{
-  if(typed===dictation.length)return reset();
-  stopped=!stopped;updateTranscript();updateAuto();
- };
- bar.querySelector('.fs-close').onclick=()=>{
-  stopped=true;bar.hidden=true;updateTranscript();updateAuto();replay.focus({preventScroll:true});
- };
- replay.onclick=reset;updateTranscript();
+ panel.innerHTML='<div class="fs-demo fs-transcribe"><div class="fs-recorder"><span class="fs-record-dot" aria-hidden="true"></span><span class="fs-wave" aria-hidden="true">'+bars+'</span><span class="fs-timer">00:00</span></div><div class="fs-overline">Anamneză</div><p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p><div class="fs-demo-bottom"><span class="fs-pill">Terminologie medicală RO</span><button type="button" class="fs-text-button" data-replay>Reia transcrierea</button></div></div>';
+ panel.querySelector('[data-replay]').addEventListener('click',()=>{typed=reduced.matches?dictation.length:0;updateTranscript();updateAuto();});updateTranscript();
 }
 function updateTranscript(){
  const node=panel.querySelector('.fs-typed');if(!node)return;node.textContent=dictation.slice(0,typed);
  panel.querySelector('.fs-timer').textContent='00:'+String(Math.floor(typed*.032)).padStart(2,'0');
- const done=typed>=dictation.length;
- if(typed<=1||done||stopped||panel.querySelector('.is-complete')){
-  panel.querySelector('.fs-transcribe').classList.toggle('is-complete',done||stopped);
-  panel.querySelector('.fs-stop').setAttribute('aria-label',done?'Reia transcrierea':stopped?'Continuă transcrierea':'Oprește transcrierea');
-  windowTitle.textContent=done?'Transcriere finalizată':stopped?'Transcriere oprită':features[0][4];
- }
+ panel.querySelector('.fs-transcribe').classList.toggle('is-complete',typed>=dictation.length);
 }
 function renderConfidence(){
  const avg=Math.round(scores.reduce((a,x)=>a+x[1],0)/scores.length);
