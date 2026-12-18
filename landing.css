@@ -46,3 +46,22 @@ footer{border-top:1px solid #ffffff25;padding:36px 0}footer nav{margin-left:auto
 }
 @media(min-width:1024px) and (max-width:1180px){.samples .live{width:85%}.samples .fix{left:12%}}
 @media(max-width:700px){.samples{min-height:265px}.painting{object-position:70% 50%}.live>div>small{font-size:10px}}
+
+/* Dictation preview */
+.samples .live{pointer-events:auto}
+.live>small{position:relative;padding-right:42px}
+.live>small:after,.live>small:before{content:"";position:absolute;bottom:7px;right:0;height:4px;width:35px;border-radius:4px;background:#d6e0ef}
+.live>small:after{width:11px;background:#06f;right:24px;transition:transform .28s}
+.live[data-step="1"]>small:after{transform:translateX(12px)}
+.live[data-step="2"]>small:after{transform:translateX(24px)}
+.live.saved>div>i{background:#10ad66;border:0;box-shadow:none;display:grid;place-items:center}
+.live.saved>div>i:before{content:'✓';color:white;font-weight:600}
+.live.saved>div small{color:#087241}
+.live.saved .wave i{opacity:.35;transform:scaleY(.5);animation:none}
+.samples:not(.playing) .wave i{animation-play-state:paused}
+.playing .live:not(.saved) p:after{content:'';border-right:2px solid #148bd7}
+.live p{min-height:4.4em}
+.fs-editor-tools button[aria-pressed=true],.fs-template-list button[aria-pressed=true]{background:#06f;color:white}
+@media(min-width:1024px){.samples .live{top:61%}.fs-demo{animation:fsFade .32s ease both}.fs-tab.is-active .fs-tab-description{animation:fsFade .28s ease both}}
+@media(max-width:700px){.live>small{padding-right:0}.live>small:after,.live>small:before{display:none}.samples .live p{min-height:6em}.samples .live{width:min(65%,255px)}}
+@media(prefers-reduced-motion:reduce){.fs-demo,.fs-tab.is-active .fs-tab-description{animation:none}.live>small:after{transition:none}}
