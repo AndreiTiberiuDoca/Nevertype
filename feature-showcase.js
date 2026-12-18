@@ -34,10 +34,12 @@ const descriptions=tabs.map(tab=>tab.querySelector('.fs-tab-description'));
 function sizeDescriptions(){
  const height=Math.ceil(Math.max(...descriptions.map(el=>el.getBoundingClientRect().height)));
  list.style.setProperty('--description-height',height+'px');
+ const base=tabs.reduce((sum,tab)=>sum+tab.querySelector('.fs-tab-heading').getBoundingClientRect().height+34,0);
+ list.style.setProperty('--tabs-height',(height+base+parseFloat(getComputedStyle(list).rowGap)*(tabs.length-1))+'px');
 }
 sizeDescriptions();
 const descriptionObserver=new ResizeObserver(sizeDescriptions);
-descriptions.forEach(el=>descriptionObserver.observe(el));
+[...descriptions,...list.querySelectorAll('.fs-tab-heading')].forEach(el=>descriptionObserver.observe(el));
 function select(i,manual=true,focus=false){
  descriptions.forEach((text,n)=>text.setAttribute('aria-hidden',String(n!==i)));
  panel.scrollTop=0;

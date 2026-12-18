@@ -167,3 +167,22 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
  .fs-tab.is-active .fs-tab-description{transition:opacity 230ms ease 75ms,transform 300ms cubic-bezier(.2,.7,.2,1) 45ms}
  .fs-icon,.fs-tab-heading strong{transition:background-color 260ms ease,color 260ms ease}
 }
+
+@media(min-width:64rem){
+ .fs-tabs{height:var(--tabs-height);gap:10px}
+ .fs-tabs .fs-tab{flex:0 0 auto;padding-block:16px}
+ .fs-tabs .fs-tab.is-active{flex-grow:100}
+ .fs-tabs .fs-description-slot{height:0;flex:1 1 0;min-height:0}
+ .fs-tab-heading{flex:none}
+ .fs-demo:has(.fs-export-stack){gap:14px}
+ .fs-export-sheet{padding:16px 20px}
+ .fs-export-sheet i{height:6px;margin:8px 0}
+ .fs-export-sheet p{margin-top:12px}
+ .fs-export-sheet-heading{margin-bottom:14px}
+ .fs-export-sheet br{display:none}
+ .fs-export-sheet i:nth-of-type(4){margin-top:22px}
+ .fs-export-targets button{padding:12px 6px}
+}
+@media(min-width:64rem) and (prefers-reduced-motion:no-preference){
+ .fs-tabs .fs-tab{transition:flex-grow .32s cubic-bezier(.4,0,.2,1),background .25s,border-color .25s,box-shadow .25s}
+}
