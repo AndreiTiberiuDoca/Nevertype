@@ -84,9 +84,3 @@ document.fonts.ready.then(scheduleSectionUpdate);
 trackNavigation(location.hash);
 scheduleSectionUpdate();
 
-function redirectContactLink() {
-  if (location.hash === '#contact') location.replace('demo.html#demo-form');
-}
-
-window.addEventListener('hashchange', redirectContactLink);
-redirectContactLink();

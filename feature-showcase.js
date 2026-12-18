@@ -23,6 +23,7 @@ function updateAuto(){
  autoButton.textContent=autoplay?'Oprește schimbarea automată':'Pornește schimbarea automată';
  autoButton.disabled=reduced.matches;
  if(reduced.matches)autoButton.textContent='Schimbare manuală';
+ if(running){const progress=tabs[active].querySelector('.fs-progress span');progress.getAnimations().forEach(a=>a.currentTime=0);}
  if(running)autoTimer=setTimeout(()=>select((active+1)%features.length,false),8000);
  const transcribe=active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
  clearInterval(demoTimer);demoTimer=null;if(transcribe)demoTimer=setInterval(()=>{typed=Math.min(typed+1,dictation.length);updateTranscript();if(typed===dictation.length){clearInterval(demoTimer);demoTimer=null;}},32);
@@ -32,7 +33,9 @@ function select(i,manual=true,focus=false){
  tabs.forEach((t,n)=>{t.classList.toggle('is-active',n===i);t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;});
  panel.setAttribute('aria-labelledby',tabs[i].id);windowTitle.textContent=features[i][4];
  typed=reduced.matches?dictation.length:0;corrected={};openFix=0;threshold=85;
- render();if(focus)tabs[i].focus({preventScroll:true});updateAuto();
+ render();
+ if(mobile.matches){const list=tabs[i].parentElement;list.scrollLeft+=tabs[i].getBoundingClientRect().left-list.getBoundingClientRect().left-4;}
+ if(focus)tabs[i].focus({preventScroll:true});updateAuto();
 }
 tabs.forEach((t,i)=>{
  t.addEventListener('click',()=>select(i));
@@ -45,7 +48,7 @@ windowEl.addEventListener('mouseenter',()=>{hovered=true;updateAuto();});windowE
 document.addEventListener('visibilitychange',updateAuto);
 reduced.addEventListener('change',()=>{autoplay=!reduced.matches;select(active,false);});
 function orient(){section.querySelector('.fs-tabs').setAttribute('aria-orientation',mobile.matches?'horizontal':'vertical');}mobile.addEventListener('change',orient);orient();
-if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;updateAuto();},{threshold:.15}).observe(section);else visible=true;
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].intersectionRatio>=.15;updateAuto();},{threshold:.15}).observe(section);else visible=true;
 function render(){
  panel.classList.remove('fs-fade');void panel.offsetWidth;panel.classList.add('fs-fade');
  if(active===0)renderTranscribe();if(active===1)renderConfidence();if(active===2)renderCorrection();if(active===3)renderEditor();if(active===4)renderExport();
@@ -56,7 +59,7 @@ function renderTranscribe(){
 }
 function updateTranscript(){
  const node=panel.querySelector('.fs-typed');if(!node)return;node.textContent=dictation.slice(0,typed);
- panel.querySelector('.fs-timer').textContent='00:'+String(Math.floor(typed/14)).padStart(2,'0');
+ panel.querySelector('.fs-timer').textContent='00:'+String(Math.floor(typed*.032)).padStart(2,'0');
  panel.querySelector('.fs-transcribe').classList.toggle('is-complete',typed>=dictation.length);
 }
 function renderConfidence(){
@@ -71,8 +74,14 @@ function fixWord(i){
  if(corrected[i])return '<span class="fs-fixed">'+esc(corrected[i])+'</span>';
  return '<span class="fs-fix"><button type="button" class="fs-error" data-fix="'+i+'" aria-expanded="'+(openFix===i)+'">'+esc(fixes[i].wrong)+'</button>'+(openFix===i?'<span class="fs-suggestions"><span>Sugestii AI · exemplu</span>'+fixes[i].options.map((o,k)=>'<button type="button" data-option="'+i+':'+k+'">'+esc(o)+'</button>').join('')+'</span>':'')+'</span>';
 }
+function fitPopup(){
+ const popup=panel.querySelector('.fs-suggestions');if(!popup)return;
+ popup.style.transform='none';const box=popup.getBoundingClientRect(),frame=panel.getBoundingClientRect();
+ popup.style.transform='translateX('+Math.max(frame.left+8-box.left,Math.min(0,frame.right-8-box.right))+'px)';
+}
+window.addEventListener('resize',fitPopup);
 function renderCorrection(){
- const count=Object.keys(corrected).length;
+ const count=Object.keys(corrected).length;requestAnimationFrame(fitPopup);
  panel.innerHTML='<div class="fs-demo"><div class="fs-overline">Motivul prezentării</div><p class="fs-correction">Dureri cronice la nivelul '+fixWord(0)+', cu '+fixWord(1)+' de aproximativ 30 de minute. Pacienta urmează tratament cu '+fixWord(2)+' 15 mg/săptămână.</p><div class="fs-correction-bottom"><span role="status">'+(count===3?'✓ Document verificat':'Corectate <strong>'+count+'</strong> din 3. Apasă pe cuvintele roșii.')+'</span><button type="button" class="fs-text-button" data-reset>Resetează</button></div></div>';
  panel.querySelectorAll('[data-fix]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.fix;openFix=openFix===i?null:i;renderCorrection();panel.querySelector('[data-fix="'+i+'"]')?.focus();}));
  panel.querySelectorAll('[data-option]').forEach(b=>b.addEventListener('click',()=>{const [i,k]=b.dataset.option.split(':').map(Number);corrected[i]=fixes[i].options[k];openFix=fixes.findIndex((_,j)=>!corrected[j]);renderCorrection();panel.querySelector(openFix>=0?'[data-fix="'+openFix+'"]':'[data-reset]')?.focus();}));
