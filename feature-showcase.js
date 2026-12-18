@@ -92,7 +92,9 @@ function renderTranscribe(){
 }
 function updateTranscript(){
  const node=panel.querySelector('.fs-typed');if(!node)return;node.textContent=dictation.slice(0,typed);
- panel.querySelector('.fs-timer').textContent='00:'+String(Math.floor(typed*.032)).padStart(2,'0');
+ const timer=panel.querySelector('.fs-timer');
+ const time='00:'+String(Math.floor(typed*.032)).padStart(2,'0');
+ if(timer.textContent!==time)timer.textContent=time;
  const demo=panel.querySelector('.fs-transcribe'),done=typed>=dictation.length;
  if(typed===0||done||stopped||demo.classList.contains('is-complete')){
   demo.classList.toggle('is-complete',stopped||done);
