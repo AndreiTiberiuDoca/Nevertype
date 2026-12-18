@@ -20,6 +20,32 @@ function show(n){
 buttons.forEach((b,i)=>b.onclick=()=>show(i<2?index+2*i-1:i-2));show(0);
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-toggle')&&q('#navigation').classList.contains('open'))setMenuOpen(false)});
 const gallery=q('.samples'),card=q('.live'),line=q('.live p'),status=q('.live>div>small'),specialty=q('.live>small');
+// Use a single animation frame per pointer update. CSS handles easing and the existing idle float.
+const hero=q('.intro');
+const wide=matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
+let frame=0,px=0,py=0;
+function moveCards(){
+ frame=0;
+ gallery.style.setProperty('--pointer-x',px);
+ gallery.style.setProperty('--pointer-y',py);
+}
+function centerCards(){
+ cancelAnimationFrame(frame);
+ px=py=0;
+ moveCards();
+}
+function pointerMove(e){
+ if(!wide.matches||motion.matches||e.pointerType!=='mouse')return;
+ const box=hero.getBoundingClientRect();
+ px=2*(e.clientX-box.left)/box.width-1;
+ py=2*(e.clientY-box.top)/box.height-1;
+ if(!frame)frame=requestAnimationFrame(moveCards);
+}
+hero.addEventListener('pointermove',pointerMove,{passive:true});
+hero.addEventListener('pointerleave',centerCards);
+window.addEventListener('blur',centerCards);
+wide.addEventListener('change',()=>{centerCards();resume()});
+motion.addEventListener('change',centerCards);
 const examples=[
  ['Cardiologie','TA 135/85 mmHg, AV 72 bpm, ritm sinusal.'],
  ['Reumatologie','Durere la nivelul genunchiului drept, accentuată la urcatul scărilor.'],
@@ -43,7 +69,7 @@ function tick(){
 }
 function resume(){
  clearTimeout(timer);
- const running=visible&&!motion.matches&&!document.hidden;
+ const running=wide.matches&&visible&&!motion.matches&&!document.hidden;
  gallery.classList.toggle('playing',running);
  if(motion.matches){position=examples[step][1].length;draw();}
  else if(running)tick();

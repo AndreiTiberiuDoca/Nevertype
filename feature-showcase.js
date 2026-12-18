@@ -2,7 +2,7 @@
 const section=document.querySelector('.feature-showcase');if(!section)return;
 const features=[["transcribe","microphone","Transcriere în timp real","Medicul vorbește natural, iar textul apare în fișă, cu terminologie medicală în limba română.","Înregistrare activă"],["confidence","chart-bar","Scor de încredere per cuvânt","Cuvintele incerte sunt evidențiate, pentru a putea fi verificate în context.","Analiză transcriere"],["correct","cursor-arrow-rays","Corecție cu un click","Apasă pe cuvântul marcat și alege sugestia potrivită pentru document.","Revizuire document"],["editor","squares-2x2","Editor și șabloane","Șabloanele clinicii tale, cu titluri, liste și formatare adaptată documentelor voastre.","Editor · Șablon"],["export","arrow-up-tray","Export și integrare","PDF pentru print, Word pentru editare și o simulare a transferului în sistemul clinicii.","Export document"]];
 const tabs=[...section.querySelectorAll('.fs-tab')],panel=section.querySelector('.fs-panel'),windowTitle=section.querySelector('#fs-window-title'),autoButton=section.querySelector('.fs-autoplay');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width: 63.9375rem)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width: 64rem), (hover: none) and (pointer: coarse)');
 let active=0,autoplay=!reduced.matches,hovered=false,visible=false,autoTimer=null,demoTimer=null,exportTimers=[];
 const dictation="Pacienta în vârstă de 58 de ani se prezintă pentru dureri articulare la nivelul genunchilor, accentuate dimineața, cu redoare matinală de aproximativ 30 de minute. Se recomandă radiografie bilaterală și reevaluare peste două săptămâni.";
 const scores=[["Pacientul",98],["acuză",91],["dispnee",72],["de",99],["efort",96],["și",99],["palpitații",64],["intermitente.",88],["TA",97],["145/90",81],["mmHg,",93],["AV",95],["92",58],["bpm.",90],["Se",99],["inițiază",77],["bisoprolol",41],["2,5",69],["mg.",94]];
@@ -17,7 +17,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function stopTimers(){clearTimeout(autoTimer);autoTimer=null;clearInterval(demoTimer);demoTimer=null;exportTimers.forEach(clearTimeout);exportTimers=[];}
 function updateAuto(){
  clearTimeout(autoTimer);autoTimer=null;
- const running=autoplay&&!hovered&&visible&&!document.hidden&&!reduced.matches;
+ const running=!mobile.matches&&autoplay&&!hovered&&visible&&!document.hidden&&!reduced.matches;
  section.classList.toggle('fs-running',running);section.classList.toggle('fs-auto',autoplay);
  autoButton.setAttribute('aria-pressed',String(!autoplay));
  autoButton.textContent=autoplay?'Oprește schimbarea automată':'Pornește schimbarea automată';
@@ -31,7 +31,22 @@ function updateAuto(){
 // Measure the natural text even when its surrounding slot is collapsed.
 const list=section.querySelector('.fs-tabs');
 const descriptions=tabs.map(tab=>tab.querySelector('.fs-tab-description'));
+const picker=section.querySelector('.fs-picker select');
+const choiceTitle=section.querySelector('#fs-choice-title');
+const choiceText=section.querySelector('#fs-choice-description');
+const choiceIcon=section.querySelector('.fs-picker .fs-icon');
+features.forEach((f,i)=>picker.add(new Option(f[2],String(i))));
+picker.addEventListener('change',()=>select(picker.selectedIndex));
+function syncPicker(){
+ picker.selectedIndex=active;
+ choiceTitle.textContent=features[active][2];
+ choiceText.textContent=descriptions[active].textContent;
+ choiceIcon.replaceChildren(tabs[active].querySelector('svg').cloneNode(true));
+ panel.setAttribute('aria-labelledby',mobile.matches?choiceTitle.id:tabs[active].id);
+ panel.setAttribute('role',mobile.matches?'region':'tabpanel');
+}
 function sizeDescriptions(){
+ if(mobile.matches)return;
  const height=Math.ceil(Math.max(...descriptions.map(el=>el.getBoundingClientRect().height)));
  list.style.setProperty('--description-height',height+'px');
  const base=tabs.reduce((sum,tab)=>sum+tab.querySelector('.fs-tab-heading').getBoundingClientRect().height+34,0);
@@ -45,10 +60,10 @@ function select(i,manual=true,focus=false){
  panel.scrollTop=0;
  if(manual)autoplay=false;stopTimers();active=i;
  tabs.forEach((t,n)=>{t.classList.toggle('is-active',n===i);t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;});
- panel.setAttribute('aria-labelledby',tabs[i].id);windowTitle.textContent=features[i][4];
+ syncPicker();windowTitle.textContent=features[i][4];
  typed=reduced.matches?dictation.length:0;corrected={};openFix=0;threshold=95;
  render();
- if(mobile.matches){list.scrollBy({left:tabs[i].getBoundingClientRect().left-list.getBoundingClientRect().left-4,behavior:reduced.matches?"instant":"smooth"});}
+
  if(focus)tabs[i].focus({preventScroll:true});updateAuto();
 }
 tabs.forEach((t,i)=>{
@@ -61,7 +76,7 @@ const windowEl=section.querySelector('.fs-window');
 windowEl.addEventListener('mouseenter',()=>{hovered=true;updateAuto();});windowEl.addEventListener('mouseleave',()=>{hovered=false;updateAuto();});
 document.addEventListener('visibilitychange',updateAuto);
 reduced.addEventListener('change',()=>{autoplay=!reduced.matches;select(active,false);});
-function orient(){section.querySelector('.fs-tabs').setAttribute('aria-orientation',mobile.matches?'horizontal':'vertical');}mobile.addEventListener('change',orient);orient();
+mobile.addEventListener('change',()=>{hovered=false;syncPicker();sizeDescriptions();updateAuto();});
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].intersectionRatio>=.15;updateAuto();},{threshold:.15}).observe(section);else visible=true;
 function render(){
  panel.classList.remove('fs-fade');void panel.offsetWidth;panel.classList.add('fs-fade');
