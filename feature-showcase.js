@@ -12,7 +12,7 @@ const templates={
  "Control cardiologic":[["h","Motivul prezentării"],["p","Control periodic, HTA esențială grad II."],["h","Parametri"],["li","TA 135/85 mmHg"],["li","AV 72 bpm, ritm sinusal"],["h","Recomandări"],["b","Continuă bisoprolol 2,5 mg/zi"]],
  "Scrisoare medicală":[["h","Către medicul de familie"],["p","Vă trimitem pacientul evaluat în data de 12.03.2026."],["h","Concluzii"],["li","Investigații paraclinice în limite normale"],["li","Reevaluare peste 6 luni"],["h","Semnătura"],["b","Prof. dr. Ioana Mirescu"]]
 };
-let typed=0,threshold=85,corrected={},openFix=0,selectedTemplate=Object.keys(templates)[0],format={bold:true};
+let typed=0,threshold=95,corrected={},openFix=0,selectedTemplate=Object.keys(templates)[0],format={bold:true};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function stopTimers(){clearTimeout(autoTimer);autoTimer=null;clearInterval(demoTimer);demoTimer=null;exportTimers.forEach(clearTimeout);exportTimers=[];}
 function updateAuto(){
@@ -32,7 +32,7 @@ function select(i,manual=true,focus=false){
  if(manual)autoplay=false;stopTimers();active=i;
  tabs.forEach((t,n)=>{t.classList.toggle('is-active',n===i);t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;});
  panel.setAttribute('aria-labelledby',tabs[i].id);windowTitle.textContent=features[i][4];
- typed=reduced.matches?dictation.length:0;corrected={};openFix=0;threshold=85;
+ typed=reduced.matches?dictation.length:0;corrected={};openFix=0;threshold=95;
  render();
  if(mobile.matches){const list=tabs[i].parentElement;list.scrollLeft+=tabs[i].getBoundingClientRect().left-list.getBoundingClientRect().left-4;}
  if(focus)tabs[i].focus({preventScroll:true});updateAuto();
@@ -64,15 +64,27 @@ function updateTranscript(){
 }
 function renderConfidence(){
  const avg=Math.round(scores.reduce((a,x)=>a+x[1],0)/scores.length);
- panel.innerHTML='<div class="fs-demo"><div class="fs-score-summary"><div><small>Scor mediu</small><strong>'+avg+'%</strong></div><div><small>De verificat</small><strong class="fs-flag-count"></strong></div><div><small>Cuvinte</small><strong>'+scores.length+'</strong></div></div><p class="fs-scored">'+scores.map(([w,s])=>'<button type="button" class="fs-word" data-score="'+s+'" title="'+s+'% încredere" aria-label="'+esc(w)+', '+s+'% încredere">'+esc(w)+'<span class="fs-tooltip" aria-hidden="true">'+s+'% încredere</span></button>').join(' ')+'</p><div class="fs-threshold"><label for="fs-threshold">Prag de evidențiere <output id="fs-threshold-value">85%</output></label><input id="fs-threshold" type="range" min="40" max="99" value="85"><p>Modifică pragul. Apasă sau treci peste un cuvânt pentru a vedea scorul.</p></div></div>';
+ panel.innerHTML='<div class="fs-demo"><div class="fs-score-summary"><div><small>Precizie medie</small><strong>'+avg+'%</strong></div><div><small>De verificat</small><strong class="fs-flag-count"></strong></div><div><small>Cuvinte</small><strong>'+scores.length+'</strong></div></div><p class="fs-scored">'+scores.map(([w,s])=>'<button type="button" class="fs-word" data-score="'+s+'" aria-label="'+esc(w)+', '+s+'% încredere">'+esc(w)+'<span class="fs-tooltip" aria-hidden="true">'+s+'% încredere</span></button>').join(' ')+'</p><div class="fs-threshold"><label for="fs-threshold">Prag de evidențiere <output id="fs-threshold-value">95%</output></label><input id="fs-threshold" type="range" min="40" max="99" value="95"><p>Modifică pragul. Apasă sau treci peste un cuvânt pentru a vedea scorul.</p></div></div>';
  panel.querySelector('#fs-threshold').addEventListener('input',e=>{threshold=+e.target.value;applyThreshold();});
- panel.querySelectorAll('.fs-word').forEach(w=>w.addEventListener('click',()=>{panel.querySelectorAll('.fs-word').forEach(x=>{if(x!==w)x.classList.remove('show-score');});w.classList.toggle('show-score');}));
+ const words=panel.querySelectorAll('.fs-word');
+ function reveal(w){
+  words.forEach(other=>other.classList.toggle('show-score',other===w));
+  const tip=w.querySelector('.fs-tooltip');
+  tip.style.marginLeft='0px';
+  const box=tip.getBoundingClientRect(),frame=panel.getBoundingClientRect();
+  tip.style.marginLeft=Math.max(frame.left+6-box.left,Math.min(0,frame.right-6-box.right))+'px';
+ }
+ words.forEach(w=>{
+  for(const event of ['pointerenter','focus','click'])w.addEventListener(event,()=>reveal(w));
+  for(const event of ['pointerleave','blur'])w.addEventListener(event,()=>w.classList.remove('show-score'));
+  w.addEventListener('keydown',e=>{if(e.key==='Escape')w.classList.remove('show-score')});
+ });
  applyThreshold();
 }
-function applyThreshold(){panel.querySelector('.fs-flag-count').textContent=scores.filter(x=>x[1]<threshold).length;panel.querySelector('#fs-threshold-value').textContent=threshold+'%';panel.querySelectorAll('.fs-word').forEach(w=>{const s=+w.dataset.score;w.classList.toggle('is-flagged',s<threshold);w.style.setProperty('--tone',s>=85?'#209547':s>=65?'#b66b00':'#d52929');});}
+function applyThreshold(){panel.querySelector('.show-score')?.classList.remove('show-score');panel.querySelector('.fs-flag-count').textContent=scores.filter(x=>x[1]<threshold).length;panel.querySelector('#fs-threshold-value').textContent=threshold+'%';panel.querySelectorAll('.fs-word').forEach(w=>{const s=+w.dataset.score;w.classList.toggle('is-flagged',s<threshold);w.style.setProperty('--tone',s>=85?'#34c759':s>=65?'#ff9f0a':'#ff3b30');});}
 function fixWord(i){
  if(corrected[i])return '<span class="fs-fixed">'+esc(corrected[i])+'</span>';
- return '<span class="fs-fix"><button type="button" class="fs-error" data-fix="'+i+'" aria-expanded="'+(openFix===i)+'">'+esc(fixes[i].wrong)+'</button>'+(openFix===i?'<span class="fs-suggestions"><span>Sugestii AI · exemplu</span>'+fixes[i].options.map((o,k)=>'<button type="button" data-option="'+i+':'+k+'">'+esc(o)+'</button>').join('')+'</span>':'')+'</span>';
+ return '<span class="fs-fix"><button type="button" class="fs-error" data-fix="'+i+'" aria-expanded="'+(openFix===i)+'">'+esc(fixes[i].wrong)+'</button>'+(openFix===i?'<span class="fs-suggestions"><span>Sugestii AI</span>'+fixes[i].options.map((o,k)=>'<button type="button" data-option="'+i+':'+k+'">'+esc(o)+(k===0?'<small>94%</small>':'')+'</button>').join('')+'</span>':'')+'</span>';
 }
 function fitPopup(){
  const popup=panel.querySelector('.fs-suggestions');if(!popup)return;
