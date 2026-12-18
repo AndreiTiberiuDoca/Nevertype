@@ -230,6 +230,7 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
 .reviews .dot[aria-pressed=true]:after{background:var(--review-blue)}
 .review-head{flex-wrap:wrap}
 .people>.review-rating{display:grid;gap:3px}
+.review-rating svg{width:100px;height:20px;flex:none}
 .review-rating .score{display:flex;align-items:center;gap:10px;font-size:18px;color:#051939}
 .review-rating small{font-size:14px;line-height:1.45}
 .result:before{content:"";position:absolute;z-index:-1;right:-12%;top:6%;width:81%;aspect-ratio:1;background:white;mask:url(assets/nevertype-mark.svg) center/contain no-repeat;opacity:.075;pointer-events:none}
