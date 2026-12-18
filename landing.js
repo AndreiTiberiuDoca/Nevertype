@@ -13,6 +13,7 @@ function show(n){
   }
  }
  index=(n+items.length)%items.length;
+ q('.review-card').dataset.slide=index;
  ['blockquote','.doctor i','.doctor strong','.doctor small','.result strong','.result span'].forEach((s,i)=>q(s).textContent=items[index][i]);
  buttons.slice(2).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
 }
@@ -49,5 +50,38 @@ function resume(){
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume();}).observe(gallery);
 motion.addEventListener('change',resume);
+const metrics=q('.hero-metrics');
+const counters=[...metrics.querySelectorAll('.hero-metric>div')].map(node=>{
+ const original=node.firstChild.nodeValue;
+ const number=original.match(/^[\d,]+/)[0];
+ return {text:node.firstChild,original,target:Number(number.replace(',','.')),suffix:original.slice(number.length),precision:number.includes(',')?1:0};
+});
+function countUp(){
+ const start=performance.now()+Math.max(0,1050-performance.now());
+ function step(now){
+  const progress=motion.matches?1:Math.min(1,Math.max(0,(now-start)/1350));
+  for(const c of counters){
+   c.text.nodeValue=progress===1?c.original:(c.target*(1-(1-progress)**3)).toFixed(c.precision).replace('.',',')+c.suffix;
+  }
+  if(progress<1)requestAnimationFrame(step);
+ }
+ requestAnimationFrame(step);
+}
+if(!motion.matches){
+ const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const node=entry.target;
+   reveal.unobserve(node);
+   if(motion.matches)continue;
+   if(node===metrics){countUp();continue;}
+   if(node.getBoundingClientRect().top<0)continue;
+   node.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:480,delay:Number(node.dataset.delay),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+  }
+ },{threshold:.06});
+ reveal.observe(metrics);
+ const groups=['.enterprise-grid>div,.cd-panel','.enterprise-details article','.fs-heading','.fs-tabs,.fs-window','.review-head,.review-card','.contact-copy,.invite'];
+ for(const group of groups)document.querySelectorAll(group).forEach((el,i)=>{el.dataset.delay=i*90;reveal.observe(el)});
+}
 document.addEventListener('visibilitychange',resume);
 })();
