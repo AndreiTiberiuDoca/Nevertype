@@ -28,13 +28,25 @@ function updateAuto(){
  const transcribe=active===0&&visible&&!document.hidden&&!reduced.matches&&typed<dictation.length;
  clearInterval(demoTimer);demoTimer=null;if(transcribe)demoTimer=setInterval(()=>{typed=Math.min(typed+1,dictation.length);updateTranscript();if(typed===dictation.length){clearInterval(demoTimer);demoTimer=null;}},32);
 }
+// Measure the natural text even when its surrounding slot is collapsed.
+const list=section.querySelector('.fs-tabs');
+const descriptions=tabs.map(tab=>tab.querySelector('.fs-tab-description'));
+function sizeDescriptions(){
+ const height=Math.ceil(Math.max(...descriptions.map(el=>el.getBoundingClientRect().height)));
+ list.style.setProperty('--description-height',height+'px');
+}
+sizeDescriptions();
+const descriptionObserver=new ResizeObserver(sizeDescriptions);
+descriptions.forEach(el=>descriptionObserver.observe(el));
 function select(i,manual=true,focus=false){
+ descriptions.forEach((text,n)=>text.setAttribute('aria-hidden',String(n!==i)));
+ panel.scrollTop=0;
  if(manual)autoplay=false;stopTimers();active=i;
  tabs.forEach((t,n)=>{t.classList.toggle('is-active',n===i);t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;});
  panel.setAttribute('aria-labelledby',tabs[i].id);windowTitle.textContent=features[i][4];
  typed=reduced.matches?dictation.length:0;corrected={};openFix=0;threshold=95;
  render();
- if(mobile.matches){const list=tabs[i].parentElement;list.scrollLeft+=tabs[i].getBoundingClientRect().left-list.getBoundingClientRect().left-4;}
+ if(mobile.matches){list.scrollBy({left:tabs[i].getBoundingClientRect().left-list.getBoundingClientRect().left-4,behavior:reduced.matches?"instant":"smooth"});}
  if(focus)tabs[i].focus({preventScroll:true});updateAuto();
 }
 tabs.forEach((t,i)=>{
