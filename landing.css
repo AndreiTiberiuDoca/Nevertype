@@ -270,18 +270,13 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
 .fs-editor-tools button{display:grid;place-items:center;min-height:0;min-width:0;width:clamp(29px,5.75cqw,40px);aspect-ratio:1;padding:0;color:#686b74;border-radius:6px}
 .fs-editor-tools svg{width:53%;height:53%}
 .fs-editor-tools button:hover:not(:disabled){background:#f0f2f4;color:#101829}
-.fs-editor-tools button[aria-pressed=true],.fs-editor-tools button[aria-pressed=true]:hover{background:#e0e3e5;color:#00081c}
-.fs-editor-tools button:disabled{opacity:.48;cursor:default}
+.fs-editor-tools button[aria-pressed=true],.fs-editor-tools button[aria-pressed=true]:hover{background:#e9ebee;color:#192338}
 .fs-editor-tools button:focus-visible{outline:2px solid #074ace;outline-offset:-2px}
 .fs-editor-content{overflow-wrap:anywhere}
 .fs-editor-content.medium-headings h3{font-size:1.1rem}
-.fs-editor-content input{width:100%;font:inherit;border:1px solid #839abd;border-radius:5px;padding:4px}
-.fs-editor-content hr{border:0;border-top:1px solid #bac5d3}
-.fs-editor-content a,.fs-mention{color:#074ace}
-.fs-editor-content a{text-decoration:underline}
+.fs-mention{color:#074ace}
+
 .fs-editor-content code{background:#edf1f7;padding:2px 4px}
-.fs-copy-status{align-self:center;font-size:13px;color:#074ace}
-.fs-copy-status:empty{display:none}
 @container(max-width:550px){
  .fs-editor-tools button{width:clamp(32px,10.5cqw,42px)}
  .fs-tool-group{padding-inline:3px}
