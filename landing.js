@@ -111,3 +111,31 @@ if(!motion.matches){
 }
 document.addEventListener('visibilitychange',resume);
 })();
+;(()=>{
+ const faq=document.getElementById('faq');
+ if(!faq)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let pending=false,last=-1;
+ function paint(){
+  pending=false;
+  // Anchor to the top edge, so opening an answer cannot change the theme.
+  const top=faq.getBoundingClientRect().top;
+  const end=Math.min(100,innerHeight*.15);
+  const span=Math.min(460,innerHeight*.52);
+  const progress=Math.max(0,Math.min(1,1-(top-end)/span));
+  const shade=reduced.matches?(progress>=.56?100:0):Math.round(progress*100);
+  if(last===shade)return;
+  last=shade;
+  faq.style.setProperty('--shade',shade+'%');
+  faq.dataset.tone=shade<30?'day':shade<56?'dim':shade<76?'dusk':'night';
+ }
+ function schedule(){
+  if(!pending){pending=true;requestAnimationFrame(paint)}
+ }
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ addEventListener('pageshow',schedule);
+ reduced.addEventListener('change',schedule);
+ document.fonts.ready.then(schedule);
+ paint();
+})();
