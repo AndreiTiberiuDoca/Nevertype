@@ -288,10 +288,26 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
  .fs-editor-tools{padding:2px 3px}
 }
 
+@media(min-width:801px) and (max-width:900px){
+ .site-header nav{gap:12px;font-size:13px}
+ .site-header .nav-cta{padding-inline:14px}
+ .site-header .logo img.brand-wordmark{width:128px}
+}
+/* One right-edge glow spans the FAQ and contact backgrounds. */
+#contact{position:relative;isolation:isolate}
+#contact::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ right:0;top:0;transform:translateY(-50%);
+ width:clamp(200px,32vw,580px);height:clamp(420px,52vw,820px);
+ background:radial-gradient(ellipse 100% 50% at right center,#0866e54d,transparent);
+ opacity:0;
+}
+#faq[data-tone="night"] + #contact::before{opacity:1}
+.faq-layout{position:relative;z-index:1}
 /* FAQ and transition from testimonials into contact */
 #faq{--accent:#074ace;--copy:#39465c;--rule:#142a512b;--disc:#074ace12;color:#050c20;background:#fff}
 #faq[data-tone="night"]{--accent:#92cbff;--copy:#c5d2e7;--rule:#ffffff30;--disc:#ffffff10;color:white;background:#050d24}
-.faq-layout{display:grid;gap:32px;padding-block:var(--space);border-bottom:1px solid var(--rule)}
+.faq-layout{display:grid;gap:32px;padding-block:var(--space)}
 #faq-title span{color:var(--accent)}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list details:first-child{border-top:1px solid var(--rule)}
@@ -310,9 +326,11 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
  #faq-title span{display:block}
 }
 @media(prefers-reduced-motion:no-preference){
- #faq{--tone-fade:320ms cubic-bezier(.4,0,.2,1);transition:background-color var(--tone-fade),color var(--tone-fade)}
+ #faq,#contact::before{--tone-fade:320ms cubic-bezier(.4,0,.2,1)}
+ #contact::before{transition:opacity var(--tone-fade)}
+ #faq{transition:background-color var(--tone-fade),color var(--tone-fade)}
  #faq-title span,.faq-list summary,.faq-list p{transition:color var(--tone-fade)}
- .faq-layout,.faq-list details{transition:border-color var(--tone-fade)}
+ .faq-list details{transition:border-color var(--tone-fade)}
  .faq-list i{transition:background-color var(--tone-fade),color var(--tone-fade)}
  .faq-list i:after{transition:transform .22s}
  .faq-list details[open] p{animation:faq-in .24s ease-out}
