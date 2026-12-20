@@ -28,20 +28,28 @@ h2,.feature-showcase h2{font-size:clamp(32px,3.55vw,48px);letter-spacing:-.04em;
 
 .reviews{background:radial-gradient(circle at 0 25%,#ecf7ff,transparent 23%),white}.review-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:50px}.people i,.doctor i{background:linear-gradient(125deg,#0066ff,#54c1fa);border:2px solid white;font-weight:600}.people i+i{margin-left:-19px;background:#179fa8}.people i:last-child{background:#005fb0}.people small{color:#53617a}
 .review-card{display:grid;grid-template-columns:3fr 1fr;border-radius:26px;box-shadow:0 12px 45px #06183810;overflow:hidden;background:white}.quote{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}blockquote{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.025em;font-weight:500;line-height:1.48;min-height:4.5em}blockquote:before{content:'„';color:#198fe3}blockquote:after{content:'”';color:#198fe3}.doctor{margin-top:30px}.doctor i{width:56px;height:56px;flex:none}.controls{gap:6px}.controls button{height:44px;width:44px;border-radius:50%;border:1px solid #e6ecf2}.controls button:first-child{transform:rotate(180deg)}.controls button:hover{background:#eff6ff}.controls .dot{border:none;width:24px}.controls button:nth-child(3){margin-left:15px}.dot:after{content:'';display:block;height:5px;border-radius:6px;background:#dce1ea}.dot[aria-pressed=true]{width:56px}.dot[aria-pressed=true]:after{background:#06f}.result{padding:clamp(24px,3vw,42px);display:flex;flex-direction:column;color:white;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,var(--review-blue),#062e88 56%,#041739)}.result small:first-child{text-transform:uppercase;letter-spacing:.1em;margin-bottom:36px}.result strong{font-size:clamp(50px,5.6vw,78px);font-weight:400;line-height:1;letter-spacing:-.06em}.result span{margin:14px 0 38px}.result small:last-child{margin-top:auto;color:#d6e5ff}
-ol{list-style:none;padding:0;counter-reset:step}li{display:flex;gap:18px;margin-block:22px;counter-increment:step}li i{position:relative;flex:none;border-radius:12px}li i:after{position:absolute;content:counter(step);background:#06f;color:white;font-size:12px;text-align:center;border-radius:50%;width:20px;top:-7px;right:-7px}li small{font-size:14px;color:#c1cde0}.mail{width:fit-content;padding:14px 18px;border-radius:14px;margin-top:32px}.invite{background:radial-gradient(circle at 100% 0,#daeeff,transparent 46%),#f7faff;color:#050d24;border-radius:26px;padding:clamp(24px,2.7vw,40px);box-shadow:0 16px 42px #00163014,inset 0 0 0 1px #123b7910;min-width:0;container-type:inline-size}
+ol{list-style:none;padding:0;counter-reset:step}li{display:flex;gap:18px;margin-block:22px;counter-increment:step}li i{position:relative;flex:none;border-radius:12px}li i:after{position:absolute;content:counter(step);background:#06f;color:white;font-size:12px;text-align:center;border-radius:50%;width:20px;top:-7px;right:-7px}li small{font-size:14px;color:#c1cde0}.mail{width:fit-content;padding:14px 18px;border-radius:14px;margin-top:32px}.invite{
+ --field:#f8fafd;--edge:#dce4ef;--hint:#60708a;--subtle:#50617b;--link:#074ace;--focus:#06f;
+ color-scheme:light;background:#fff;color:#08142b;border-radius:26px;padding:clamp(24px,2.7vw,40px);box-shadow:0 18px 54px #102e6012,0 3px 10px #102e6008,inset 0 0 0 1px #e6ecf5;min-width:0;container-type:inline-size}
+#faq[data-tone="night"] + #contact .invite{
+ --field:#0a1831;--edge:#334968;--hint:#9cacc6;--subtle:#bbcbe1;--link:#91caff;--focus:#69b8ff;
+ color-scheme:dark;background-color:#112343;color:#f6f9ff;
+ box-shadow:0 18px 54px #020a1d47,0 3px 10px #020a1d1a,inset 0 0 0 1px #96bfff33;
+}
+#faq[data-tone="night"] + #contact #demo-confirmation{background-color:#103b3b;color:#9cf4cb}
 .quick-head{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:22px}
 .quick-head h3{font-size:clamp(24px,5.6cqw,31px);letter-spacing:-.04em;line-height:1.2}
-.quick-head a,.invite [data-legal]{font-size:13px;font-weight:500;color:#074ace}
+.quick-head a,.invite [data-legal]{font-size:13px;font-weight:500;color:var(--link)}
 .quick-head a:hover,.invite [data-legal]{text-decoration:underline;text-underline-offset:3px}
 .quick-fields{display:grid;gap:14px;margin-bottom:14px}
 @container(min-width:420px){.quick-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .invite label{display:block;font-weight:500;font-size:14px;min-width:0}
-.invite label span{font-weight:400;color:#53617a;font-size:13px}
-.invite :is(input,textarea){display:block;width:100%;margin-top:5px;border:1px solid #d5deeb;background:white;border-radius:12px;padding:11px 13px;color:#050d24;font:400 16px/1.45 Poppins,Arial,sans-serif}
-.invite :is(input,textarea)::placeholder{color:#66748a;font-size:14px}
-.invite :is(input,textarea):focus{outline:3px solid #0066ff20;border-color:#06f}
+.invite label span{font-weight:400;color:var(--subtle);font-size:13px}
+.invite :is(input,textarea){display:block;width:100%;margin-top:5px;border:1px solid var(--edge);background:var(--field);border-radius:12px;padding:11px 13px;color:inherit;font:400 16px/1.45 Poppins,Arial,sans-serif}
+.invite :is(input,textarea)::placeholder{color:var(--hint);opacity:1;font-size:14px}
+.invite :is(input,textarea):focus{outline:3px solid #358aff38;border-color:var(--focus)}
 .invite textarea{resize:vertical;min-height:84px}
-#quick-info{font-size:13px;color:#465976;margin:14px 0 18px}
+#quick-info{font-size:13px;color:var(--subtle);margin:14px 0 18px}
 .invite .button{width:100%;gap:9px}
 .invite .button:disabled{cursor:progress;box-shadow:none;background:#064bb8}
 .invite .button:disabled>:not(#demo-submit-status),#demo-submit-status:empty{display:none}
@@ -354,6 +362,9 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
 }
 @media(prefers-reduced-motion:no-preference){
  #faq,#contact{--tone-fade:320ms cubic-bezier(.4,0,.2,1)}
+ .invite{transition:background-color var(--tone-fade),color var(--tone-fade),box-shadow var(--tone-fade)}
+ .invite :is(input,textarea),#demo-confirmation{transition:background-color var(--tone-fade),border-color var(--tone-fade),color var(--tone-fade)}
+ .invite :is(input,textarea)::placeholder,.invite :is(a,[data-legal],label span),#quick-info{transition:color var(--tone-fade)}
  #contact::before{transition:opacity var(--tone-fade)}
  #faq,#contact{transition:background-color var(--tone-fade),color var(--tone-fade)}
  #contact :is(.contact-copy>p,li small,h2 span),#faq-title span,.faq-list summary,.faq-list p{transition:color var(--tone-fade)}
