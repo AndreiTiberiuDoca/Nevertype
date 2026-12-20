@@ -289,15 +289,8 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
 }
 
 /* FAQ and transition from testimonials into contact */
-#faq{--ink:#050c20;--accent:#074ace;--copy:#39465c;--rule:#142a512b;--disc:#074ace12;--shade:0%;color:var(--ink);background-color:white;background-color:color-mix(in srgb,#050d24 var(--shade),white)}
-#faq[data-tone="dim"]{--ink:#000;--accent:#000;--copy:#000;--rule:#0004;--disc:#ffffff40}
-#faq[data-tone="dusk"]{--ink:white;--accent:white;--copy:white;--rule:#fff5;--disc:#0002}
-#faq[data-tone="night"]{--ink:white;--accent:#92cbff;--copy:#c5d2e7;--rule:#ffffff30;--disc:#ffffff10}
-#faq[data-tone="dusk"],#faq[data-tone="night"]{background-color:#050d24;background-color:color-mix(in srgb,#050d24 var(--shade),white)}
-@supports (color:color-mix(in srgb,black,white)){
- #faq[data-tone="day"]{--fade:clamp(0%,calc((var(--shade) - 8%) * 5),100%);--accent:color-mix(in srgb,black var(--fade),#074ace);--copy:color-mix(in srgb,black var(--fade),#39465c)}
- #faq[data-tone="night"]{--fade:clamp(0%,calc((var(--shade) - 76%) * 5),100%);--accent:color-mix(in srgb,#92cbff var(--fade),white);--copy:color-mix(in srgb,#c5d2e7 var(--fade),white)}
-}
+#faq{--accent:#074ace;--copy:#39465c;--rule:#142a512b;--disc:#074ace12;color:#050c20;background:#fff}
+#faq[data-tone="night"]{--accent:#92cbff;--copy:#c5d2e7;--rule:#ffffff30;--disc:#ffffff10;color:white;background:#050d24}
 .faq-layout{display:grid;gap:32px;padding-block:var(--space);border-bottom:1px solid var(--rule)}
 #faq-title span{color:var(--accent)}
 .faq-list details{border-bottom:1px solid var(--rule)}
