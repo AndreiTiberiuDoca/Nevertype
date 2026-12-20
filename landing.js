@@ -118,7 +118,10 @@ document.addEventListener('visibilitychange',resume);
   const {top,height}=faq.getBoundingClientRect();
   // Keep the crossing point stable when an answer expands.
   const extra=faq.querySelector('details[open] p')?.offsetHeight || 0;
-  const tone=top+(height-extra)/2<=window.innerHeight/2?'night':'day';
+  const closedHeight=height-extra;
+  // Wait until contact occupies just over half the viewport.
+  const threshold=Math.min(window.innerHeight*.43,closedHeight);
+  const tone=top+closedHeight<=threshold?'night':'day';
   if(faq.dataset.tone!==tone)faq.dataset.tone=tone;
  }
  addEventListener('scroll',syncTheme,{passive:true});
