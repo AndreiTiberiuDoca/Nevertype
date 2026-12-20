@@ -114,14 +114,32 @@ document.addEventListener('visibilitychange',resume);
 ;(()=>{
  const faq=document.getElementById('faq');
  if(!faq)return;
+ // Measure the tallest answer at the current column width, including text zoom.
+ const list=faq.querySelector('.faq-list');
+ const items=[...list.querySelectorAll('details')];
+ const measure=document.createElement('div');
+ measure.className='faq-measure';
+ measure.setAttribute('aria-hidden','true');
+ for(const item of items)measure.append(item.querySelector('p').cloneNode(true));
+ list.append(measure);
+ function reserveAnswer(){
+  let height=measure.getBoundingClientRect().height;
+  for(const item of items){
+   const style=getComputedStyle(item);
+   height+=item.querySelector('summary').getBoundingClientRect().height+
+    parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
+  }
+  list.style.minHeight=Math.ceil(height)+'px';
+  syncTheme();
+ }
+ const observer=new ResizeObserver(reserveAnswer);
+ observer.observe(measure);
+ for(const item of items)observer.observe(item.querySelector('summary'));
+ reserveAnswer();
  function syncTheme(){
   const {top,height}=faq.getBoundingClientRect();
-  // Keep the crossing point stable when an answer expands.
-  const extra=faq.querySelector('details[open] p')?.offsetHeight || 0;
-  const closedHeight=height-extra;
-  // Wait until contact occupies just over half the viewport.
-  const threshold=Math.min(window.innerHeight*.43,closedHeight);
-  const tone=top+closedHeight<=threshold?'night':'day';
+  const threshold=Math.min(window.innerHeight*.43,height);
+  const tone=top+height<=threshold?'night':'day';
   if(faq.dataset.tone!==tone)faq.dataset.tone=tone;
  }
  addEventListener('scroll',syncTheme,{passive:true});

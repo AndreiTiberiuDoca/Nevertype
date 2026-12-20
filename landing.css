@@ -312,7 +312,10 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
 /* FAQ and transition from testimonials into contact */
 #faq{--accent:#074ace;--copy:#39465c;--rule:#142a512b;--disc:#074ace12;color:#050c20;background:#fff}
 #faq[data-tone="night"]{--accent:#92cbff;--copy:#c5d2e7;--rule:#ffffff30;--disc:#ffffff10;color:white;background:var(--footer-navy)}
-.faq-layout{display:grid;gap:22px;padding-block:var(--space)}
+.faq-layout{display:grid;gap:22px;padding-block:var(--space) 28px}
+.faq-list{position:relative;overflow-anchor:none}
+.faq-measure{position:absolute;inset:0 0 auto;visibility:hidden;display:grid;pointer-events:none}
+.faq-measure p{grid-area:1/1;justify-self:start;width:100%}
 #faq-title{font-size:clamp(34px,6vw,48px);text-wrap:balance}
 #faq-title span{color:var(--accent)}
 .faq-list details{border-bottom:1px solid var(--rule)}
