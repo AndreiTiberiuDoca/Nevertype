@@ -115,7 +115,10 @@ document.addEventListener('visibilitychange',resume);
  const faq=document.getElementById('faq');
  if(!faq)return;
  function syncTheme(){
-  const tone=faq.getBoundingClientRect().top<=window.innerHeight/2?'night':'day';
+  const {top,height}=faq.getBoundingClientRect();
+  // Keep the crossing point stable when an answer expands.
+  const extra=faq.querySelector('details[open] p')?.offsetHeight || 0;
+  const tone=top+(height-extra)/2<=window.innerHeight/2?'night':'day';
   if(faq.dataset.tone!==tone)faq.dataset.tone=tone;
  }
  addEventListener('scroll',syncTheme,{passive:true});

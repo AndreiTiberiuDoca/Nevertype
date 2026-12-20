@@ -310,6 +310,10 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
  #faq-title span{display:block}
 }
 @media(prefers-reduced-motion:no-preference){
+ #faq{--tone-fade:320ms cubic-bezier(.4,0,.2,1);transition:background-color var(--tone-fade),color var(--tone-fade)}
+ #faq-title span,.faq-list summary,.faq-list p{transition:color var(--tone-fade)}
+ .faq-layout,.faq-list details{transition:border-color var(--tone-fade)}
+ .faq-list i{transition:background-color var(--tone-fade),color var(--tone-fade)}
  .faq-list i:after{transition:transform .22s}
  .faq-list details[open] p{animation:faq-in .24s ease-out}
 
