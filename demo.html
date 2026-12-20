@@ -40,27 +40,19 @@
       <div class="form-grid">
         <div>
           <label for="full-name">Nume și prenume <span class="demo-required" aria-hidden="true">*</span></label>
-          <input id="full-name" name="name" autocomplete="name" placeholder="Dr. Ion Popescu" required maxlength="160">
+          <input id="full-name" name="name" pattern=".*\S.*" autocomplete="name" placeholder="Dr. Ion Popescu" required maxlength="160">
         </div>
         <div>
           <label for="email">Email <span class="demo-required" aria-hidden="true">*</span></label>
           <input id="email" name="email" type="email" autocomplete="email" placeholder="ion@clinica.ro" required maxlength="150">
         </div>
-        <div class="full">
+        <div>
           <label for="company">Clinică sau organizație <span class="demo-required" aria-hidden="true">*</span></label>
-          <input id="company" name="company" autocomplete="organization" placeholder="Numele clinicii" required maxlength="150">
+          <input id="company" name="company" pattern=".*\S.*" autocomplete="organization" placeholder="Numele clinicii" required maxlength="150">
         </div>
         <div>
-          <label for="phone">Telefon</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+40 7XX XXX XXX" maxlength="40">
-        </div>
-        <div>
-          <label for="specialty">Specialitate</label>
-          <select id="specialty" name="specialty"><option value="">Selectează…</option><option value="general">Medicină generală / de familie</option><option value="internal">Medicină internă</option><option value="cardiology">Cardiologie</option><option value="radiology">Radiologie și imagistică</option><option value="dentistry">Stomatologie</option><option value="other">Altă specialitate</option></select>
-        </div>
-        <div class="full">
-          <label for="doctor-count">Număr de medici</label>
-          <select id="doctor-count" name="doctorCount"><option value="">Selectează…</option><option value="1">1</option><option value="2–5">2–5</option><option value="6–15">6–15</option><option value="16–50">16–50</option><option value="51+">51+</option></select>
+          <label for="phone">Telefon <span class="demo-required" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+40 7XX XXX XXX" maxlength="40" required pattern="\+?(?:[ .\(\)\-]*[0-9]){7,15}[ .\(\)\-]*" title="Introdu un număr de telefon cu 7 până la 15 cifre.">
         </div>
         <div class="full">
           <label for="message">Mesaj (opțional)</label>
@@ -70,7 +62,7 @@
       <p class="form-privacy">Folosim aceste informații pentru cererea de demo. Nu include date medicale. <button type="button" class="inline-link" data-legal="privacy">Politica de confidențialitate</button></p><button class="button primary form-submit" type="submit">Trimite cererea <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
 </svg>
-</span></button><p class="demo-submit-status" id="demo-submit-status" role="status"></p><p class="email-explanation">Cererea se trimite prin FormSubmit. Este posibil să ți se ceară o verificare anti-spam.</p></form>
+</span></button><p class="demo-submit-status" id="demo-submit-status" role="status"></p></form>
       <div class="demo-benefits">
         <ul class="demo-benefit-list">
           <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/microphone.svg')" aria-hidden="true"></span><div><h2>Demonstrație live</h2><p>Urmărești o consultație demonstrativă de la dictare până la documentul final.</p></div></li>
