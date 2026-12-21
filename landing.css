@@ -392,3 +392,13 @@ h1 em{display:inline-block;white-space:nowrap;line-height:1.06}
 }
 @keyframes faq-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
+
+/* Slide the sticky header away without moving the page beneath it. */
+.site-header.nav-hidden {
+  transform:translateY(calc(-100% - 24px));
+  opacity:0;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .site-header {transition:transform 200ms ease-out,opacity 160ms ease-out}
+}

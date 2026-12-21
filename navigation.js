@@ -10,6 +10,38 @@ let sectionFrame = 0;
 let activeMenuId;
 let navigationTarget = null;
 
+const mobileToggle = header.querySelector('.menu-toggle');
+let scrollAnchor = window.scrollY;
+
+function revealHeader() {
+  scrollAnchor = Math.max(0, window.scrollY);
+  header.classList.remove('nav-hidden');
+}
+
+function syncHeader(pageBottom) {
+  // Ignore elastic overscroll and small changes in scroll direction.
+  const y = Math.max(0, Math.min(window.scrollY, pageBottom));
+  if (y <= 96 || mobileToggle?.getAttribute('aria-expanded') === 'true' ||
+      header.querySelector(':focus-visible')) {
+    scrollAnchor = y;
+    header.classList.remove('nav-hidden');
+    return;
+  }
+  if (header.classList.contains('nav-hidden')) {
+    scrollAnchor = Math.max(scrollAnchor, y);
+    if (scrollAnchor - y >= 8) revealHeader();
+  } else {
+    scrollAnchor = Math.min(scrollAnchor, y);
+    if (y - scrollAnchor >= 24) {
+      header.classList.add('nav-hidden');
+      scrollAnchor = y;
+    }
+  }
+}
+
+header.addEventListener('focusin', revealHeader);
+window.addEventListener('pageshow', revealHeader);
+
 function markActiveSection(id) {
   if (id === activeMenuId) return;
   activeMenuId = id;
@@ -34,6 +66,8 @@ function updateActiveSection() {
   const headerBottom = header.getBoundingClientRect().bottom;
   const pageBottom = Math.max(0, root.scrollHeight - window.innerHeight);
   const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+
+  syncHeader(pageBottom);
 
   if (navigationTarget) {
     const { section, reached } = navigationTarget;
