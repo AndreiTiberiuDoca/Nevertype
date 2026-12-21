@@ -15,14 +15,37 @@
   <link rel="stylesheet" href="mobile-first.css?v=app-hero">
   <link rel="stylesheet" href="demo-page.css?v=confirmation">
 <link rel="stylesheet" href="site-refinements.css">
-<link rel="stylesheet" href="site-spacing.css?v=1"><link rel="stylesheet" href="wordmark.css?v=2"></head>
+<link rel="stylesheet" href="site-spacing.css?v=1"><link rel="stylesheet" href="wordmark.css?v=2"><!-- Heroicons 2.2.0, Outline 24
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</head>
 <body>
 <a class="skip" href="#main">Sari la conținut</a>
 <header class="site-header demo-header"><div class="nav wrap"><a class="logo" href="./" aria-label="NeverType, acasă"><img class="brand-wordmark" src="assets/nevertype-on-light.webp" width="112" height="32" alt="NeverType"></a></div></header>
 
 <main id="main" class="demo-page">
   <section class="wrap demo-overview" id="contact" aria-labelledby="demo-title">
-    <a class="text-link demo-back" href="./"><span aria-hidden="true">←</span> <span>Înapoi la prezentare</span></a>
+    <a class="text-link demo-back" href="./"><span aria-hidden="true"><svg class="heroicon" data-heroicon="arrow-left" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg></span> <span>Înapoi la prezentare</span></a>
     <div class="contact-grid demo-grid">
       <div class="contact-copy demo-intro">
         <h1 id="demo-title">Solicită un <span>demo</span></h1>
@@ -63,9 +86,7 @@
           <textarea id="message" name="message" rows="3" maxlength="600" placeholder="Spune-ne ce te interesează în mod special…"></textarea>
         </div>
       </div>
-      <p class="form-privacy">Folosim aceste informații pentru cererea de demo. Nu include date medicale. <button type="button" class="inline-link" data-legal="privacy">Politica de confidențialitate</button></p><button class="button primary form-submit" type="submit">Trimite cererea <span><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
+      <p class="form-privacy">Folosim aceste informații pentru cererea de demo. Nu include date medicale. <button type="button" class="inline-link" data-legal="privacy">Politica de confidențialitate</button></p><button class="button primary form-submit" type="submit">Trimite cererea <span><svg class="heroicon" data-heroicon="arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
 </span></button><p class="demo-submit-status" id="demo-submit-status" role="status"></p></form>
       <div class="demo-benefits">
         <ul class="demo-benefit-list">
@@ -73,7 +94,7 @@
           <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/document-text.svg')" aria-hidden="true"></span><div><h2>Adaptat clinicii tale</h2><p>Discutăm șabloanele și fluxul de lucru al echipei tale.</p></div></li>
           <li><span class="demo-icon" style="--demo-icon: url('assets/heroicons/computer-desktop.svg')" aria-hidden="true"></span><div><h2>Discuție cu echipa NeverType</h2><p>Poți pune întrebări despre integrare și implementare.</p></div></li>
         </ul>
-        <div class="demo-email"><span class="demo-icon" style="--demo-icon: url('assets/heroicons/at-symbol.svg')" aria-hidden="true"></span><div><p>Sau scrie-ne direct</p><a class="contact-email" href="mailto:ghepesdoru@yahoo.com">ghepesdoru@yahoo.com <span aria-hidden="true">↗</span></a></div></div>
+        <div class="demo-email"><span class="demo-icon" style="--demo-icon: url('assets/heroicons/at-symbol.svg')" aria-hidden="true"></span><div><p>Sau scrie-ne direct</p><a class="contact-email" href="mailto:ghepesdoru@yahoo.com">ghepesdoru@yahoo.com <span aria-hidden="true"><svg class="heroicon" data-heroicon="arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></span></a></div></div>
       </div>
     </div>
   </section>
@@ -113,12 +134,8 @@
     <div class="footer-bottom"><span>© 2026 NeverType</span><div><button data-legal="terms">Termeni și condiții</button><button data-legal="privacy">Politica de confidențialitate</button><button data-legal="gdpr">GDPR / Protecția datelor</button></div></div>
   </div>
 </footer>
-<dialog id="legal-dialog" aria-labelledby="legal-title"><button class="dialog-close" aria-label="Închide informațiile"><svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-</svg>
-</button><span class="eyebrow">NEVERTYPE / INFORMAȚII</span><h2 id="legal-title"></h2><div id="legal-body"></div><a href="mailto:contact@bookworms.tech">contact@bookworms.tech <svg class="heroicon" aria-hidden="true" focusable="false" data-heroicon="arrow-up-right" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
+<dialog id="legal-dialog" aria-labelledby="legal-title"><button class="dialog-close" aria-label="Închide informațiile"><svg class="heroicon" data-heroicon="x-mark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6l12 12"/></svg>
+</button><span class="eyebrow">NEVERTYPE / INFORMAȚII</span><h2 id="legal-title"></h2><div id="legal-body"></div><a href="mailto:contact@bookworms.tech">contact@bookworms.tech <svg class="heroicon" data-heroicon="arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
 </a></dialog>
 <script src="site-shell.js?v=direct-contact"></script>
 <script src="demo-status.js"></script>

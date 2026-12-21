@@ -16,7 +16,6 @@
     const label = reduced.matches ? 'Animație redusă' : userPaused ? 'Pornește animația' : 'Oprește animația';
     button.setAttribute('aria-label', label + ' circuitelor');
     button.querySelector('.cd-control-text').textContent = label;
-    button.querySelector('.cd-control-icon').textContent = userPaused || reduced.matches ? '▷' : 'Ⅱ';
   }
   button.addEventListener('click', () => { userPaused = !userPaused; update(); });
   reduced.addEventListener('change', () => { userPaused = reduced.matches; update(); });
