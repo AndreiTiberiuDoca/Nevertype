@@ -81,9 +81,8 @@ function renderTranscribe(){
  stopped=false;
  const levels=[54,36,76,76,42,42,94,58,100,42,65,100,53,88,30,100,42,65,100,42,59,94,58,100,35,71,94,88,30,88,47,65,47,100,65,100,100,42,94,59,59,100];
  const bars=levels.map((h,i)=>'<i style="--h:'+h+'%;--d:-'+i*97+'ms;--speed:'+(420+i%6*95)+'ms"></i>').join('');
- panel.innerHTML='<div class="fs-demo fs-transcribe"><div class="fs-recorder"><button type="button" class="fs-record-toggle" aria-label="Oprește transcrierea"></button><span class="fs-wave" aria-hidden="true">'+bars+'</span><span class="fs-timer">00:00</span></div><div class="fs-overline">Anamneză</div><p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p><div class="fs-demo-bottom"><span class="fs-pill">Terminologie medicală RO</span><button type="button" class="fs-text-button" data-replay>Reia transcrierea</button></div></div>';
+ panel.innerHTML='<div class="fs-demo fs-transcribe"><div class="fs-recorder"><button type="button" class="fs-record-toggle" aria-label="Oprește transcrierea"></button><span class="fs-wave" aria-hidden="true">'+bars+'</span><span class="fs-timer">00:00</span></div><div class="fs-overline">Anamneză</div><p class="fs-transcript"><span class="fs-typed"></span><span class="fs-caret" aria-hidden="true"></span></p></div>';
  function restart(){stopped=false;typed=reduced.matches?dictation.length:0;updateTranscript();updateAuto();}
- panel.querySelector('[data-replay]').onclick=restart;
  panel.querySelector('.fs-record-toggle').onclick=()=>{
   if(typed===dictation.length)return restart();
   stopped=!stopped;updateTranscript();updateAuto();
