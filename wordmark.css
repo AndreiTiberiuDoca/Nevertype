@@ -5,9 +5,13 @@
   height:auto;
   transform:translateY(-9.52%);
 }
-@media (max-width: 800px) {
-  .home-header .logo img.brand-wordmark,
-  .site-header:not(.demo-header) .logo img.brand-wordmark {
-    width:clamp(104px,33vw,138px);
-  }
+/* Keep the header image aligned to whole pixels at both sizes. */
+.site-header .logo img.brand-wordmark {
+  width:112px;
+  position:relative;
+  top:-3px;
+  transform:none;
+}
+@media (max-width:800px) {
+  .site-header .logo img.brand-wordmark { width:98px; }
 }
